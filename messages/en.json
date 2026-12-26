@@ -86,5 +86,26 @@
       "network": "We could not reach the server. Your details are still here, so check your connection and try again.",
       "server": "Something went wrong on our side. Your details are still here, so please try again."
     }
+  },
+  "home": {
+    "ourServices": "Our services",
+    "figures": "Jinet in figures",
+    "aboutLink": "Discover our story",
+    "servicesTitle": "From barren land to global markets.",
+    "servicesText": "Six services cover the full agricultural value chain.",
+    "servicesLink": "All services",
+    "journeyTitle": "The land reclamation journey",
+    "journeyText": "Seven steps take desert land to a productive, export-ready farm.",
+    "projectsTitle": "Featured projects",
+    "projectsText": "Land we have reclaimed, farms we operate and the communities around them.",
+    "projectsLink": "All projects",
+    "productsTitle": "Fresh from our fields.",
+    "productsText": "Jinet Organics brings premium fruit and vegetables from our farms to tables in Egypt and abroad.",
+    "productsLink": "All products",
+    "sustainabilityTitle": "Sustainability and food security",
+    "sustainabilityLink": "Our approach",
+    "newsTitle": "Latest news",
+    "newsLink": "All news",
+    "partnershipLink": "Start a partnership"
   }
 }

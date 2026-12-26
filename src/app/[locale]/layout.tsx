@@ -1,14 +1,29 @@
 import '../globals.css'
+import type { Metadata } from 'next'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { fontVariables } from '@/brand/fonts'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import type { Locale } from '@/content/types'
 import { routing } from '@/i18n/routing'
+import { readEnv } from '@/lib/env'
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'site' })
+  const { siteEnv, siteUrl } = readEnv(process.env)
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: t('name'), template: `%s | ${t('name')}` },
+    description: t('description'),
+    robots: siteEnv === 'production' ? undefined : { index: false, follow: false },
+  }
+}
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params

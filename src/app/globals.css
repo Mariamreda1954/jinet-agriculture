@@ -118,3 +118,17 @@
   &[aria-invalid='true'] { border-color: var(--color-burgundy); border-width: 2px; }
   &:focus-visible { outline-color: var(--color-green); outline-offset: 1px; }
 }
+
+/* The journey brackets grow as they scroll into view, inside a box of fixed height, so nothing else moves. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .journey-stem {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@keyframes grow {
+  from { height: 4.5rem; }
+}

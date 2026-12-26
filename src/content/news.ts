@@ -39,7 +39,7 @@ export const articles: Article[] = [
         'وفي قلب الهوية «أقواس جينيت»؛ حيث ينعكس حرف J في الشعار ليشكّل حرف T، في رمز لمؤسسة تتسع للتوسع بلا حدود ولاحتضان علامات مستقبلية مثل جينيت أورجانيكس.',
       ],
     },
-    image: 'farm-mint-field-wide',
+    image: 'farm-mint-leaves-dew',
   },
   {
     slug: 'first-harvest-west-minya',

@@ -1,0 +1,10 @@
+docs/sources/redesign.zip
+node_modules/
+.next/
+content-raw/
+.superpowers/
+test-results/
+playwright-report/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts

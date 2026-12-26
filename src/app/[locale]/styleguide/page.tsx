@@ -6,6 +6,7 @@ import { FruitShape, fruitKinds } from '@/brand/FruitShape'
 import { Logo, type LogoTone } from '@/brand/Logo'
 import type { Locale } from '@/content/types'
 import { readEnv } from '@/lib/env'
+import { DialogExample } from './DialogExample'
 
 export const metadata: Metadata = { title: 'Styleguide', robots: { index: false } }
 
@@ -33,7 +34,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ loc
   setRequestLocale(locale)
   const text = sample[locale]
   return (
-    <main className="space-y-12 p-6">
+    <div className="space-y-12 p-6">
       <h1 className="text-display text-green">{text.headline}</h1>
       <h2 className="text-title">{text.headline}</h2>
       <h3 className="text-heading">{text.headline}</h3>
@@ -59,6 +60,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ loc
       <div className="grid grid-cols-3 items-center gap-8 bg-greige p-8 text-green md:grid-cols-6">
         {fruitKinds.map((kind) => <FruitShape key={kind} kind={kind} />)}
       </div>
-    </main>
+      <DialogExample />
+    </div>
   )
 }

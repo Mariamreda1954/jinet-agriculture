@@ -1,1 +1,25 @@
-{ "site": { "name": "Jinet Agriculture Corporation" } }
+{
+  "site": {
+    "name": "Jinet Agriculture Corporation",
+    "tagline": "A Hassan Allam Holding company",
+    "description": "Jinet Agriculture Corporation advances sustainable agriculture and innovative land management in Egypt, from land reclamation to food processing and distribution."
+  },
+  "language": { "switch": "العربية", "label": "Language" },
+  "nav": {
+    "skip": "Skip to content", "main": "Main menu", "menu": "Menu", "home": "Home", "about": "About", "aboutMore": "More about Jinet",
+    "sustainability": "Sustainability", "news": "News", "careers": "Careers", "services": "Services", "projects": "Projects",
+    "products": "Products", "contact": "Get in Touch", "breadcrumb": "Breadcrumb"
+  },
+  "footer": {
+    "explore": "Explore", "headOffice": "Head office", "phone": "Tel:", "fax": "Fax:", "rights": "© {year} Jinet Agriculture Corporation. All rights reserved.",
+    "privacy": "Privacy Policy", "terms": "Terms of Use", "cookies": "Cookie Policy", "legal": "Legal"
+  },
+  "newsletter": { "title": "Newsletter", "text": "News from our farms, by email.", "email": "Email", "submit": "Subscribe" },
+  "demo": { "notice": "Demo: nothing is sent" },
+  "ui": {
+    "loading": "Loading…", "error": "This could not be loaded. Check your connection and try again.", "retry": "Try again",
+    "previous": "Previous", "next": "Next", "pageOf": "Page {page} of {pages}", "pagination": "Pages", "close": "Close", "all": "All",
+    "filters": "Filters", "reset": "Clear filters", "optional": "optional", "choose": "Choose…", "toConfirm": "To confirm"
+  },
+  "notFound": { "title": "This field is empty.", "text": "The page you are looking for has moved or does not exist.", "home": "Back to home" }
+}

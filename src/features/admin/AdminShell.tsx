@@ -40,7 +40,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main id="content" tabIndex={-1} className="wrap py-8 outline-none md:py-12">
-        <DemoNotice className="mb-6" />
+        <div className="mb-6 empty:hidden"><DemoNotice /></div>
         {children}
       </main>
     </>

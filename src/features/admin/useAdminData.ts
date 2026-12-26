@@ -43,5 +43,6 @@ export function useAdminData<T>(key: string, load: () => Promise<T>) {
 
   const now = loaded?.key === current ? loaded : undefined
   const state = !now ? 'loading' : now.error ? 'error' : 'ready'
-  return { state, data: now?.data, error: now?.error, reload: useCallback(() => setRound((n) => n + 1), []) } as const
+  // While loading, the last answer stays available, so that page buttons do not vanish under the pointer.
+  return { state, data: now ? now.data : loaded?.data, error: now?.error, reload: useCallback(() => setRound((n) => n + 1), []) } as const
 }

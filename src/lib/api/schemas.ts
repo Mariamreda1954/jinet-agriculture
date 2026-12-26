@@ -80,3 +80,11 @@ export const careerSchema = z.object({
 })
 
 export const loginSchema = z.object({ email, password: z.string().min(1, 'errors.required').max(200, 'errors.tooLong') })
+
+/** The admin form, where each list is a text box with one item per line. */
+const textLines = z.string().transform((text) => text.split(/\r?\n/)).pipe(lines)
+export const careerFormSchema = careerSchema.extend({
+  skillsEn: textLines, skillsAr: textLines,
+  qualificationsEn: textLines, qualificationsAr: textLines,
+  responsibilitiesEn: textLines, responsibilitiesAr: textLines,
+})

@@ -78,3 +78,5 @@ export const careerSchema = z.object({
   sectionId: required, locationId: required,
   status: z.enum(['open', 'closed'], 'errors.required'),
 })
+
+export const loginSchema = z.object({ email, password: z.string().min(1, 'errors.required').max(200, 'errors.tooLong') })

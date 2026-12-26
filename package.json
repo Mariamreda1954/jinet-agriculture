@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "api:lint": "redocly lint openapi/jinet.yaml",
+    "api:types": "openapi-typescript openapi/jinet.yaml -o src/lib/api/contract.d.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
@@ -26,6 +28,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "@redocly/cli": "^2.99.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -39,9 +42,15 @@
     "eslint-config-next": "^16.5.3",
     "jsdom": "^31.3.0",
     "msw": "^3.0.13",
+    "openapi-typescript": "^7.13.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

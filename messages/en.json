@@ -4,22 +4,87 @@
     "tagline": "A Hassan Allam Holding company",
     "description": "Jinet Agriculture Corporation advances sustainable agriculture and innovative land management in Egypt, from land reclamation to food processing and distribution."
   },
-  "language": { "switch": "العربية", "label": "Language" },
+  "language": {
+    "switch": "العربية",
+    "label": "Language"
+  },
   "nav": {
-    "skip": "Skip to content", "main": "Main menu", "menu": "Menu", "home": "Home", "about": "About", "aboutMore": "More about Jinet",
-    "sustainability": "Sustainability", "news": "News", "careers": "Careers", "services": "Services", "projects": "Projects",
-    "products": "Products", "contact": "Get in Touch", "breadcrumb": "Breadcrumb"
+    "skip": "Skip to content",
+    "main": "Main menu",
+    "menu": "Menu",
+    "home": "Home",
+    "about": "About",
+    "aboutMore": "More about Jinet",
+    "sustainability": "Sustainability",
+    "news": "News",
+    "careers": "Careers",
+    "services": "Services",
+    "projects": "Projects",
+    "products": "Products",
+    "contact": "Get in Touch",
+    "breadcrumb": "Breadcrumb"
   },
   "footer": {
-    "explore": "Explore", "headOffice": "Head office", "phone": "Tel:", "fax": "Fax:", "rights": "© {year} Jinet Agriculture Corporation. All rights reserved.",
-    "privacy": "Privacy Policy", "terms": "Terms of Use", "cookies": "Cookie Policy", "legal": "Legal"
+    "explore": "Explore",
+    "headOffice": "Head office",
+    "phone": "Tel:",
+    "fax": "Fax:",
+    "rights": "© {year} Jinet Agriculture Corporation. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "cookies": "Cookie Policy",
+    "legal": "Legal"
   },
-  "newsletter": { "title": "Newsletter", "text": "News from our farms, by email.", "email": "Email", "submit": "Subscribe" },
-  "demo": { "notice": "Demo: nothing is sent" },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "News from our farms, by email.",
+    "email": "Email",
+    "submit": "Subscribe"
+  },
+  "demo": {
+    "notice": "Demo: nothing is sent"
+  },
   "ui": {
-    "loading": "Loading…", "error": "This could not be loaded. Check your connection and try again.", "retry": "Try again",
-    "previous": "Previous", "next": "Next", "pageOf": "Page {page} of {pages}", "pagination": "Pages", "close": "Close", "all": "All",
-    "filters": "Filters", "reset": "Clear filters", "optional": "optional", "choose": "Choose…", "toConfirm": "To confirm"
+    "loading": "Loading…",
+    "error": "This could not be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "pagination": "Pages",
+    "close": "Close",
+    "all": "All",
+    "filters": "Filters",
+    "reset": "Clear filters",
+    "optional": "optional",
+    "choose": "Choose…",
+    "toConfirm": "To confirm"
   },
-  "notFound": { "title": "This field is empty.", "text": "The page you are looking for has moved or does not exist.", "home": "Back to home" }
+  "notFound": {
+    "title": "This field is empty.",
+    "text": "The page you are looking for has moved or does not exist.",
+    "home": "Back to home"
+  },
+  "errors": {
+    "required": "Please fill this in.",
+    "tooLong": "This is too long.",
+    "email": "Enter an email address, such as name@example.com.",
+    "phone": "Enter a phone number with 7 to 15 digits.",
+    "linkedin": "Enter a LinkedIn link, such as linkedin.com/in/name.",
+    "website": "Enter a website address, such as example.com.",
+    "consent": "Please agree before sending.",
+    "cvRequired": "Please attach your CV.",
+    "cvType": "The CV must be a PDF, DOC or DOCX file.",
+    "cvEmpty": "This file is empty. Please choose another.",
+    "cvTooLarge": "The CV must be 5 MB or smaller.",
+    "listRequired": "Add at least one line.",
+    "api": {
+      "validation": "Some details were not accepted. Please check them and try again.",
+      "unauthorized": "Your session has ended. Please log in again.",
+      "not_found": "This could not be found.",
+      "career_closed": "This position closed while you were applying, so your application was not sent.",
+      "network": "We could not reach the server. Your details are still here, so check your connection and try again.",
+      "server": "Something went wrong on our side. Your details are still here, so please try again."
+    }
+  }
 }

@@ -1,0 +1,433 @@
+openapi: 3.1.0
+info:
+  title: Jinet website API
+  version: 1.0.0
+  license: { name: Proprietary, identifier: LicenseRef-Proprietary }
+  description: |
+    Contract between the Jinet website and its backend.
+
+    - The browser never calls this API directly. The website forwards `/api/...` to it from the same domain.
+    - The backend must repeat every validation rule here and must protect every request marked with `session`.
+    - Errors always have the shape of `Error`. `fields` maps a field name to a short reason.
+    - Never return a file path from disk, such as `C:/files/cv.pdf`.
+    - Text sent by visitors is untrusted. Store it as text and never as HTML.
+servers:
+  - { url: https://backend.jinet.test, description: 'Set by BACKEND_URL' }
+security: []
+tags:
+  - { name: Auth, description: 'Admin session' }
+  - { name: Public, description: 'Used by the public website' }
+  - { name: Admin, description: 'Used by HR staff after login' }
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Log in
+      description: On success sets the session cookie (HttpOnly, Secure, SameSite=Lax). Use one general error for a wrong email or password, and limit repeated attempts.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email, maxLength: 200 }
+                password: { type: string, format: password, maxLength: 200 }
+      responses:
+        '200':
+          description: Logged in
+          headers:
+            Set-Cookie: { schema: { type: string } }
+          content: { application/json: { schema: { $ref: '#/components/schemas/User' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: Log out
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Session ended and cookie cleared' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/me:
+    get:
+      tags: [Auth]
+      operationId: me
+      summary: Who is logged in
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The current user', content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /careers:
+    get:
+      tags: [Public]
+      operationId: listOpenCareers
+      summary: Open careers, newest first
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'Open careers only', content: { application/json: { schema: { $ref: '#/components/schemas/CareerPage' } } } }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /careers/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Public]
+      operationId: getCareer
+      summary: One career
+      description: Also returns a closed career, so that the website can explain that it is closed.
+      responses:
+        '200': { description: 'The career', content: { application/json: { schema: { $ref: '#/components/schemas/Career' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /applications:
+    post:
+      tags: [Public]
+      operationId: apply
+      summary: Send a job application
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [fullName, email, consent, cv]
+              properties:
+                careerId: { type: string, description: 'Left out for a general application.' }
+                position: { type: string, maxLength: 200, description: 'Required when careerId is left out.' }
+                fullName: { type: string, minLength: 1, maxLength: 200 }
+                email: { type: string, format: email, maxLength: 200 }
+                phone: { $ref: '#/components/schemas/Phone' }
+                linkedinUrl: { type: string, format: uri, maxLength: 510, description: 'Only http or https on linkedin.com.' }
+                coverNote: { type: string, maxLength: 5000 }
+                consent: { type: string, const: 'true' }
+                cv: { type: string, contentMediaType: application/octet-stream, description: 'PDF, DOC or DOCX. 1 byte to 5 MB. Check the content, not only the name.' }
+      responses:
+        '204': { description: 'Received' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: 'The career has closed. `code` is `career_closed`.', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /enquiries:
+    post:
+      tags: [Public]
+      operationId: enquire
+      summary: Send any of the four contact forms
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/Enquiry' } } }
+      responses:
+        '204': { description: 'Received' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /newsletter:
+    post:
+      tags: [Public]
+      operationId: subscribe
+      summary: Sign up for the newsletter
+      description: Return 204 for an address that is already signed up, so that nobody can test who is on the list.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [email], properties: { email: { type: string, format: email, maxLength: 200 } } }
+      responses:
+        '204': { description: 'Received' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/careers:
+    get:
+      tags: [Admin]
+      operationId: adminListCareers
+      summary: All careers, newest first
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - { name: search, in: query, description: 'Part of the English or Arabic title.', schema: { type: string } }
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/CareerPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createCareer
+      summary: Create a career
+      security: [{ session: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Career' }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/Career' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/careers/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: adminGetCareer
+      summary: One career
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The career', content: { application/json: { schema: { $ref: '#/components/schemas/Career' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Admin]
+      operationId: updateCareer
+      summary: Update, open or close a career
+      security: [{ session: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Career' }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/Career' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/applications:
+    get:
+      tags: [Admin]
+      operationId: listApplications
+      summary: Applications, newest first
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - { name: search, in: query, description: 'Part of the name or email.', schema: { type: string } }
+        - { name: careerId, in: query, description: 'A career id, or `general` for applications without a career.', schema: { type: string } }
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ApplicationPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /admin/applications/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: getApplication
+      summary: One application
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The application', content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/applications/{id}/cv:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: downloadCv
+      summary: Download the CV
+      description: Send with `Content-Disposition` attachment and `X-Content-Type-Options` nosniff.
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The file', content: { application/octet-stream: { schema: { type: string, contentMediaType: application/octet-stream } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/sections:
+    get:
+      tags: [Admin]
+      operationId: listSections
+      summary: Sections
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/NamePage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createSection
+      summary: Create a section
+      security: [{ session: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Name' }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/Name' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/sections/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      tags: [Admin]
+      operationId: updateSection
+      summary: Rename a section
+      security: [{ session: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Name' }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/Name' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/locations:
+    get:
+      tags: [Admin]
+      operationId: listLocations
+      summary: Locations
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/NamePage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createLocation
+      summary: Create a location
+      security: [{ session: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Name' }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/Name' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/locations/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      tags: [Admin]
+      operationId: updateLocation
+      summary: Rename a location
+      security: [{ session: [] }]
+      requestBody: { $ref: '#/components/requestBodies/Name' }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/Name' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: jinet_session, description: 'Set by /auth/login. The name is up to the backend.' }
+  parameters:
+    Page: { name: page, in: query, description: 'Starts at 1.', schema: { type: integer, minimum: 1, default: 1 } }
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+  requestBodies:
+    Career: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CareerInput' } } } }
+    Name: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NameInput' } } } }
+  responses:
+    Unauthorized: { description: 'Not logged in, or wrong details', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    NotFound: { description: 'Not found', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    TooLarge: { description: 'The upload is too large', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Invalid: { description: 'Some fields are not valid', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  schemas:
+    Error:
+      type: object
+      required: [code, message, fields]
+      properties:
+        code: { type: string, enum: [validation, unauthorized, not_found, career_closed, server] }
+        message: { type: string, description: 'For developers. Visitors see the website''s own text.' }
+        fields: { type: object, additionalProperties: { type: string } }
+    User: { type: object, required: [email], properties: { email: { type: string, format: email } } }
+    Phone: { type: string, pattern: '^\+?\d{7,15}$', examples: ['+201000000000'] }
+    Lines: { type: array, minItems: 1, items: { type: string, minLength: 1 }, description: 'One item per line in the admin form.' }
+    NameInput:
+      type: object
+      required: [nameEn, nameAr]
+      properties:
+        nameEn: { type: string, minLength: 1, maxLength: 200 }
+        nameAr: { type: string, minLength: 1, maxLength: 200 }
+    Name:
+      allOf:
+        - $ref: '#/components/schemas/NameInput'
+        - { type: object, required: [id], properties: { id: { type: string } } }
+    CareerInput:
+      type: object
+      required: [titleEn, titleAr, skillsEn, skillsAr, qualificationsEn, qualificationsAr, responsibilitiesEn, responsibilitiesAr, type, sectionId, locationId, status]
+      properties:
+        titleEn: { type: string, minLength: 1, maxLength: 200 }
+        titleAr: { type: string, minLength: 1, maxLength: 200 }
+        skillsEn: { $ref: '#/components/schemas/Lines' }
+        skillsAr: { $ref: '#/components/schemas/Lines' }
+        qualificationsEn: { $ref: '#/components/schemas/Lines' }
+        qualificationsAr: { $ref: '#/components/schemas/Lines' }
+        responsibilitiesEn: { $ref: '#/components/schemas/Lines' }
+        responsibilitiesAr: { $ref: '#/components/schemas/Lines' }
+        type: { type: string, enum: [full_time, part_time] }
+        sectionId: { type: string }
+        locationId: { type: string }
+        status: { type: string, enum: [open, closed] }
+    Career:
+      allOf:
+        - $ref: '#/components/schemas/CareerInput'
+        - type: object
+          required: [id, createdAt, section, location]
+          properties:
+            id: { type: string }
+            createdAt: { type: string, format: date-time }
+            section: { $ref: '#/components/schemas/Name' }
+            location: { $ref: '#/components/schemas/Name' }
+    Application:
+      type: object
+      required: [id, careerId, careerTitle, fullName, email, consent, cvFileName, appliedAt]
+      properties:
+        id: { type: string }
+        careerId: { type: [string, 'null'], description: 'Null for a general application.' }
+        careerTitle: { type: string, description: 'English title of the career, or empty for a general application.' }
+        position: { type: string }
+        fullName: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        linkedinUrl: { type: string, format: uri }
+        coverNote: { type: string }
+        consent: { type: boolean, const: true }
+        cvFileName: { type: string, description: 'The visitor''s own file name. Never a path.' }
+        appliedAt: { type: string, format: date-time }
+    PageInfo:
+      type: object
+      required: [total, page, pageSize]
+      properties:
+        total: { type: integer, minimum: 0 }
+        page: { type: integer, minimum: 1 }
+        pageSize: { type: integer, minimum: 1, description: 'The website expects 20.' }
+    CareerPage:
+      allOf:
+        - $ref: '#/components/schemas/PageInfo'
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Career' } } } }
+    ApplicationPage:
+      allOf:
+        - $ref: '#/components/schemas/PageInfo'
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Application' } } } }
+    NamePage:
+      allOf:
+        - $ref: '#/components/schemas/PageInfo'
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Name' } } } }
+    Person:
+      type: object
+      required: [fullName, email, consent]
+      properties:
+        fullName: { type: string, minLength: 1, maxLength: 200 }
+        email: { type: string, format: email, maxLength: 200 }
+        phone: { $ref: '#/components/schemas/Phone' }
+        consent: { type: boolean, const: true }
+    Enquiry:
+      oneOf:
+        - $ref: '#/components/schemas/GeneralEnquiry'
+        - $ref: '#/components/schemas/PartnershipEnquiry'
+        - $ref: '#/components/schemas/SupplierEnquiry'
+        - $ref: '#/components/schemas/QuoteEnquiry'
+    GeneralEnquiry:
+      allOf:
+        - $ref: '#/components/schemas/Person'
+        - type: object
+          required: [type, subject, message]
+          properties:
+            type: { type: string, const: general }
+            subject: { type: string, minLength: 1, maxLength: 200 }
+            message: { type: string, minLength: 1, maxLength: 5000 }
+    PartnershipEnquiry:
+      allOf:
+        - $ref: '#/components/schemas/Person'
+        - type: object
+          required: [type, company, country, interest, message]
+          properties:
+            type: { type: string, const: partnership }
+            company: { type: string, minLength: 1, maxLength: 200 }
+            country: { type: string, minLength: 1, maxLength: 200 }
+            interest: { type: string, enum: [trade, reclamation, investment, distribution, other] }
+            message: { type: string, minLength: 1, maxLength: 5000 }
+    SupplierEnquiry:
+      allOf:
+        - $ref: '#/components/schemas/Person'
+        - type: object
+          required: [type, company, category, message]
+          properties:
+            type: { type: string, const: supplier }
+            company: { type: string, minLength: 1, maxLength: 200 }
+            category: { type: string, enum: [seeds, fertilisers, irrigation, machinery, packaging, logistics, other] }
+            website: { type: string, format: uri, maxLength: 510 }
+            message: { type: string, minLength: 1, maxLength: 5000 }
+    QuoteEnquiry:
+      allOf:
+        - $ref: '#/components/schemas/Person'
+        - type: object
+          required: [type, company, country, product]
+          properties:
+            type: { type: string, const: quote }
+            company: { type: string, minLength: 1, maxLength: 200 }
+            country: { type: string, minLength: 1, maxLength: 200 }
+            product: { type: string, minLength: 1, maxLength: 200, description: 'Product slug from the website, such as valencia-oranges.' }
+            quantity: { type: string, maxLength: 200, description: 'Estimated tons, as typed.' }
+            message: { type: string, maxLength: 5000 }

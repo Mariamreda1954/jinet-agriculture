@@ -1,1 +1,98 @@
 @import 'tailwindcss';
+
+@theme {
+  /* Only brand colours exist: the default Tailwind palette is switched off. */
+  --color-*: initial;
+  --color-green: #215834;
+  --color-lime: #e1e92f;
+  --color-greige: #d0cdca;
+  --color-brown: #684233;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  /* Accents: fruit shapes and small details only. */
+  --color-orange: #ff6800;
+  --color-burgundy: #a61932;
+  --color-red: #e40032;
+  --color-yellow: #fddb32;
+  --color-peach: #ffba9d;
+  --color-ochre: #af6e05;
+  --color-blue: #1d418e;
+  --color-sky: #becfe5;
+
+  /* Square corners, no shadows. */
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --breakpoint-xs: 26rem;
+  --text-display: clamp(2.5rem, 1.55rem + 4.2vw, 5.25rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(2rem, 1.55rem + 2vw, 3.5rem);
+  --text-title--line-height: 1.08;
+  --text-heading: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-heading--line-height: 1.2;
+}
+
+@theme inline {
+  --font-headline: var(--font-headline-stack);
+  --font-subtitle: var(--font-subtitle-stack);
+  --font-body: var(--font-body-stack);
+}
+
+:root {
+  --bracket: 0.75rem;
+  --font-headline-stack: var(--font-headline-latin), 'Helvetica Neue', Arial, sans-serif;
+  --font-subtitle-stack: var(--font-subtitle-latin), Georgia, serif;
+  --font-body-stack: var(--font-body-latin), 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Digits and Latin names fall through to the brand fonts; Arabic letters use the Arabic font. */
+[lang='ar'] {
+  --font-headline-stack: var(--font-arabic), var(--font-body-latin), Tahoma, sans-serif;
+  --font-subtitle-stack: var(--font-arabic), var(--font-body-latin), Tahoma, sans-serif;
+  --font-body-stack: var(--font-arabic), var(--font-body-latin), Tahoma, sans-serif;
+  font-family: var(--font-body-stack);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-black);
+    line-height: 1.6;
+  }
+  h1, h2, h3, .headline {
+    font-family: var(--font-headline);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  button, [role='button'], label[for], select, summary { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+}
+
+/* Arabic letters join up, so they are never slanted or tracked. Unlayered, so it beats every utility. */
+[lang='ar'], [lang='ar'] *:not([lang='en'], [lang='en'] *) {
+  font-style: normal;
+  letter-spacing: normal;
+}
+[lang='ar'] :is(h1, h2, h3, .headline) { line-height: 1.35; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

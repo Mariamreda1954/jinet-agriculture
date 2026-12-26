@@ -1,0 +1,58 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, expect, test, vi } from 'vitest'
+import { ApiError, type NamesApi, type Section } from '@/lib/api'
+import { renderWithIntl } from '@/test/render'
+import { NamesManager } from './NamesManager'
+
+const replace = vi.hoisted(() => vi.fn())
+vi.mock('next/navigation', async (original) => ({
+  ...(await original<typeof import('next/navigation')>()), useRouter: () => ({ replace }), usePathname: () => '/admin/sections',
+}))
+beforeEach(() => replace.mockClear())
+
+/** A small list in memory. `fail` makes saving fail, as a broken connection would. */
+function setup(fail?: ApiError) {
+  const rows: Section[] = [{ id: 'a', nameEn: 'Agronomy', nameAr: 'الزراعة' }]
+  const resource: NamesApi = {
+    list: async ({ page }) => ({ items: [...rows], total: rows.length, page, pageSize: 20 }),
+    create: async (input) => { if (fail) throw fail; const row = { ...input, id: 'b' }; rows.push(row); return row },
+    update: async (_, input) => { if (fail) throw fail; return Object.assign(rows[0]!, input) },
+  }
+  renderWithIntl(<NamesManager title="Sections" singular="section" resource={resource} />, 'en')
+  return userEvent.setup()
+}
+const fill = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(await screen.findByRole('button', { name: 'Add section' }))
+  await user.type(screen.getByLabelText('English name'), 'Finance')
+  await user.type(screen.getByLabelText('Arabic name'), 'المالية')
+  await user.click(screen.getByRole('button', { name: 'Save' }))
+}
+
+test('a new name joins the table and the pop-up closes', async () => {
+  const user = setup()
+  await fill(user)
+  expect(await screen.findByRole('cell', { name: 'Finance' })).toBeInTheDocument()
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('a failed save keeps the pop-up open with what was typed', async () => {
+  const user = setup(new ApiError('network'))
+  await fill(user)
+  const dialog = await screen.findByRole('dialog')
+  expect(await within(dialog).findByRole('alert')).toHaveTextContent('We could not reach the server')
+  expect(within(dialog).getByLabelText('English name')).toHaveValue('Finance')
+  expect(within(dialog).getByRole('button', { name: 'Save' })).toBeEnabled()
+})
+
+test('a reason from the server is shown beside its field', async () => {
+  const user = setup(new ApiError('validation', { nameEn: 'errors.tooLong' }))
+  await fill(user)
+  await waitFor(() => expect(screen.getByLabelText('English name')).toHaveAccessibleDescription('This is too long.'))
+})
+
+test('an ended session leads to login', async () => {
+  const user = setup(new ApiError('unauthorized'))
+  await fill(user)
+  await waitFor(() => expect(replace).toHaveBeenCalledWith(expect.stringMatching(/^\/admin\/login\?next=/)))
+})

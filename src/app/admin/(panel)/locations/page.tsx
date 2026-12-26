@@ -1,7 +1,7 @@
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = { title: 'Locations' }
+'use client'
+import { NamesManager } from '@/features/admin/NamesManager'
+import { getApi } from '@/lib/api'
 
 export default function LocationsPage() {
-  return <h1 className="text-title text-green">Locations</h1>
+  return <NamesManager title="Locations" singular="location" resource={getApi().admin.locations} />
 }

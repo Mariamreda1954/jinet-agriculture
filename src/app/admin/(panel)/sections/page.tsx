@@ -1,7 +1,7 @@
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = { title: 'Sections' }
+'use client'
+import { NamesManager } from '@/features/admin/NamesManager'
+import { getApi } from '@/lib/api'
 
 export default function SectionsPage() {
-  return <h1 className="text-title text-green">Sections</h1>
+  return <NamesManager title="Sections" singular="section" resource={getApi().admin.sections} />
 }

@@ -6,7 +6,7 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ThemeToggle } from './ThemeToggle'
 
-const links = ['home', 'about', 'services', 'projects', 'contact'] as const
+const links = ['home', 'about', 'services', 'projects', 'products', 'sustainability', 'news', 'contact'] as const
 
 export function Header() {
   const t = useTranslations('nav')

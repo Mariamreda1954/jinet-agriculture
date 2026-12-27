@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import { useTranslations } from 'next-intl'
+import { Suspense } from 'react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { company } from '@/content/company'
 import { contact } from '@/content/pages'
+import { products } from '@/content/products'
 import type { Locale } from '@/content/types'
-import { ContactForm } from '@/features/contact/ContactForm'
+import { ContactForm, ContactFormForProduct } from '@/features/contact/ContactForm'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -23,7 +25,9 @@ export default async function ContactPage({ params }: Props) {
       <section className="sec">
         <div className="w two">
           <Office locale={locale} />
-          <ContactForm subjects={contact.subjects[locale]} />
+          <Suspense fallback={<ContactForm subjects={contact.subjects[locale]} />}>
+            <ContactFormForProduct subjects={contact.subjects[locale]} products={Object.fromEntries(products.map(({ slug, title }) => [slug, title[locale]]))} />
+          </Suspense>
         </div>
       </section>
     </>

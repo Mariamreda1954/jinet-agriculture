@@ -8,10 +8,10 @@ test('switching language keeps the page and its query', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/services\?x=1$/)
 })
 
-test('the menu has the four pages of the design and marks the current one', async ({ page }) => {
+test('the menu lists the main pages and marks the current one', async ({ page }) => {
   await page.goto('/en/about')
   const menu = page.getByRole('navigation', { name: 'Main menu' })
-  await expect(menu.getByRole('link').filter({ visible: true })).toHaveText(['Home', 'About Us', 'Services', 'Projects'])
+  await expect(menu.getByRole('link').filter({ visible: true })).toHaveText(['Home', 'About Us', 'Services', 'Projects', 'Products', 'Sustainability', 'News'])
   await expect(menu.locator('[aria-current=page]')).toHaveText('About Us')
   await expect(page.getByRole('banner').getByRole('link', { name: 'Get in Touch' }).filter({ visible: true })).toHaveAttribute('href', '/en/contact')
 })
@@ -55,4 +55,34 @@ test('a dialog keeps focus inside and gives it back on close', async ({ page }) 
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(opener).toBeFocused()
+})
+
+test('the menu bar is white in light and dark mode', async ({ page }) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/en')
+    await expect(page.getByRole('banner')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  }
+})
+
+test('the menu fits on one line at every width', async ({ page }) => {
+  for (const locale of ['en', 'ar']) {
+    for (const width of [768, 1024, 1101, 1200, 1440]) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(`/${locale}`)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${locale} ${width}`).toBeLessThanOrEqual(width)
+      const tops = await page.locator('#menu a').evaluateAll((all) => new Set(all.map((a) => Math.round(a.getBoundingClientRect().top)).filter(Boolean)).size)
+      const heights = await page.locator('#menu a').evaluateAll((all) => Math.max(...all.map((a) => a.getBoundingClientRect().height)))
+      expect(tops, `${locale} ${width}`).toBeLessThanOrEqual(1)
+      expect(heights, `${locale} ${width}`).toBeLessThan(40)
+    }
+  }
+})
+
+test('the footer links to careers and the legal pages', async ({ page }) => {
+  await page.goto('/en')
+  const footer = page.getByRole('contentinfo')
+  for (const [name, path] of [['Careers', 'careers'], ['Privacy Policy', 'privacy'], ['Terms of Use', 'terms'], ['Cookie Policy', 'cookies']] as const) {
+    await expect(footer.getByRole('link', { name })).toHaveAttribute('href', `/en/${path}`)
+  }
 })

@@ -18,7 +18,11 @@
     "services": "Services",
     "projects": "Projects",
     "contact": "Get in Touch",
-    "theme": "Switch light or dark mode"
+    "theme": "Switch light or dark mode",
+    "products": "Products",
+    "sustainability": "Sustainability",
+    "news": "News",
+    "careers": "Careers"
   },
   "footer": {
     "explore": "Explore",
@@ -26,7 +30,8 @@
     "phone": "T:",
     "fax": "F:",
     "rights": "© {year} Jinet Agriculture Corporation",
-    "subsidiary": "Jinet Agriculture Corporation is a subsidiary of Hassan Allam Holding."
+    "subsidiary": "Jinet Agriculture Corporation is a subsidiary of Hassan Allam Holding.",
+    "legal": "Legal"
   },
   "demo": {
     "notice": "Demo: nothing is sent"
@@ -83,8 +88,68 @@
     "email": "Email",
     "subject": "Subject",
     "message": "Message",
-    "consent": "By sending this form, you agree that we use these details to reply to you.",
+    "consent": "By sending this form, you agree that we use these details to reply to you. See our <link>Privacy Policy</link>.",
     "send": "Send message",
-    "thanks": "Thank you. We will reply by email."
+    "thanks": "Thank you. We will reply by email.",
+    "quote": "Quote: {product}"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "News from our farms, by email.",
+    "email": "Email address",
+    "submit": "Subscribe",
+    "thanks": "Thank you for subscribing."
+  },
+  "filter": {
+    "category": "Filter by category"
+  },
+  "products": {
+    "season": "Season",
+    "available": "available",
+    "notAvailable": "not available",
+    "availableIn": "Available in {months}.",
+    "varieties": "Varieties",
+    "packaging": "Packaging",
+    "markets": "Export markets",
+    "quote": "Request a quote",
+    "back": "All products"
+  },
+  "news": {
+    "back": "All news"
+  },
+  "legal": {
+    "updated": "Last updated: {date}"
+  },
+  "careers": {
+    "section": "Section",
+    "location": "Location",
+    "type": "Type",
+    "full_time": "Full time",
+    "part_time": "Part time",
+    "view": "View and apply",
+    "none": "There are no open jobs at the moment.",
+    "noMatch": "No open jobs match these filters.",
+    "general": "Send a general application",
+    "back": "All jobs",
+    "responsibilities": "Responsibilities",
+    "skills": "Skills",
+    "qualifications": "Qualifications",
+    "apply": "Apply for this job",
+    "closed": "This job is closed and no longer takes applications.",
+    "notFound": "This job could not be found",
+    "notFoundText": "It may have been removed. Please look at our current jobs.",
+    "position": "Position",
+    "positionHint": "The kind of work you are looking for.",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "linkedin": "LinkedIn profile",
+    "coverNote": "Cover note",
+    "cv": "CV",
+    "cvHint": "PDF, DOC or DOCX, up to 5 MB.",
+    "consent": "I agree that Jinet uses these details to consider my application.",
+    "privacy": "Privacy Policy",
+    "send": "Send application",
+    "thanks": "Thank you. We have your application and will contact you if it is a match."
   }
 }

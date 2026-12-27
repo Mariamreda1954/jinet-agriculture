@@ -1,7 +1,7 @@
 import type { ProduceKind } from '@/brand/Produce'
 import type { L } from './types'
 
-/** The wording of the five public pages. English is taken word for word from docs/sources/mockup.html. */
+/** The wording of the public pages. The English of the five pages in docs/sources/mockup.html is taken from it word for word. */
 
 type Step = { title: L; text: L }
 /** The five links of the chain, on the home, services and projects pages. */
@@ -147,5 +147,36 @@ export const contact = {
   subjects: {
     en: ['Land reclamation', 'Soil and irrigation', 'Food processing', 'Distribution', 'Something else'],
     ar: ['استصلاح الأراضي', 'التربة والري', 'التصنيع الغذائي', 'التوزيع', 'موضوع آخر'],
+  },
+}
+
+export const productsPage = {
+  title: { en: 'Products', ar: 'المنتجات' },
+  lead: { en: 'Fruit, vegetables and grain, from our farms to tables in Egypt and abroad.', ar: 'فواكه وخضروات وحبوب، من مزارعنا إلى الموائد في مصر وخارجها.' },
+  list: { label: { en: 'Our range', ar: 'مجموعتنا' }, title: { en: 'Fresh from our fields', ar: 'طازجة من حقولنا' } },
+  details: { en: 'Season, varieties and packaging', ar: 'الموسم والأصناف والتعبئة' },
+}
+
+export const sustainabilityPage = {
+  title: { en: 'Sustainability', ar: 'الاستدامة' },
+  approach: { label: { en: 'Our approach', ar: 'نهجنا' }, title: { en: 'Land managed for the long term', ar: 'أرض نديرها على المدى الطويل' } },
+  pillars: { label: { en: 'Where we focus', ar: 'محاور عملنا' }, title: { en: 'Four priorities', ar: 'أربع أولويات' } },
+  figures: { label: { en: 'In figures', ar: 'بالأرقام' }, title: { en: 'What it adds up to', ar: 'ما يحققه ذلك' } },
+}
+
+export const newsPage = {
+  title: { en: 'News', ar: 'الأخبار' },
+  lead: { en: 'What is happening on our farms and in our company.', ar: 'ما يحدث في مزارعنا وشركتنا.' },
+  list: { label: { en: 'Articles', ar: 'مقالات' }, title: { en: 'Latest from Jinet', ar: 'أحدث أخبار جينيت' } },
+  more: { en: 'More news', ar: 'المزيد من الأخبار' },
+}
+
+export const careersPage = {
+  why: { label: { en: 'Why Jinet', ar: 'لماذا جينيت' }, title: { en: 'Work you can see', ar: 'عمل تراه بعينك' } },
+  jobs: { label: { en: 'Open positions', ar: 'وظائف مفتوحة' }, title: { en: 'Current jobs', ar: 'الوظائف الحالية' } },
+  general: {
+    label: { en: 'General application', ar: 'طلب توظيف عام' },
+    title: { en: 'No job that fits?', ar: 'لم تجد وظيفة مناسبة؟' },
+    text: { en: 'Send us your CV and tell us what kind of work you are looking for.', ar: 'أرسل لنا سيرتك الذاتية وأخبرنا بنوع العمل الذي تبحث عنه.' },
   },
 }

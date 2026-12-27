@@ -29,7 +29,10 @@ function link(message: string, allowed: (url: URL) => boolean = () => true) {
 const linkedin = link('errors.linkedin', ({ hostname }) => hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com'))
 
 export const CV_MAX_BYTES = 5 * 1024 * 1024
-const cv = z.custom<File>((value) => value instanceof File, 'errors.cvRequired').superRefine((file, context) => {
+/** A file input holds a list; only its first file counts. */
+const firstFile = (value: unknown) =>
+  typeof value === 'object' && value !== null && 'item' in value && 'length' in value ? (value as FileList)[0] : value
+const cv = z.preprocess(firstFile, z.custom<File>((value) => value instanceof File, 'errors.cvRequired').superRefine((file, context) => {
   if (!(file instanceof File)) return
   const message =
     !/\.(pdf|docx?)$/i.test(file.name) ? 'errors.cvType'
@@ -37,7 +40,7 @@ const cv = z.custom<File>((value) => value instanceof File, 'errors.cvRequired')
     : file.size > CV_MAX_BYTES ? 'errors.cvTooLarge'
     : null
   if (message) context.addIssue({ code: 'custom', message })
-})
+}))
 
 export const applicationSchema = z.object({
   careerId: z.string().nullable(),

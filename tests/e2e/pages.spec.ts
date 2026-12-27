@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { PRODUCTION } from '../../playwright.config'
 
-/** The headings of docs/sources/mockup.html, page by page, in order. */
+/** Every public page and its headings, in order. The first five pages come from docs/sources/mockup.html. */
 const cta = { en: 'Let’s talk about land, water and food.', ar: 'لنتحدث عن الأرض والمياه والغذاء.' }
 const pages = [
   {
@@ -27,6 +27,32 @@ const pages = [
     path: '/projects', h1: { en: 'Projects', ar: 'المشروعات' },
     h2: { en: ['From land to market', 'Details to come', cta.en], ar: ['من الأرض إلى السوق', 'التفاصيل قريبًا', cta.ar] },
   },
+  {
+    path: '/products', h1: { en: 'Products', ar: 'المنتجات' },
+    h2: { en: ['Fresh from our fields', cta.en], ar: ['طازجة من حقولنا', cta.ar] },
+  },
+  {
+    path: '/products/tomatoes', h1: { en: 'Tomatoes', ar: 'طماطم' },
+    h2: { en: ['Season, varieties and packaging', cta.en], ar: ['الموسم والأصناف والتعبئة', cta.ar] },
+  },
+  {
+    path: '/sustainability', h1: { en: 'Sustainability', ar: 'الاستدامة' },
+    h2: { en: ['Land managed for the long term', 'Four priorities', 'What it adds up to', cta.en], ar: ['أرض نديرها على المدى الطويل', 'أربع أولويات', 'ما يحققه ذلك', cta.ar] },
+  },
+  { path: '/news', h1: { en: 'News', ar: 'الأخبار' }, h2: { en: ['Latest from Jinet', cta.en], ar: ['أحدث أخبار جينيت', cta.ar] } },
+  { path: '/news/jinet-unveils-new-brand', h1: { en: 'Jinet unveils its new brand identity', ar: 'جينيت تطلق هويتها المؤسسية الجديدة' }, h2: { en: ['More news', cta.en], ar: ['المزيد من الأخبار', cta.ar] } },
+  {
+    path: '/careers', h1: { en: 'Grow with us.', ar: 'انمُ معنا.' },
+    h2: { en: ['Work you can see', 'Current jobs', 'No job that fits?'], ar: ['عمل تراه بعينك', 'الوظائف الحالية', 'لم تجد وظيفة مناسبة؟'] },
+  },
+  {
+    path: '/careers/irrigation-engineer', h1: { en: 'Irrigation Engineer', ar: 'مهندس ري' },
+    h2: { en: ['Responsibilities', 'Skills', 'Qualifications', 'Apply for this job'], ar: ['المسؤوليات', 'المهارات', 'المؤهلات', 'تقدّم لهذه الوظيفة'] },
+  },
+  { path: '/careers/apply', h1: { en: 'General application', ar: 'طلب توظيف عام' }, h2: { en: [], ar: [] } },
+  { path: '/privacy', h1: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' }, h2: { en: [], ar: [] } },
+  { path: '/terms', h1: { en: 'Terms of Use', ar: 'شروط الاستخدام' }, h2: { en: [], ar: [] } },
+  { path: '/cookies', h1: { en: 'Cookie Policy', ar: 'سياسة ملفات تعريف الارتباط' }, h2: { en: [], ar: [] } },
   { path: '/contact', h1: { en: 'Get in Touch', ar: 'تواصل معنا' }, h2: { en: [], ar: [] } },
 ] as const
 
@@ -60,7 +86,9 @@ for (const locale of ['en', 'ar'] as const) {
 
       test('shows nothing unconfirmed in production', async ({ page }) => {
         expect((await page.goto(`${PRODUCTION}/${locale}${path}`))?.status()).toBe(200)
-        expect(await page.locator('body').innerText()).not.toMatch(/To confirm|قيد التأكيد|12,000|150,000|Demo:/)
+        expect(await page.locator('body').innerText()).not.toMatch(/To confirm|قيد التأكيد|12,000|150,000|40%|1,500|2026-|Netherlands|هولندا|Demo:/)
+        // Only the legal pages carry a date that Jinet has published itself.
+        if (!/privacy|terms|cookies/.test(path)) expect(await page.locator('main').innerText()).not.toMatch(/2026/)
       })
     })
   }
@@ -71,8 +99,9 @@ for (const locale of ['en', 'ar'] as const) {
       await page.goto(`/${locale}${path}`)
       for (const href of await page.locator('a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) links.add(href)
     }
-    expect(links.size).toBeGreaterThanOrEqual(10)
-    for (const href of links) expect((await request.get(href)).status(), href).toBe(200)
+    expect(links.size).toBeGreaterThanOrEqual(30)
+    const answers = await Promise.all([...links].map(async (href) => [href, (await request.get(href)).status()] as const))
+    expect(answers.filter(([, status]) => status !== 200)).toEqual([])
   })
 }
 

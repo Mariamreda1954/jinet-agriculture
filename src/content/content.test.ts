@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { company } from './company'
 import { images } from './images'
@@ -20,6 +20,12 @@ function pairs(value: unknown, path: string, found: [string, { en: unknown; ar: 
   return found
 }
 const all = pairs(everything, 'content')
+
+// The client asked for the parent company to be left out of the whole site.
+it('never names the parent company', () => {
+  const messages = ['en', 'ar'].map((locale) => readFileSync(`messages/${locale}.json`, 'utf8'))
+  for (const text of [JSON.stringify(everything), ...messages]) expect(text.match(/.{0,40}(hassan ?allam|حسن علام|subsidiary).{0,20}/gi) ?? []).toEqual([])
+})
 
 it('has the agreed number of entries', () => {
   expect([services.length, projects.length, products.length, articles.length]).toEqual([6, 6, 9, 4])

@@ -1,7 +1,6 @@
 {
   "site": {
     "name": "Jinet Agriculture Corporation",
-    "tagline": "A Hassan Allam Holding company",
     "description": "Jinet Agriculture Corporation advances sustainable agriculture and innovative land management in Egypt, from land reclamation to food processing and distribution.",
     "short": "Jinet"
   },
@@ -33,7 +32,6 @@
     "phone": "T:",
     "fax": "F:",
     "rights": "© {year} Jinet Agriculture Corporation",
-    "subsidiary": "Jinet Agriculture Corporation is a subsidiary of Hassan Allam Holding.",
     "legal": "Legal"
   },
   "demo": {

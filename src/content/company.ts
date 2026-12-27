@@ -49,8 +49,8 @@ export const company = {
   overview: {
     title: { en: 'Rooted in Egypt. Growing for the future.', ar: 'جذورنا في مصر. ونموّنا من أجل المستقبل.' },
     intro: {
-      en: 'A Hassan Allam Holding company advancing sustainable agriculture and innovative land management in Egypt.',
-      ar: 'إحدى شركات مجموعة حسن علام القابضة، تطوّر الزراعة المستدامة والإدارة المبتكرة للأراضي في مصر.',
+      en: 'Advancing sustainable agriculture and innovative land management in Egypt.',
+      ar: 'نطوّر الزراعة المستدامة والإدارة المبتكرة للأراضي في مصر.',
     },
     body: {
       en: [
@@ -64,15 +64,6 @@ export const company = {
         'وتسهم هذه القدرات مجتمعة في الأمن الغذائي والنمو الاقتصادي والاستدامة البيئية.',
       ],
     } satisfies LList,
-  },
-
-  parent: {
-    url: 'https://www.hassanallam.com',
-    title: { en: 'Part of Hassan Allam Holding', ar: 'جزء من مجموعة حسن علام القابضة' },
-    text: {
-      en: 'Jinet is a subsidiary of Hassan Allam Holding, one of the leading engineering, construction and infrastructure groups in Egypt and the region. The Group’s engineering heritage, financial strength and long-term outlook give Jinet the foundation to build agriculture at scale.',
-      ar: 'جينيت شركة تابعة لمجموعة حسن علام القابضة، إحدى المجموعات الرائدة في الهندسة والمقاولات والبنية التحتية في مصر والمنطقة. ويمنح الإرث الهندسي للمجموعة وقوتها المالية ورؤيتها طويلة الأمد جينيت الأساس لبناء زراعة واسعة النطاق.',
-    },
   },
 
   vision: {
@@ -92,7 +83,7 @@ export const company = {
   ] satisfies TextBlock[],
 
   milestones: [
-    { year: 2015, title: { en: 'Jinet is founded', ar: 'تأسيس جينيت' }, text: { en: 'Established as the agriculture arm of Hassan Allam Holding.', ar: 'تأسست ذراعًا زراعيًا لمجموعة حسن علام القابضة.' } },
+    { year: 2015, title: { en: 'Jinet is founded', ar: 'تأسيس جينيت' }, text: { en: 'Jinet Agriculture Corporation is established.', ar: 'تأسست جينيت – مؤسسة زراعية.' } },
     { year: 2018, title: { en: 'First reclamation project', ar: 'أول مشروع استصلاح' }, text: { en: 'Work begins on our first desert reclamation site.', ar: 'بدء العمل في أول موقع لاستصلاح الأراضي الصحراوية.' } },
     { year: 2020, title: { en: 'First export season', ar: 'أول موسم تصدير' }, text: { en: 'Citrus shipped to Gulf and European customers.', ar: 'شحن الموالح إلى عملاء في الخليج وأوروبا.' } },
     { year: 2022, title: { en: 'Processing and distribution', ar: 'التصنيع والتوزيع' }, text: { en: 'Pack-house and export hub come online.', ar: 'تشغيل محطة التعبئة ومركز التصدير.' } },
@@ -157,13 +148,12 @@ export const company = {
       ar: 'انضم إلى مهندسين زراعيين ومهندسين وفنيين وفرق أعمال يصنعون مستقبل الزراعة المصرية.',
     },
     why: {
-      en: 'At Jinet, your work is visible in every field we reclaim and every harvest we ship. We offer meaningful careers across agronomy, engineering, operations, processing, logistics and corporate functions, with the training and stability of a Hassan Allam Holding company.',
-      ar: 'في جينيت، يظهر أثر عملك في كل حقل نستصلحه وكل حصاد نشحنه. نوفر مسارات مهنية هادفة في الهندسة الزراعية والهندسة والعمليات والتصنيع والخدمات اللوجستية والإدارات المركزية، مع التدريب والاستقرار اللذين توفرهما شركات مجموعة حسن علام القابضة.',
+      en: 'At Jinet, your work is visible in every field we reclaim and every harvest we ship. We offer meaningful careers across agronomy, engineering, operations, processing, logistics and corporate functions.',
+      ar: 'في جينيت، يظهر أثر عملك في كل حقل نستصلحه وكل حصاد نشحنه. نوفر مسارات مهنية هادفة في الهندسة الزراعية والهندسة والعمليات والتصنيع والخدمات اللوجستية والإدارات المركزية.',
     },
     reasons: [
       { title: { en: 'Purpose you can see', ar: 'أثر تراه بعينك' }, text: { en: 'Watch desert become farmland, and know you helped feed a nation.', ar: 'شاهد الصحراء تتحول إلى أرض زراعية، واعلم أنك أسهمت في إطعام وطن.' } },
       { title: { en: 'Learn in the field', ar: 'تعلّم في الميدان' }, text: { en: 'Hands-on training in modern irrigation, agronomy and food processing.', ar: 'تدريب عملي على الري الحديث وعلوم المحاصيل والتصنيع الغذائي.' } },
-      { title: { en: 'Backed by a leader', ar: 'بدعم من رائد' }, text: { en: 'The stability and reach of Hassan Allam Holding.', ar: 'استقرار مجموعة حسن علام القابضة وانتشارها.' } },
       { title: { en: 'Grow your career', ar: 'طوّر مسيرتك المهنية' }, text: { en: 'Clear paths across farms, plants, logistics and corporate roles.', ar: 'مسارات واضحة عبر المزارع والمصانع والخدمات اللوجستية والإدارات المركزية.' } },
     ] satisfies TextBlock[],
   },

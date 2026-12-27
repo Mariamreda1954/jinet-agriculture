@@ -92,6 +92,11 @@ for (const locale of ['en', 'ar'] as const) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
       })
 
+      test('does not name the parent company', async ({ page }) => {
+        await page.goto(`/${locale}${path}`)
+        expect(await page.content()).not.toMatch(/hassan ?allam|حسن علام/i)
+      })
+
       test('shows nothing unconfirmed in production', async ({ page }) => {
         expect((await page.goto(`${PRODUCTION}/${locale}${path}`))?.status()).toBe(200)
         expect(await page.locator('body').innerText()).not.toMatch(/To confirm|قيد التأكيد|12,000|150,000|40%|1,500|2026-|Netherlands|هولندا|Demo:/)

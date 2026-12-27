@@ -35,7 +35,7 @@ export default async function CareersPage({ params }: Props) {
           <p>{why[locale]}</p>
         </div>
         <div className="w">
-          <div className="vals four">{reasons.map((reason) => <div key={reason.title.en}><h3>{reason.title[locale]}</h3><p>{reason.text[locale]}</p></div>)}</div>
+          <div className="vals">{reasons.map((reason) => <div key={reason.title.en}><h3>{reason.title[locale]}</h3><p>{reason.text[locale]}</p></div>)}</div>
         </div>
       </section>
       <section className="sec panel" id="jobs">

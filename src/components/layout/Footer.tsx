@@ -17,7 +17,6 @@ export function Footer() {
       <div className="w cols">
         <div>
           <Link href="/" className="logo"><Logo locale={locale} variant="full" /></Link>
-          <p>{t('footer.subsidiary')}</p>
           <NewsletterForm />
         </div>
         <nav aria-label={t('footer.explore')}>

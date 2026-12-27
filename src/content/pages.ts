@@ -51,11 +51,11 @@ export const home = {
     title: { en: 'Making farmland where there was none', ar: 'نصنع أرضًا زراعية حيث لم تكن' },
     text: {
       en: [
-        'Jinet Agriculture Corporation, a subsidiary of Hassan Allam Holding, is committed to advancing sustainable agricultural practices and innovative land management.',
+        'Jinet Agriculture Corporation is committed to advancing sustainable agricultural practices and innovative land management.',
         'We specialize in land reclamation. Our approach also includes food processing and local and international distribution, contributing to food security, economic growth and environmental sustainability.',
       ],
       ar: [
-        'تلتزم جينيت – مؤسسة زراعية، إحدى شركات مجموعة حسن علام القابضة، بتطوير الممارسات الزراعية المستدامة والإدارة المبتكرة للأراضي.',
+        'تلتزم جينيت – مؤسسة زراعية بتطوير الممارسات الزراعية المستدامة والإدارة المبتكرة للأراضي.',
         'نتخصص في استصلاح الأراضي، ويشمل نهجنا أيضًا التصنيع الغذائي والتوزيع المحلي والدولي، بما يسهم في الأمن الغذائي والنمو الاقتصادي والاستدامة البيئية.',
       ],
     },
@@ -79,8 +79,8 @@ export const cta = {
 export const about = {
   title: { en: 'About Us', ar: 'من نحن' },
   lead: {
-    en: 'A subsidiary of Hassan Allam Holding, working to modernise how Egypt uses its land.',
-    ar: 'إحدى شركات مجموعة حسن علام القابضة، تعمل على تحديث طريقة استخدام الأراضي في مصر.',
+    en: 'Working to modernise how Egypt uses its land.',
+    ar: 'نعمل على تحديث طريقة استخدام الأراضي في مصر.',
   },
   who: {
     label: { en: 'Who we are', ar: 'تعرّف علينا' },

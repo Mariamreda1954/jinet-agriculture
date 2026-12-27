@@ -31,11 +31,11 @@ export const articles: Article[] = [
     },
     body: {
       en: [
-        'Jinet Agriculture Corporation, a subsidiary of Hassan Allam Holding, has introduced a new brand identity that expresses its commitment to sustainability, premium quality and authenticity.',
+        'Jinet Agriculture Corporation has introduced a new brand identity that expresses its commitment to sustainability, premium quality and authenticity.',
         'At its heart are “Jinet’s Brackets” — the J of the wordmark mirrored to form the T — symbolising a corporation with endless room to expand and to hold future sub-brands such as Jinet Organics.',
       ],
       ar: [
-        'قدّمت جينيت – مؤسسة زراعية، التابعة لمجموعة حسن علام القابضة، هويتها المؤسسية الجديدة التي تعبّر عن التزامها بالاستدامة والجودة الفائقة والأصالة.',
+        'قدّمت جينيت – مؤسسة زراعية هويتها المؤسسية الجديدة التي تعبّر عن التزامها بالاستدامة والجودة الفائقة والأصالة.',
         'وفي قلب الهوية «أقواس جينيت»؛ حيث ينعكس حرف J في الشعار ليشكّل حرف T، في رمز لمؤسسة تتسع للتوسع بلا حدود ولاحتضان علامات مستقبلية مثل جينيت أورجانيكس.',
       ],
     },

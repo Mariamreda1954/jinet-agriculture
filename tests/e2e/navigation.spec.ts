@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test('switching language keeps the page and its query', async ({ page }) => {
   await page.goto('/en/services?x=1')
@@ -8,12 +8,82 @@ test('switching language keeps the page and its query', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/services\?x=1$/)
 })
 
-test('the menu lists the main pages and marks the current one', async ({ page }) => {
-  await page.goto('/en/about')
-  const menu = page.getByRole('navigation', { name: 'Main menu' })
-  await expect(menu.getByRole('link').filter({ visible: true })).toHaveText(['Home', 'About Us', 'Services', 'Projects', 'Products', 'Sustainability', 'News', 'Careers'])
-  await expect(menu.locator('[aria-current=page]')).toHaveText('About Us')
+const bar = (page: Page) => page.getByRole('navigation', { name: 'Main menu' })
+const visibleLinks = (page: Page) => bar(page).getByRole('link').filter({ visible: true })
+const main = ['Home', 'About Us', 'Services', 'Projects', 'Products']
+const lists = {
+  'About Us': [['Overview', 'about'], ['Vision, Mission & Values', 'about/vision'], ['Sustainability', 'sustainability'], ['News & Media', 'news'], ['Careers', 'careers']],
+  Services: [
+    ['Land Reclamation', 'services/land-reclamation'], ['Soil Enhancement', 'services/soil-enhancement'], ['Irrigation Development', 'services/irrigation-development'],
+    ['Modern Farming & Cultivation', 'services/modern-farming'], ['Food Processing', 'services/food-processing'], ['Local & International Distribution', 'services/distribution'],
+  ],
+} as const
+
+test('the menu has five entries and the contact button', async ({ page }) => {
+  await page.goto('/en')
+  await expect(visibleLinks(page)).toHaveText(main)
   await expect(page.getByRole('banner').getByRole('link', { name: 'Get in Touch' }).filter({ visible: true })).toHaveAttribute('href', '/en/contact')
+  await expect(page.getByRole('banner')).not.toContainText('Hassan Allam')
+})
+
+for (const [name, items] of Object.entries(lists)) {
+  test(`the ${name} list opens on hover and by keyboard`, async ({ page }) => {
+    await page.goto('/en')
+    const list = page.getByRole('list', { name })
+    await bar(page).getByRole('link', { name, exact: true }).hover()
+    await expect(list.getByRole('link')).toHaveText(items.map(([label]) => label))
+    for (const [label, path] of items) await expect(list.getByRole('link', { name: label })).toHaveAttribute('href', `/en/${path}`)
+    // The pointer can travel into the list without it closing.
+    await list.getByRole('link').last().hover()
+    await expect(list).toBeVisible()
+    await page.mouse.move(700, 700)
+    await expect(list).toBeHidden()
+
+    const toggle = page.getByRole('button', { name: `Show ${name}` })
+    await toggle.focus()
+    await page.keyboard.press('Enter')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await page.keyboard.press('Tab')
+    await expect(list.getByRole('link').first()).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(list).toBeHidden()
+    await expect(toggle).toBeFocused()
+  })
+}
+
+test('only one list is open, and following a link closes it', async ({ page }) => {
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'Show About Us' }).click()
+  await expect(page.getByRole('list', { name: 'About Us' })).toBeVisible()
+  await page.getByRole('button', { name: 'Show Services' }).click()
+  await expect(page.getByRole('list', { name: 'About Us' })).toBeHidden()
+  await page.getByRole('list', { name: 'Services' }).getByRole('link', { name: 'Food Processing' }).click()
+  await expect(page).toHaveURL(/services\/food-processing$/)
+  await expect(page.locator('h1')).toHaveText('Food Processing')
+  await page.mouse.move(700, 700)
+  await expect(page.getByRole('list', { name: 'Services' })).toBeHidden()
+})
+
+test('the entry of the current section is marked', async ({ page }) => {
+  for (const [path, name] of [['careers', 'About Us'], ['about/vision', 'About Us'], ['services/distribution', 'Services'], ['products/wheat', 'Products']]) {
+    await page.goto(`/en/${path}`)
+    await expect(bar(page).locator('.here')).toHaveText([name!])
+  }
+})
+
+test('on a phone the lists open inside the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  for (const [locale, menu, show, last] of [['en', 'Menu', 'Show Services', 'Local & International Distribution'], ['ar', 'القائمة', 'عرض خدماتنا', 'التوزيع المحلي والدولي']] as const) {
+    await page.goto(`/${locale}`)
+    await page.getByRole('button', { name: menu, exact: true }).click()
+    await page.getByRole('button', { name: show }).click()
+    const link = page.getByRole('banner').getByRole('link', { name: last })
+    await link.scrollIntoViewIfNeeded()
+    await expect(link).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+    await link.click()
+    await expect(page).toHaveURL(/services\/distribution$/)
+  }
 })
 
 test('skip to content moves past the menu', async ({ page }) => {
@@ -67,12 +137,12 @@ test('the menu bar is white in light and dark mode', async ({ page }) => {
 
 test('the menu fits on one line at every width', async ({ page }) => {
   for (const locale of ['en', 'ar']) {
-    for (const width of [768, 1024, 1101, 1140, 1200, 1440]) {
+    for (const width of [768, 1000, 1001, 1100, 1440]) {
       await page.setViewportSize({ width, height: 800 })
       await page.goto(`/${locale}`)
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${locale} ${width}`).toBeLessThanOrEqual(width)
-      const tops = await page.locator('#menu a').evaluateAll((all) => new Set(all.map((a) => Math.round(a.getBoundingClientRect().top)).filter(Boolean)).size)
-      const heights = await page.locator('#menu a').evaluateAll((all) => Math.max(...all.map((a) => a.getBoundingClientRect().height)))
+      const tops = await page.locator('#menu > a, #menu > div > a').evaluateAll((all) => new Set(all.map((a) => Math.round(a.getBoundingClientRect().top)).filter(Boolean)).size)
+      const heights = await page.locator('#menu > a, #menu > div > a').evaluateAll((all) => Math.max(...all.map((a) => a.getBoundingClientRect().height)))
       expect(tops, `${locale} ${width}`).toBeLessThanOrEqual(1)
       expect(heights, `${locale} ${width}`).toBeLessThan(40)
       const button = await page.locator('.tools .btn').evaluate((e) => e.getBoundingClientRect().height)

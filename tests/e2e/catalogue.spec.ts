@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test'
+import { PRODUCTION } from '../../playwright.config'
 import { articles } from '../../src/content/news'
 import { products } from '../../src/content/products'
+import { services } from '../../src/content/services'
 
-test('every product and article opens in both languages', async ({ request }) => {
-  const paths = [...products.map((p) => `products/${p.slug}`), ...articles.map((a) => `news/${a.slug}`)]
+test('every service, product and article opens in both languages', async ({ request }) => {
+  const paths = [...services.map((s) => `services/${s.slug}`), ...products.map((p) => `products/${p.slug}`), ...articles.map((a) => `news/${a.slug}`)]
   const answers = await Promise.all(paths.flatMap((path) => ['en', 'ar'].map(async (locale) => [`/${locale}/${path}`, (await request.get(`/${locale}/${path}`)).status()] as const)))
   expect(answers.filter(([, status]) => status !== 200)).toEqual([])
-  for (const path of ['products/nothing', 'news/nothing']) expect((await request.get(`/en/${path}`)).status(), path).toBe(404)
+  for (const path of ['services/nothing', 'products/nothing', 'news/nothing']) expect((await request.get(`/en/${path}`)).status(), path).toBe(404)
 })
 
 for (const [path, name, all, some] of [['products', 'Vegetables', 9, 4], ['news', 'Company News', 4, 2]] as const) {
@@ -29,4 +31,13 @@ test('the season is written in words, not only in colour', async ({ page }) => {
   await expect(months).toHaveCount(12)
   await expect(months.nth(3)).toContainText('available')
   await expect(months.nth(0)).toContainText('not available')
+})
+
+test('answers that Jinet has not confirmed are marked in preview and hidden in production', async ({ page }) => {
+  await page.goto('/en/services/food-processing')
+  await expect(page.getByText('Which certifications apply?')).toBeVisible()
+  await expect(page.getByRole('main')).toContainText('To confirm')
+  await page.goto(`${PRODUCTION}/en/services/food-processing`)
+  await expect(page.locator('h1')).toBeVisible()
+  await expect(page.getByText('Which certifications apply?')).toHaveCount(0)
 })

@@ -21,8 +21,11 @@
     "theme": "Switch light or dark mode",
     "products": "Products",
     "sustainability": "Sustainability",
-    "news": "News",
-    "careers": "Careers"
+    "news": "News & Media",
+    "careers": "Careers",
+    "overview": "Overview",
+    "vision": "Vision, Mission & Values",
+    "show": "Show {name}"
   },
   "footer": {
     "explore": "Explore",
@@ -151,5 +154,13 @@
     "privacy": "Privacy Policy",
     "send": "Send application",
     "thanks": "Thank you. We have your application and will contact you if it is a match."
+  },
+  "services": {
+    "overview": "Overview",
+    "technologies": "Technologies",
+    "steps": "How we work",
+    "benefits": "Benefits",
+    "faq": "Questions and answers",
+    "back": "All services"
   }
 }

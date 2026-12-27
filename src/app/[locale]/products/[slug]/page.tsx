@@ -70,7 +70,7 @@ function Details({ product, locale }: { product: Product; locale: Locale }) {
         </div>
       </div>
       <div className="w">
-        <div className="gal">{gallery.slice(0, 3).map((name, i) => <Photo key={name} name={name} className={i === 0 ? 'tall' : undefined} sizes="(max-width: 760px) 50vw, 470px" />)}</div>
+        <div className="gal even">{gallery.slice(0, 3).map((name, i) => <Photo key={name} name={name} className={i === 0 ? 'tall' : undefined} sizes="(max-width: 760px) 50vw, 470px" />)}</div>
       </div>
     </section>
   )

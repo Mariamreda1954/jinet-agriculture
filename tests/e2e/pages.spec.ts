@@ -21,11 +21,19 @@ const pages = [
   },
   {
     path: '/services', h1: { en: 'Services', ar: 'خدماتنا' },
-    h2: { en: ['Five services, one chain', 'Fruits and vegetables', cta.en], ar: ['خمس خدمات في سلسلة واحدة', 'فواكه وخضروات', cta.ar] },
+    h2: { en: ['Six services, one chain', 'Fruits and vegetables', cta.en], ar: ['ست خدمات في سلسلة واحدة', 'فواكه وخضروات', cta.ar] },
   },
   {
     path: '/projects', h1: { en: 'Projects', ar: 'المشروعات' },
     h2: { en: ['From land to market', 'Details to come', cta.en], ar: ['من الأرض إلى السوق', 'التفاصيل قريبًا', cta.ar] },
+  },
+  {
+    path: '/about/vision', h1: { en: 'Vision, Mission & Values', ar: 'الرؤية والرسالة والقيم' },
+    h2: { en: ['Our vision', 'Our mission', 'Our values', cta.en], ar: ['رؤيتنا', 'رسالتنا', 'قيمنا', cta.ar] },
+  },
+  {
+    path: '/services/land-reclamation', h1: { en: 'Land Reclamation', ar: 'استصلاح الأراضي' },
+    h2: { en: ['Overview', 'Technologies', 'How we work', 'Benefits', 'Questions and answers', cta.en], ar: ['نظرة عامة', 'التقنيات', 'كيف نعمل', 'الفوائد', 'أسئلة وأجوبة', cta.ar] },
   },
   {
     path: '/products', h1: { en: 'Products', ar: 'المنتجات' },
@@ -39,7 +47,7 @@ const pages = [
     path: '/sustainability', h1: { en: 'Sustainability', ar: 'الاستدامة' },
     h2: { en: ['Land managed for the long term', 'Four priorities', 'What it adds up to', cta.en], ar: ['أرض نديرها على المدى الطويل', 'أربع أولويات', 'ما يحققه ذلك', cta.ar] },
   },
-  { path: '/news', h1: { en: 'News', ar: 'الأخبار' }, h2: { en: ['Latest from Jinet', cta.en], ar: ['أحدث أخبار جينيت', cta.ar] } },
+  { path: '/news', h1: { en: 'News & Media', ar: 'الأخبار والإعلام' }, h2: { en: ['Latest from Jinet', cta.en], ar: ['أحدث أخبار جينيت', cta.ar] } },
   { path: '/news/jinet-unveils-new-brand', h1: { en: 'Jinet unveils its new brand identity', ar: 'جينيت تطلق هويتها المؤسسية الجديدة' }, h2: { en: ['More news', cta.en], ar: ['المزيد من الأخبار', cta.ar] } },
   {
     path: '/careers', h1: { en: 'Grow with us.', ar: 'انمُ معنا.' },
@@ -105,8 +113,8 @@ for (const locale of ['en', 'ar'] as const) {
   })
 }
 
-test('lists the five services and the four kinds of produce', async ({ page }) => {
-  const names = ['Land reclamation', 'Soil enhancement', 'Irrigation development', 'Food processing', 'Local and international distribution']
+test('lists the six services and the four kinds of produce', async ({ page }) => {
+  const names = ['Land reclamation', 'Soil enhancement', 'Irrigation development', 'Modern farming and cultivation', 'Food processing', 'Local and international distribution']
   for (const path of ['', '/services', '/projects']) {
     await page.goto(`/en${path}`)
     await expect(page.locator('[data-services] h3')).toHaveText(names)

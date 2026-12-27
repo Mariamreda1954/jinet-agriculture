@@ -9,6 +9,7 @@ import { fontVariables } from '@/brand/fonts'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { themeScript } from '@/components/layout/themeScript'
+import { services } from '@/content/services'
 import type { Locale } from '@/content/types'
 import { routing } from '@/i18n/routing'
 import { readEnv } from '@/lib/env'
@@ -36,7 +37,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <NextIntlClientProvider>
-          <Header />
+          <Header services={services.map(({ slug, title }) => ({ href: `/services/${slug}`, label: title[locale] }))} />
           <main id="content" tabIndex={-1} className="outline-none">{children}</main>
           <Footer />
         </NextIntlClientProvider>

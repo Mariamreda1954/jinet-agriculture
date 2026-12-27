@@ -4,34 +4,47 @@ import { useEffect, useRef, useState } from 'react'
 import { Logo } from '@/brand/Logo'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitch } from './LanguageSwitch'
+import { MenuGroup, type MenuLink } from './MenuGroup'
 import { ThemeToggle } from './ThemeToggle'
 
-const links = ['home', 'about', 'services', 'projects', 'products', 'sustainability', 'news', 'careers', 'contact'] as const
+type Group = 'about' | 'services'
+/** hover: closes when the pointer leaves. click: stays until it is closed. */
+type OpenList = { name: Group; by: 'hover' | 'click' } | null
 
-export function Header() {
+/** The service links come from the layout, so the long service texts stay out of the browser's download. */
+export function Header({ services }: { services: MenuLink[] }) {
   const t = useTranslations('nav')
   const locale = useLocale()
   const path = usePathname()
   const [open, setOpen] = useState(false)
+  const [list, setList] = useState<OpenList>(null)
   const [openedOn, setOpenedOn] = useState(path)
   const header = useRef<HTMLElement>(null)
   const burger = useRef<HTMLButtonElement>(null)
 
-  // Following a link closes the menu.
+  // Following a link closes everything.
   if (openedOn !== path) {
     setOpenedOn(path)
     setOpen(false)
+    setList(null)
   }
 
   useEffect(() => {
-    if (!open) return
+    if (!open && !list) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
-      setOpen(false)
-      burger.current?.focus()
+      if (list) {
+        setList(null)
+        header.current?.querySelector<HTMLElement>(`[aria-controls="menu-${list.name}"]`)?.focus()
+      } else {
+        setOpen(false)
+        burger.current?.focus()
+      }
     }
     const onPointer = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setOpen(false)
+      if (header.current?.contains(event.target as Node)) return
+      setOpen(false)
+      setList(null)
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer)
@@ -39,7 +52,33 @@ export function Header() {
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer)
     }
-  }, [open])
+  }, [open, list])
+
+  const groups: Record<Group, MenuLink[]> = {
+    about: [
+      { href: '/about', label: t('overview') },
+      { href: '/about/vision', label: t('vision') },
+      { href: '/sustainability', label: t('sustainability') },
+      { href: '/news', label: t('news') },
+      { href: '/careers', label: t('careers') },
+    ],
+    services,
+  }
+  const within = (href: string) => path === href || (href !== '/' && path.startsWith(`${href}/`))
+  const group = (name: Group) => (
+    <MenuGroup
+      id={`menu-${name}`} href={`/${name}`} label={t(name)} links={groups[name]} path={path}
+      here={within(`/${name}`) || groups[name].some(({ href }) => within(href))}
+      open={list?.name === name}
+      onHover={(over) => setList((now) => (over ? (now?.name === name ? now : { name, by: 'hover' }) : now?.name === name && now.by === 'hover' ? null : now))}
+      onToggle={() => setList((now) => (now?.name === name && now.by === 'click' ? null : { name, by: 'click' }))}
+      onLeave={() => setList((now) => (now?.name === name ? null : now))}
+    />
+  )
+  const link = (name: 'home' | 'projects' | 'products' | 'contact', className = '') => {
+    const href = name === 'home' ? '/' : `/${name}`
+    return <Link href={href} className={within(href) ? `${className} here` : className} aria-current={path === href ? 'page' : undefined}>{t(name)}</Link>
+  }
 
   return (
     <header ref={header} className="top">
@@ -47,12 +86,13 @@ export function Header() {
       <div className="w bar">
         <Link href="/" className="logo"><Logo locale={locale} variant={locale === 'ar' ? 'full' : 'wordmark'} /></Link>
         <nav id="menu" aria-label={t('main')} className={open ? 'menu open' : 'menu'}>
-          {links.map((name) => {
-            const href = name === 'home' ? '/' : `/${name}`
-            const current = path === href || (name !== 'home' && path.startsWith(`${href}/`))
-            // On wide screens "Get in Touch" is the green button instead.
-            return <Link key={name} href={href} className={name === 'contact' ? 'mob' : undefined} aria-current={current ? 'page' : undefined}>{t(name)}</Link>
-          })}
+          {link('home')}
+          {group('about')}
+          {group('services')}
+          {link('projects')}
+          {link('products')}
+          {/* On wide screens "Get in Touch" is the green button instead. */}
+          {link('contact', 'mob')}
         </nav>
         <div className="tools">
           <LanguageSwitch />

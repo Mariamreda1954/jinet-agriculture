@@ -4,25 +4,35 @@ import type { L } from './types'
 /** The wording of the public pages. The English of the five pages in docs/sources/mockup.html is taken from it word for word. */
 
 type Step = { title: L; text: L }
-/** The five links of the chain, on the home, services and projects pages. */
-export const chain: Step[] = [
+/** The six links of the chain, on the home, services and projects pages. slug: its page under /services. */
+export const chain: (Step & { slug: string })[] = [
   {
+    slug: 'land-reclamation',
     title: { en: 'Land reclamation', ar: 'استصلاح الأراضي' },
     text: { en: 'Transforming underutilized land into fertile areas ready for farming.', ar: 'تحويل الأراضي غير المستغلة إلى مساحات خصبة جاهزة للزراعة.' },
   },
   {
+    slug: 'soil-enhancement',
     title: { en: 'Soil enhancement', ar: 'تحسين التربة' },
     text: { en: 'Improving soil so that reclaimed land can support healthy, productive crops.', ar: 'تحسين التربة لتصبح الأرض المستصلحة قادرة على إنتاج محاصيل سليمة ووفيرة.' },
   },
   {
+    slug: 'irrigation-development',
     title: { en: 'Irrigation development', ar: 'تطوير أنظمة الري' },
     text: { en: 'Designing and building irrigation that brings water where the land needs it.', ar: 'تصميم وتنفيذ أنظمة ري توصل المياه إلى حيث تحتاجها الأرض.' },
   },
   {
+    slug: 'modern-farming',
+    title: { en: 'Modern farming and cultivation', ar: 'الزراعة الحديثة' },
+    text: { en: 'Growing crops with modern, efficient methods suited to each field.', ar: 'زراعة المحاصيل بأساليب حديثة وفعالة تناسب كل حقل.' },
+  },
+  {
+    slug: 'food-processing',
     title: { en: 'Food processing', ar: 'التصنيع الغذائي' },
     text: { en: 'Preparing fresh produce for the market under controlled conditions.', ar: 'تجهيز المنتجات الطازجة للسوق في ظروف خاضعة للرقابة.' },
   },
   {
+    slug: 'distribution',
     title: { en: 'Local and international distribution', ar: 'التوزيع المحلي والدولي' },
     text: { en: 'Delivering to customers in Egypt and abroad.', ar: 'التوصيل إلى العملاء في مصر وخارجها.' },
   },
@@ -108,10 +118,18 @@ export const about = {
   },
 }
 
+export const visionPage = {
+  title: { en: 'Vision, Mission & Values', ar: 'الرؤية والرسالة والقيم' },
+  lead: { en: 'What we work towards, and how we work.', ar: 'ما نسعى إليه، وكيف نعمل.' },
+  vision: { en: 'Our vision', ar: 'رؤيتنا' },
+  mission: { en: 'Our mission', ar: 'رسالتنا' },
+  values: { en: 'Our values', ar: 'قيمنا' },
+}
+
 export const services = {
   title: { en: 'Services', ar: 'خدماتنا' },
   lead: { en: 'From raw land to fresh produce, under one company.', ar: 'من الأرض الخام إلى المنتجات الطازجة، في شركة واحدة.' },
-  list: { label: { en: 'What we do', ar: 'ماذا نقدم' }, title: { en: 'Five services, one chain', ar: 'خمس خدمات في سلسلة واحدة' } },
+  list: { label: { en: 'What we do', ar: 'ماذا نقدم' }, title: { en: 'Six services, one chain', ar: 'ست خدمات في سلسلة واحدة' } },
   produce: {
     label: { en: 'Our produce', ar: 'منتجاتنا' },
     title: { en: 'Fruits and vegetables', ar: 'فواكه وخضروات' },
@@ -165,7 +183,7 @@ export const sustainabilityPage = {
 }
 
 export const newsPage = {
-  title: { en: 'News', ar: 'الأخبار' },
+  title: { en: 'News & Media', ar: 'الأخبار والإعلام' },
   lead: { en: 'What is happening on our farms and in our company.', ar: 'ما يحدث في مزارعنا وشركتنا.' },
   list: { label: { en: 'Articles', ar: 'مقالات' }, title: { en: 'Latest from Jinet', ar: 'أحدث أخبار جينيت' } },
   more: { en: 'More news', ar: 'المزيد من الأخبار' },

@@ -25,7 +25,7 @@ export default async function ProjectsPage({ params }: Props) {
           <p className="k">{projects.approach.label[locale]}</p>
           <h2>{projects.approach.title[locale]}</h2>
           <ol className="chain" data-services>
-            {chain.map(({ title }, i) => <li key={title.en}><b>0{i + 1}</b><h3>{title[locale]}</h3></li>)}
+            {chain.map(({ slug, title }, i) => <li key={slug}><b>0{i + 1}</b><h3>{title[locale]}</h3></li>)}
           </ol>
           <div className="gal">
             <Photo name="design-wheat" className="tall" eager sizes="(max-width: 760px) 80vw, 530px" />

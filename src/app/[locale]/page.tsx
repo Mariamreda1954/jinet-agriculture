@@ -1,4 +1,5 @@
-import { setRequestLocale } from 'next-intl/server'
+import type { Metadata } from 'next'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { use } from 'react'
 import { Brackets } from '@/brand/Brackets'
 import { CtaBand } from '@/components/layout/CtaBand'
@@ -8,12 +9,24 @@ import { Photo } from '@/components/ui/Photo'
 import { home } from '@/content/pages'
 import type { Locale } from '@/content/types'
 import { Link } from '@/i18n/navigation'
+import { JsonLd } from '@/components/JsonLd'
+import { organisation } from '@/content/structuredData'
+import { pageMeta } from '@/lib/seo'
 
-export default function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
+type Props = { params: Promise<{ locale: Locale }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'site' })
+  return { ...pageMeta({ locale, path: '', title: t('name'), description: t('description') }), title: { absolute: t('name') } }
+}
+
+export default function HomePage({ params }: Props) {
   const { locale } = use(params)
   setRequestLocale(locale)
   return (
     <>
+      <JsonLd data={organisation(locale)} />
       <section className="hero">
         <div className="w">
           <Brackets>

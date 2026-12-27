@@ -11,6 +11,9 @@ import { ArticleCard, ArticleMeta } from '@/features/news/ArticleCard'
 import { sortArticles } from '@/features/news/sortArticles'
 import { Link } from '@/i18n/navigation'
 import { readEnv } from '@/lib/env'
+import { JsonLd } from '@/components/JsonLd'
+import { newsArticle } from '@/content/structuredData'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -19,7 +22,7 @@ export const generateStaticParams = () => articles.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const article = articles.find((item) => item.slug === slug)
-  return article ? { title: article.title[locale], description: article.summary[locale] } : {}
+  return article ? pageMeta({ locale, path: `/news/${slug}`, title: article.title[locale], description: article.summary[locale], image: article.image, type: 'article' }) : {}
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -31,6 +34,7 @@ export default async function ArticlePage({ params }: Props) {
   const others = sortArticles(articles, readEnv(process.env).siteEnv).filter((item) => item !== article).slice(0, 3)
   return (
     <>
+      <JsonLd data={newsArticle(article, locale)} />
       <PageHeader title={article.title[locale]} lead={article.summary[locale]} />
       <section className="sec">
         <div className="w">

@@ -5,12 +5,13 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { company } from '@/content/company'
 import { visionPage as page } from '@/content/pages'
 import type { Locale } from '@/content/types'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: page.title[locale], description: company.vision[locale] }
+  return pageMeta({ locale, path: '/about/vision', title: page.title[locale], description: company.vision[locale] })
 }
 
 export default async function VisionPage({ params }: Props) {

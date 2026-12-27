@@ -10,12 +10,13 @@ import { ArticleCard } from '@/features/news/ArticleCard'
 import { sortArticles } from '@/features/news/sortArticles'
 import { readEnv } from '@/lib/env'
 import { inLanguage } from '@/lib/format'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: newsPage.title[locale], description: newsPage.lead[locale] }
+  return pageMeta({ locale, path: '/news', title: newsPage.title[locale], description: newsPage.lead[locale] })
 }
 
 export default async function NewsPage({ params }: Props) {

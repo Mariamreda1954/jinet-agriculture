@@ -8,6 +8,10 @@ import { CareerDetail } from '@/features/careers/CareerDetail'
 import { careerText } from '@/features/careers/careerText'
 import { isSample } from '@/lib/api'
 import { getServerCareers } from '@/lib/api/server'
+import { JsonLd } from '@/components/JsonLd'
+import { company } from '@/content/company'
+import { jobPosting } from '@/content/structuredData'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; id: string }> }
 
@@ -20,9 +24,13 @@ const getCareer = cache(async (id: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params
   const career = await getCareer(id)
-  if (career) return { title: careerText(career, locale).title }
+  const path = `/careers/${id}`
+  if (career) {
+    const { title, section, location, responsibilities } = careerText(career, locale)
+    return pageMeta({ locale, path, title, description: [title, section, location, ...responsibilities].join(locale === 'ar' ? '، ' : ', ') })
+  }
   const t = await getTranslations({ locale, namespace: 'nav' })
-  return { title: t('careers') }
+  return { ...pageMeta({ locale, path, title: t('careers'), description: company.careers.intro[locale] }), ...(career === null && { robots: { index: false } }) }
 }
 
 export default async function CareerPage({ params }: Props) {
@@ -31,5 +39,10 @@ export default async function CareerPage({ params }: Props) {
   const career = await getCareer(id)
   // In the demo, jobs added in the admin exist only in the browser, so the server cannot rule them out.
   if (career === null && !isSample) notFound()
-  return <CareerDetail id={id} initial={career ?? null} />
+  return (
+    <>
+      {career?.status === 'open' && <JsonLd data={jobPosting(career, locale)} />}
+      <CareerDetail id={id} initial={career ?? null} />
+    </>
+  )
 }

@@ -8,6 +8,7 @@ import type { Locale } from '@/content/types'
 import { CareerList } from '@/features/careers/CareerList'
 import { Link } from '@/i18n/navigation'
 import { getServerCareers } from '@/lib/api/server'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 const { title, intro, why, reasons } = company.careers
@@ -15,7 +16,7 @@ const { title, intro, why, reasons } = company.careers
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'nav' })
-  return { title: t('careers'), description: intro[locale] }
+  return pageMeta({ locale, path: '/careers', title: t('careers'), description: intro[locale] })
 }
 
 export default async function CareersPage({ params }: Props) {

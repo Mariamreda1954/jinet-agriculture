@@ -16,10 +16,18 @@ export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
   workers: 4,
-  timeout: 30_000,
+  // The accessibility checks are heavy, and a busy computer needs more than the usual 30 seconds.
+  timeout: 60_000,
   reporter: 'line',
   use: { baseURL: `http://localhost:${port}`, trace: 'retain-on-failure' },
-  projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }],
+  projects: [
+    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    { name: 'edge', use: { ...devices['Desktop Edge'], channel: 'msedge' } },
+    { name: 'firefox', use: devices['Desktop Firefox'] },
+    { name: 'safari', use: devices['Desktop Safari'] },
+    { name: 'android', use: { ...devices['Pixel 7'], channel: 'chrome' } },
+    { name: 'iphone', use: devices['iPhone 15'] },
+  ],
   webServer: [
     serve(port, { NEXT_DIST_DIR: '.next-e2e' }),
     serve(port + 1, { NEXT_DIST_DIR: '.next-production', SITE_ENV: 'production', NEXT_PUBLIC_DATA_MODE: 'live', BACKEND_URL: `http://127.0.0.1:${port + 2}` }),

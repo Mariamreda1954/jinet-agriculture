@@ -6,12 +6,13 @@ import { Panels } from '@/components/layout/Panels'
 import { Photo } from '@/components/ui/Photo'
 import { about } from '@/content/pages'
 import type { Locale } from '@/content/types'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: about.title[locale], description: about.lead[locale] }
+  return pageMeta({ locale, path: '/about', title: about.title[locale], description: about.lead[locale] })
 }
 
 export default async function AboutPage({ params }: Props) {

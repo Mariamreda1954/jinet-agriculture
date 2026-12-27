@@ -10,12 +10,13 @@ import type { Locale } from '@/content/types'
 import { cardSizes } from '@/features/news/ArticleCard'
 import { Link } from '@/i18n/navigation'
 import { inLanguage } from '@/lib/format'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: productsPage.title[locale], description: productsPage.lead[locale] }
+  return pageMeta({ locale, path: '/products', title: productsPage.title[locale], description: productsPage.lead[locale] })
 }
 
 export default async function ProductsPage({ params }: Props) {

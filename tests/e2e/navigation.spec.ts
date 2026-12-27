@@ -1,11 +1,28 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+/** Moves on to a link. Safari's test browser on Windows never reaches links with Tab, so there the focus is placed. */
+async function tabTo(page: Page, link: Locator, browserName: string) {
+  if (browserName === 'webkit') await link.focus()
+  else await page.keyboard.press('Tab')
+  await expect(link).toBeFocused()
+}
+const wideOnly = 'the wide menu; phones have their own tests below'
 
 test('switching language keeps the page and its query', async ({ page }) => {
   await page.goto('/en/services?x=1')
+  await expect(page.getByRole('link', { name: 'العربية' }).first()).toHaveAttribute('href', '/ar/services?x=1')
   await page.getByRole('link', { name: 'العربية' }).first().click()
   await expect(page).toHaveURL(/\/ar\/services\?x=1$/)
   await page.getByRole('link', { name: 'English' }).first().click()
   await expect(page).toHaveURL(/\/en\/services\?x=1$/)
+})
+
+test('switching language works from the first moment', async ({ page }) => {
+  for (let i = 0; i < 4; i++) {
+    await page.goto('/en/services?x=1')
+    await page.getByRole('link', { name: 'العربية' }).first().click()
+    await expect(page).toHaveURL(/\/ar\/services/)
+  }
 })
 
 const bar = (page: Page) => page.getByRole('navigation', { name: 'Main menu' })
@@ -19,7 +36,8 @@ const lists = {
   ],
 } as const
 
-test('the menu has five entries and the contact button', async ({ page }) => {
+test('the menu has five entries and the contact button', async ({ page, isMobile }) => {
+  test.skip(isMobile, wideOnly)
   await page.goto('/en')
   await expect(visibleLinks(page)).toHaveText(main)
   await expect(page.getByRole('banner').getByRole('link', { name: 'Get in Touch' }).filter({ visible: true })).toHaveAttribute('href', '/en/contact')
@@ -27,7 +45,8 @@ test('the menu has five entries and the contact button', async ({ page }) => {
 })
 
 for (const [name, items] of Object.entries(lists)) {
-  test(`the ${name} list opens on hover and by keyboard`, async ({ page }) => {
+  test(`the ${name} list opens on hover and by keyboard`, async ({ page, isMobile, browserName }) => {
+    test.skip(isMobile, wideOnly)
     await page.goto('/en')
     const list = page.getByRole('list', { name })
     await bar(page).getByRole('link', { name, exact: true }).hover()
@@ -43,15 +62,15 @@ for (const [name, items] of Object.entries(lists)) {
     await toggle.focus()
     await page.keyboard.press('Enter')
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await page.keyboard.press('Tab')
-    await expect(list.getByRole('link').first()).toBeFocused()
+    await tabTo(page, list.getByRole('link').first(), browserName)
     await page.keyboard.press('Escape')
     await expect(list).toBeHidden()
     await expect(toggle).toBeFocused()
   })
 }
 
-test('only one list is open, and following a link closes it', async ({ page }) => {
+test('only one list is open, and following a link closes it', async ({ page, isMobile }) => {
+  test.skip(isMobile, wideOnly)
   await page.goto('/en')
   await page.getByRole('button', { name: 'Show About Us' }).click()
   await expect(page.getByRole('list', { name: 'About Us' })).toBeVisible()
@@ -64,7 +83,8 @@ test('only one list is open, and following a link closes it', async ({ page }) =
   await expect(page.getByRole('list', { name: 'Services' })).toBeHidden()
 })
 
-test('the entry of the current section is marked', async ({ page }) => {
+test('the entry of the current section is marked', async ({ page, isMobile }) => {
+  test.skip(isMobile, wideOnly)
   for (const [path, name] of [['careers', 'About Us'], ['about/vision', 'About Us'], ['services/distribution', 'Services'], ['products/wheat', 'Products']]) {
     await page.goto(`/en/${path}`)
     await expect(bar(page).locator('.here')).toHaveText([name!])
@@ -86,11 +106,9 @@ test('on a phone the lists open inside the menu', async ({ page }) => {
   }
 })
 
-test('skip to content moves past the menu', async ({ page }) => {
+test('skip to content moves past the menu', async ({ page, browserName }) => {
   await page.goto('/en')
-  await page.keyboard.press('Tab')
-  const skip = page.getByRole('link', { name: 'Skip to content' })
-  await expect(skip).toBeFocused()
+  await tabTo(page, page.getByRole('link', { name: 'Skip to content' }), browserName)
   await page.keyboard.press('Enter')
   await expect(page.locator('#content')).toBeFocused()
 })
@@ -115,7 +133,9 @@ for (const locale of ['en', 'ar']) {
 test('a dialog keeps focus inside and gives it back on close', async ({ page }) => {
   await page.goto('/en/styleguide')
   const opener = page.getByRole('button', { name: 'Open dialog' })
-  await opener.click()
+  // By keyboard: Safari does not focus a button that is clicked, so there would be nothing to return to.
+  await opener.focus()
+  await page.keyboard.press('Enter')
   const dialog = page.getByRole('dialog', { name: 'Example dialog' })
   await expect(dialog).toBeVisible()
   for (let i = 0; i < 8; i++) {

@@ -11,6 +11,7 @@ import type { Locale } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { readEnv } from '@/lib/env'
 import { visibleFact } from '@/lib/facts'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -19,7 +20,7 @@ export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const service = services.find((item) => item.slug === slug)
-  return service ? { title: service.title[locale], description: service.summary[locale] } : {}
+  return service ? pageMeta({ locale, path: `/services/${slug}`, title: service.title[locale], description: service.summary[locale], image: service.image }) : {}
 }
 
 export default async function ServicePage({ params }: Props) {

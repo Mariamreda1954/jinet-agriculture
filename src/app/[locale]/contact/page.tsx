@@ -8,12 +8,13 @@ import { contact } from '@/content/pages'
 import { products } from '@/content/products'
 import type { Locale } from '@/content/types'
 import { ContactForm, ContactFormForProduct } from '@/features/contact/ContactForm'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: contact.title[locale], description: contact.lead[locale] }
+  return pageMeta({ locale, path: '/contact', title: contact.title[locale], description: contact.lead[locale] })
 }
 
 export default async function ContactPage({ params }: Props) {

@@ -6,12 +6,13 @@ import { Photo } from '@/components/ui/Photo'
 import { chain, projects } from '@/content/pages'
 import type { Locale } from '@/content/types'
 import { Link } from '@/i18n/navigation'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: projects.title[locale], description: projects.lead[locale] }
+  return pageMeta({ locale, path: '/projects', title: projects.title[locale], description: projects.lead[locale] })
 }
 
 export default async function ProjectsPage({ params }: Props) {

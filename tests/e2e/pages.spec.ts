@@ -86,10 +86,13 @@ for (const locale of ['en', 'ar'] as const) {
         })
       }
 
-      test('fits a 360 px screen', async ({ page }) => {
+      test('fits phones, tablets and very large screens', async ({ page }) => {
         await page.setViewportSize({ width: 360, height: 740 })
         await page.goto(`/${locale}${path}`)
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+        for (const width of [360, 768, 1024, 1920, 2560]) {
+          await page.setViewportSize({ width, height: 900 })
+          expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}`).toBeLessThanOrEqual(width)
+        }
       })
 
       test('does not name the parent company', async ({ page }) => {
@@ -135,6 +138,26 @@ test('Arabic is never slanted and English headlines always are', async ({ page }
     expect(slanted, path).toEqual([])
     await page.goto(`/en${path}`)
     for (const style of await page.locator('h1, h2, h3').evaluateAll((all) => all.map((e) => getComputedStyle(e).fontStyle))) expect(style, path).toBe('italic')
+  }
+})
+
+test('the panels line up with the page on very large screens', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a large screen')
+  await page.setViewportSize({ width: 2560, height: 1200 })
+  for (const locale of ['en', 'ar']) {
+    await page.goto(`/${locale}`)
+    const start = (selector: string) => page.locator(selector).first().evaluate((e) => { const { left, right } = e.getBoundingClientRect(); return document.dir === 'rtl' ? innerWidth - right : left })
+    // Half a scroll bar of difference is fine.
+    expect(Math.abs(await start('.pan h2') - await start('.sec h2')), locale).toBeLessThan(12)
+  }
+})
+
+test('the photo above the footer leaves room for its text on a tablet', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a tablet')
+  for (const width of [768, 820]) {
+    await page.setViewportSize({ width, height: 1100 })
+    await page.goto('/en')
+    expect((await page.locator('.band img').boundingBox())!.height, `${width}`).toBeLessThan(500)
   }
 })
 

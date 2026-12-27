@@ -9,13 +9,14 @@ import { sustainabilityPage as page } from '@/content/pages'
 import type { Locale } from '@/content/types'
 import { readEnv } from '@/lib/env'
 import { visibleFact } from '@/lib/facts'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 const { intro, commitment, approach, pillars, figures } = company.sustainability
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return { title: page.title[locale], description: intro[locale] }
+  return pageMeta({ locale, path: '/sustainability', title: page.title[locale], description: intro[locale] })
 }
 
 export default async function SustainabilityPage({ params }: Props) {

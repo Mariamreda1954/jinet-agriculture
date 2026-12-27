@@ -13,6 +13,7 @@ import { Link } from '@/i18n/navigation'
 import { readEnv } from '@/lib/env'
 import { visibleFact } from '@/lib/facts'
 import { formatList, monthName } from '@/lib/format'
+import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -21,7 +22,7 @@ export const generateStaticParams = () => products.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const product = products.find((item) => item.slug === slug)
-  return product ? { title: product.title[locale], description: product.summary[locale] } : {}
+  return product ? pageMeta({ locale, path: `/products/${slug}`, title: product.title[locale], description: product.summary[locale], image: product.image }) : {}
 }
 
 export default async function ProductPage({ params }: Props) {

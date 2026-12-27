@@ -5,4 +5,6 @@ export const routing = defineRouting({
   defaultLocale: 'en',
   localePrefix: 'always',
   localeDetection: false,
+  // Each page names its other language itself (see lib/seo.ts).
+  alternateLinks: false,
 })

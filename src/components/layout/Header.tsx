@@ -22,7 +22,7 @@ export function Header({ services }: { services: MenuLink[] }) {
   const header = useRef<HTMLElement>(null)
   const burger = useRef<HTMLButtonElement>(null)
 
-  // Following a link closes everything.
+  // Following a link closes everything, also when it leads to the page the visitor is already on.
   if (openedOn !== path) {
     setOpenedOn(path)
     setOpen(false)
@@ -81,7 +81,14 @@ export function Header({ services }: { services: MenuLink[] }) {
   }
 
   return (
-    <header ref={header} className="top">
+    <header
+      ref={header} className="top"
+      onClick={(event) => {
+        if (!(event.target as Element).closest('a')) return
+        setOpen(false)
+        setList(null)
+      }}
+    >
       <a href="#content" className="skip">{t('skip')}</a>
       <div className="w bar">
         <Link href="/" className="logo"><Logo locale={locale} variant={locale === 'ar' ? 'full' : 'wordmark'} /></Link>

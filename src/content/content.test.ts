@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { company } from './company'
 import { images } from './images'
@@ -71,5 +71,12 @@ it('points every image at a real file', () => {
 
 it('keeps unconfirmed claims out of ordinary text, where they could not be hidden', () => {
   const withoutFacts = JSON.stringify(everything, (_, value) => (value && typeof value === 'object' && 'verified' in value ? undefined : value))
-  expect(withoutFacts).not.toMatch(/40%|12,000\+|150,000|1,500\+|ISO ?\d|HACCP|GlobalG|certified (farm|organic)/i)
+  expect(withoutFacts).not.toMatch(/40%|12,000\+|150,000|1,500\+|20\+|أكثر من 20|ISO ?\d|HACCP|GlobalG|certified (farm|organic)/i)
+})
+
+it('keeps the language redirect away from every public file', () => {
+  const pattern = new RegExp(`^${readFileSync('src/proxy.ts', 'utf8').match(/matcher: \['(.*)'\]/)![1]!.replaceAll('\\\\', '\\')}$`)
+  for (const name of readdirSync('public', { withFileTypes: true })) expect(`/${name.name}${name.isDirectory() ? '/x.jpg' : ''}`, 'add it to src/proxy.ts').not.toMatch(pattern)
+  for (const path of ['/robots.txt', '/sitemap.xml', '/icon.svg', '/favicon.ico', '/api/careers', '/admin', '/_next/image']) expect(path).not.toMatch(pattern)
+  for (const path of ['/', '/en', '/foo.txt', '/wp-login.php', '/administrator', '/api-docs']) expect(path).toMatch(pattern)
 })

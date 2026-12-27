@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { beforeEach, expect, it, vi } from 'vitest'
@@ -33,4 +33,13 @@ it('keeps every value when the job closes meanwhile', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('This position closed while you were applying')
   expect(screen.getByLabelText('Full name')).toHaveValue('Test Applicant')
   expect((screen.getByLabelText('CV') as HTMLInputElement).files![0]!.name).toBe('CV.PDF')
+})
+
+it('marks the fields the backend refused', async () => {
+  vi.spyOn(getApi().applications, 'submit').mockRejectedValue(new ApiError('validation', { cv: 'not a real pdf', email: 'odd', unknown: 'x' }))
+  show('job-1')
+  await send()
+  await waitFor(() => expect(screen.getByLabelText('CV')).toHaveAccessibleDescription(/We could not read this file/))
+  expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true')
+  expect(screen.getByLabelText('Full name')).not.toHaveAttribute('aria-invalid', 'true')
 })

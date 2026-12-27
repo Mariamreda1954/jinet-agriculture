@@ -87,3 +87,22 @@ it('always delivers a CV as a download that the browser will not open as a page'
   expect(headers.get('x-content-type-options')).toBe('nosniff')
   expect(headers.get('cache-control')).toBe('no-store')
 })
+
+it('gives up on a silent backend after 30 seconds, but lets a slow CV finish', async () => {
+  vi.useFakeTimers()
+  try {
+    let signal!: AbortSignal
+    const headers = { 'content-type': 'application/pdf' }
+    backend.mockImplementation(async (_, init) => { signal = init.signal!; return new Response('cv', { headers }) })
+    expect((await send('/admin/applications/a1/cv')).status).toBe(200)
+    await vi.advanceTimersByTimeAsync(120_000)
+    expect(signal.aborted).toBe(false)
+
+    backend.mockImplementation((_, init) => new Promise((__, reject) => init.signal!.addEventListener('abort', () => reject(new Error('late')))))
+    const late = send('/admin/applications/a1/cv')
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect((await late).status).toBe(502)
+  } finally {
+    vi.useRealTimers()
+  }
+})

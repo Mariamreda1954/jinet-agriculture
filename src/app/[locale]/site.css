@@ -283,6 +283,9 @@ p { margin: 0 0 1em; max-width: 62ch; text-wrap: wrap; }
   margin-bottom: 2px;
 }
 .info .addr { max-width: 20rem; }
+/* Leaves the layout to .form. */
+.form > .whole { display: contents; }
+.form > .whole:disabled .btn { opacity: 1; }
 .form { display: grid; gap: 16px; }
 .form label { font: 600 0.9rem var(--font-body-stack); margin-bottom: 6px; }
 .form .control {

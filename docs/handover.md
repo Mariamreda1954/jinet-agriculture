@@ -17,7 +17,7 @@ The site must not go public until these are done.
 | Proofreading by a native Arabic speaker | Jinet | `src/content/` and `messages/ar.json` |
 | Original logo files and font licences | Jinet | `src/brand/` |
 
-The current legal pages are one paragraph each. The cookie policy mentions analytics and marketing cookies, but the site uses none. It only remembers the light or dark choice in the visitor's browser.
+The current legal pages are one paragraph each. The cookie policy mentions analytics and marketing cookies, but the site uses none. The public pages set no cookies; they only keep the light or dark choice in the visitor's browser storage. The admin uses one login cookie, set by the backend.
 
 ## Facts to confirm
 
@@ -32,7 +32,9 @@ Each has `verified: false` or `unconfirmed(...)` in its file. The preview labels
 - **Projects** (`projects.ts`): the size, year and jobs created of all six projects
 - **News** (`news.ts`): the dates of all four articles
 
-Some of these disagree with each other:
+Jinet should also read these, which are shown as ordinary text: "12–24 months from survey to first harvest" on the land reclamation page, the "first commercial harvest" news article, and each product's season, varieties and packaging.
+
+Some of the facts above disagree with each other:
 
 - 12,000+ feddans are claimed, but the completed projects add up to 6,800.
 - West Minya is dated 2021, but its first harvest is dated October 2026.
@@ -54,7 +56,7 @@ To change fonts, replace the files in `src/brand/fonts` and update `src/brand/fo
 ## Connecting the backend
 
 1. Build the backend to `openapi/jinet.yaml`. It must repeat all validation, protect every admin request and never return a disk path.
-2. Build the site with `NEXT_PUBLIC_DATA_MODE=live` and `BACKEND_URL` set, keeping `SITE_ENV=preview`.
+2. Build the site with `NEXT_PUBLIC_DATA_MODE=live` and `BACKEND_URL` set, keeping `SITE_ENV=preview`. Set `SITE_URL` to exactly the address you open in the browser, or every form and the login are refused.
 3. Test the login, a career, an application with a CV, each form and the newsletter against it.
 
 The browser only talks to `/api` on the site's own address, and the site forwards those requests. The backend can stay private. The sample login gives no real protection; it is only for demonstration.
@@ -68,3 +70,4 @@ The live connection has been tested against a mock server, not a real backend.
 - Addresses from the old site lead to the new pages. The list is in `src/lib/movedPages.ts`.
 - Security headers are in `src/lib/securityHeaders.ts`. The site only loads its own files, so an outside service such as analytics or a map must be added there first.
 - When `SITE_URL` starts with `https://`, browsers are told to use only the secure address for one year. Make sure the certificate works before going live.
+- Choose one address, with or without `www`, and redirect the other to it. Forms only work on the address in `SITE_URL`.

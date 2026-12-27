@@ -130,6 +130,23 @@ test('the browser Back button loses nothing', async ({ page }) => {
   await expect(page.getByLabel('Title (English)')).toHaveValue('Half written')
 })
 
+test('an older draft is settled before anything new is typed', async ({ page }) => {
+  await signIn(page, '/admin/careers/new')
+  await page.getByLabel('Title (English)').fill('Older draft')
+  await page.goBack()
+  await page.goto('/admin/careers/new')
+  await expect(page.getByRole('button', { name: 'Use the draft' })).toBeVisible()
+  await expect(page.getByLabel('Title (English)')).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Save career' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Discard it' }).click()
+  await fillCareer(page)
+  await page.getByRole('button', { name: 'Save career' }).click()
+  await expect(row(page, 'Drone Pilot')).toBeVisible()
+  await page.goto('/admin/careers/new')
+  await expect(page.getByLabel('Title (English)')).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Use the draft' })).toHaveCount(0)
+})
+
 test('without sections the form links to where they are made', async ({ page }) => {
   await signIn(page)
   await page.getByRole('button', { name: 'Close Irrigation Engineer' }).click()

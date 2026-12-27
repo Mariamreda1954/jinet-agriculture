@@ -69,7 +69,7 @@ function CareerForm({ career, sections, locations }: Choices) {
     })
   const { target, stay } = useLeaveGuard(isDirty)
 
-  // Kept while typing, so the browser's Back button loses nothing. An older draft stays until the user decides on it.
+  // Kept while typing, so the browser's Back button loses nothing.
   useEffect(() => {
     if (!isDirty || saved) return
     save(getValues())
@@ -101,14 +101,16 @@ function CareerForm({ career, sections, locations }: Choices) {
     <>
       {saved && (
         <Notice className="mb-8">
-          <p className="mb-3">You have a draft that was not saved.</p>
+          <p className="mb-3">You have a draft that was not saved. Use it or discard it to continue.</p>
           <div className="flex flex-wrap gap-3">
             <Button onClick={() => { reset({ ...emptyCareer, ...saved }, { keepDefaultValues: true }); clear() }}>Use the draft</Button>
             <Button look="outline" onClick={clear}>Discard it</Button>
           </div>
         </Notice>
       )}
-      <form onSubmit={submit} noValidate className="space-y-6">
+      {/* Waits for that choice: otherwise new typing would either replace the older draft or be lost. */}
+      <form onSubmit={submit} noValidate>
+       <fieldset disabled={saved !== null} className="space-y-6">
         {failure && <Notice look="error">{errorText.api(failure)}</Notice>}
         <p className="text-brown">Both languages are needed. In the longer boxes, write one item per line.</p>
         {pairs.map(([key, label]) => (
@@ -133,6 +135,7 @@ function CareerForm({ career, sections, locations }: Choices) {
           <Select label="Status" required options={[{ value: 'open', label: 'Open' }, { value: 'closed', label: 'Closed' }]} error={message('status')} {...register('status')} />
         </div>
         <Button type="submit" disabled={isSubmitting}>Save career</Button>
+       </fieldset>
       </form>
       {target && (
         <Dialog title="Leave without saving?" onClose={stay}>

@@ -40,3 +40,24 @@ it('sends nothing while something is missing', async () => {
   expect(await screen.findAllByText('Please fill this in.')).not.toHaveLength(0)
   expect(submit).not.toHaveBeenCalled()
 })
+
+it('never shows the thanks and errors together', async () => {
+  const submit = vi.spyOn(getApi().enquiries, 'submit').mockResolvedValue()
+  const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000)
+  show()
+  await fill()
+  expect(await screen.findByText(/Thank you/)).toBeInTheDocument()
+
+  // An impatient second press on the emptied form changes nothing.
+  now.mockReturnValue(1_000_400)
+  await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  expect(screen.getByText(/Thank you/)).toBeInTheDocument()
+  expect(screen.queryByText('Please fill this in.')).not.toBeInTheDocument()
+
+  // Later it is a new message, so the thanks go.
+  now.mockReturnValue(1_010_000)
+  await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  expect((await screen.findAllByText('Please fill this in.')).length).toBeGreaterThan(0)
+  expect(screen.queryByText(/Thank you/)).not.toBeInTheDocument()
+  expect(submit).toHaveBeenCalledOnce()
+})

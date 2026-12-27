@@ -479,7 +479,7 @@ export const services: Service[] = [
       },
       {
         title: { en: 'Global reach', ar: 'انتشار عالمي' },
-        text: { en: 'Serving 20+ export markets.', ar: 'نخدم أكثر من 20 سوقًا للتصدير.' },
+        text: { en: 'Supplying customers in Egypt and abroad.', ar: 'نورّد إلى عملاء في مصر وخارجها.' },
       },
     ],
     faq: [

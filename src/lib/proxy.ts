@@ -69,16 +69,22 @@ export async function forward(request: Request, { backendUrl, siteUrl }: Setting
     body = read
   }
 
+  // The limit is for the backend to answer. A CV may then take longer to arrive on a slow connection.
+  const isFile = path.endsWith('/cv')
+  const abort = new AbortController()
+  const timer = setTimeout(() => abort.abort(), 30_000)
   let response: Response
   try {
     response = await fetch(`${backendUrl.replace(/\/+$/, '')}${path}${url.search}`, {
-      method, headers, body, redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(30_000),
+      method, headers, body, redirect: 'manual', cache: 'no-store', signal: abort.signal,
     })
   } catch {
+    clearTimeout(timer)
     return fail(502, 'server')
   }
+  if (isFile && response.ok) clearTimeout(timer)
 
-  const result = await toBrowser(response, path.endsWith('/cv'))
+  const result = await toBrowser(response, isFile)
   for (const cookie of response.headers.getSetCookie()) {
     // Without a Domain the cookie belongs to this site only, and the backend's name stays private.
     result.headers.append('set-cookie', cookie.replace(/;\s*domain=[^;]*/i, ''))

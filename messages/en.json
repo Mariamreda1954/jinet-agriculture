@@ -58,6 +58,11 @@
     "text": "The page you are looking for has moved or does not exist.",
     "home": "Back to home"
   },
+  "crash": {
+    "title": "Something went wrong.",
+    "text": "This page could not be shown. Please try again in a moment.",
+    "again": "Try again"
+  },
   "errors": {
     "required": "Please fill this in.",
     "tooLong": "This is too long.",
@@ -70,6 +75,7 @@
     "cvType": "The CV must be a PDF, DOC or DOCX file.",
     "cvEmpty": "This file is empty. Please choose another.",
     "cvTooLarge": "The CV must be 5 MB or smaller.",
+    "cvRefused": "We could not read this file. Please attach your CV as a PDF, DOC or DOCX file.",
     "listRequired": "Add at least one line.",
     "api": {
       "validation": "Some details were not accepted. Please check them and try again.",

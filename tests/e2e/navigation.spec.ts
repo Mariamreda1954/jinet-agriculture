@@ -178,3 +178,15 @@ test('the footer links to careers and the legal pages', async ({ page }) => {
     await expect(footer.getByRole('link', { name })).toHaveAttribute('href', `/en/${path}`)
   }
 })
+
+for (const [path, name] of [['/en/projects', 'Projects'], ['/en', 'Home'], ['/en/services', 'Services']] as const) {
+  test(`on a phone, tapping ${name} while on it closes the menu`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    await page.goto(path)
+    const link = bar(page).getByRole('link', { name, exact: true })
+    await page.getByRole('button', { name: 'Menu', exact: true }).click()
+    await expect(link).toBeVisible()
+    await link.click()
+    await expect(link).toBeHidden()
+  })
+}

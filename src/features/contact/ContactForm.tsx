@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { DemoNotice } from '@/components/ui/DemoNotice'
 import { Field } from '@/components/ui/Field'
+import { FormBody } from '@/components/ui/FormBody'
 import { Notice } from '@/components/ui/Notice'
 import { Select } from '@/components/ui/Select'
 import { Link } from '@/i18n/navigation'
@@ -16,23 +17,27 @@ import { useSubmit } from '@/lib/useSubmit'
 export function ContactForm({ subjects }: { subjects: string[] }) {
   const t = useTranslations('contact')
   const errorText = useErrorText()
-  const { submit, status, error } = useSubmit((input: EnquiryInput) => getApi().enquiries.submit(input))
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
+  const { register, handleSubmit, reset, setError, formState: { errors } } = useForm({
     resolver: zodResolver(generalEnquirySchema),
     // The sentence above the button asks for consent; sending the form gives it.
     defaultValues: { type: 'general', consent: true, fullName: '', email: '', subject: subjects[0], message: '' },
   })
+  const { submit, whenReady, forget, status, error } = useSubmit((input: EnquiryInput) => getApi().enquiries.submit(input), (fields) => {
+    for (const name of ['fullName', 'email', 'subject', 'message'] as const) if (fields[name]) setError(name, { message: fields[name] })
+  })
 
   return (
-    <form onSubmit={handleSubmit(async (values) => { if (await submit(values)) reset() })} noValidate className="form">
-      <Field label={t('name')} autoComplete="name" required error={errorText.field(errors.fullName?.message)} {...register('fullName')} />
-      <Field label={t('email')} type="email" dir="ltr" autoComplete="email" required error={errorText.field(errors.email?.message)} {...register('email')} />
-      <Select label={t('subject')} options={subjects.map((name) => ({ value: name, label: name }))} error={errorText.field(errors.subject?.message)} {...register('subject')} />
-      <Field label={t('message')} multiline rows={3} required error={errorText.field(errors.message?.message)} {...register('message')} />
-      <p className="fine">{t.rich('consent', { link: (text) => <Link href="/privacy" className="link">{text}</Link> })}</p>
-      {error && <Notice look="error">{errorText.api(error)}</Notice>}
-      <button type="submit" disabled={status === 'sending'} className="btn s">{t('send')}</button>
-      <div role="status">{status === 'sent' && <><p>{t('thanks')}</p><DemoNotice /></>}</div>
+    <form onSubmit={whenReady(handleSubmit(async (values) => { if (await submit(values)) reset() }, forget))} noValidate className="form">
+      <FormBody>
+        <Field label={t('name')} autoComplete="name" required error={errorText.field(errors.fullName?.message)} {...register('fullName')} />
+        <Field label={t('email')} type="email" dir="ltr" autoComplete="email" required error={errorText.field(errors.email?.message)} {...register('email')} />
+        <Select label={t('subject')} options={subjects.map((name) => ({ value: name, label: name }))} error={errorText.field(errors.subject?.message)} {...register('subject')} />
+        <Field label={t('message')} multiline rows={3} required error={errorText.field(errors.message?.message)} {...register('message')} />
+        <p className="fine">{t.rich('consent', { link: (text) => <Link href="/privacy" className="link">{text}</Link> })}</p>
+        {error && <Notice look="error">{errorText.api(error)}</Notice>}
+        <button type="submit" disabled={status === 'sending'} className="btn s">{t('send')}</button>
+        <div role="status">{status === 'sent' && <><p>{t('thanks')}</p><DemoNotice /></>}</div>
+      </FormBody>
     </form>
   )
 }

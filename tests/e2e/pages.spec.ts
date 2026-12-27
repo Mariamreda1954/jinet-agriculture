@@ -1,5 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { articles } from '../../src/content/news'
+import { products } from '../../src/content/products'
+import { services } from '../../src/content/services'
 import { PRODUCTION } from '../../playwright.config'
 
 /** Every public page and its headings, in order. The first five pages come from docs/sources/mockup.html. */
@@ -121,6 +124,14 @@ for (const locale of ['en', 'ar'] as const) {
   })
 }
 
+test('no service, product or article shows anything unconfirmed in production', async ({ request }) => {
+  const paths = [...services.map(({ slug }) => `services/${slug}`), ...products.map(({ slug }) => `products/${slug}`), ...articles.map(({ slug }) => `news/${slug}`)]
+  await Promise.all(['en', 'ar'].flatMap((locale) => paths.map(async (path) => {
+    const main = (await (await request.get(`${PRODUCTION}/${locale}/${path}`)).text()).match(/<main.*<\/main>/s)![0]
+    expect(main, `${locale}/${path}`).not.toMatch(/To confirm|قيد التأكيد|20\+|أكثر من 20|12,000|150,000|40%|1,500|2026/)
+  })))
+})
+
 test('lists the six services and the four kinds of produce', async ({ page }) => {
   const names = ['Land reclamation', 'Soil enhancement', 'Irrigation development', 'Modern farming and cultivation', 'Food processing', 'Local and international distribution']
   for (const path of ['', '/services', '/projects']) {
@@ -166,3 +177,24 @@ test('an unknown page keeps the look of the site', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('This field is empty.')
   expect((await problems(page)).filter(([id]) => id !== 'document-title')).toEqual([])
 })
+
+for (const [locale, title, again] of [['en', 'Something went wrong.', 'Try again'], ['ar', 'حدث خطأ ما.', 'حاول مرة أخرى']] as const) {
+  test(`a crash in ${locale} keeps the look of the site and can be tried again`, async ({ page }) => {
+    // Breaks the contact form while the page is drawn, until it is told to stop.
+    await page.addInitScript(() => {
+      const get = URLSearchParams.prototype.get
+      URLSearchParams.prototype.get = function (name) {
+        if (name === 'product' && !(window as unknown as { mended?: boolean }).mended) throw new Error('broken on purpose')
+        return get.call(this, name)
+      }
+    })
+    await page.goto(`/${locale}/contact`)
+    await expect(page.locator('h1')).toHaveText(title)
+    await expect(page.getByRole('banner')).toBeVisible()
+    await expect(page.getByText('broken on purpose')).toHaveCount(0)
+    expect(await problems(page)).toEqual([])
+    await page.evaluate(() => { (window as unknown as { mended?: boolean }).mended = true })
+    await page.getByRole('button', { name: again }).click()
+    await expect(page.locator('form textarea')).toBeVisible()
+  })
+}

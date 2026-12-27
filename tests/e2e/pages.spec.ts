@@ -1,0 +1,103 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { PRODUCTION } from '../../playwright.config'
+
+/** The headings of docs/sources/mockup.html, page by page, in order. */
+const cta = { en: 'Let’s talk about land, water and food.', ar: 'لنتحدث عن الأرض والمياه والغذاء.' }
+const pages = [
+  {
+    path: '', h1: { en: 'A fully fledged operation across the Egyptian culture.', ar: 'عمليات زراعية متكاملة تمتد عبر أرض مصر وثقافتها.' },
+    h2: {
+      en: ['Committed to Sustainability, Premium Quality, and Authenticity', 'Exemplifying excellence and superiority in every aspect', 'Making farmland where there was none', cta.en],
+      ar: ['ملتزمون بالاستدامة والجودة الفائقة والأصالة', 'نموذج للتميز والتفوق في كل جانب', 'نصنع أرضًا زراعية حيث لم تكن', cta.ar],
+    },
+  },
+  {
+    path: '/about', h1: { en: 'About Us', ar: 'من نحن' },
+    h2: {
+      en: ['Land use, transformed', 'A fully fledged operation across the Egyptian culture', 'Exemplifying excellence and superiority in every aspect', 'Three commitments', cta.en],
+      ar: ['نغيّر طريقة استخدام الأرض', 'عمليات زراعية متكاملة تمتد عبر أرض مصر وثقافتها', 'نموذج للتميز والتفوق في كل جانب', 'ثلاثة التزامات', cta.ar],
+    },
+  },
+  {
+    path: '/services', h1: { en: 'Services', ar: 'خدماتنا' },
+    h2: { en: ['Five services, one chain', 'Fruits and vegetables', cta.en], ar: ['خمس خدمات في سلسلة واحدة', 'فواكه وخضروات', cta.ar] },
+  },
+  {
+    path: '/projects', h1: { en: 'Projects', ar: 'المشروعات' },
+    h2: { en: ['From land to market', 'Details to come', cta.en], ar: ['من الأرض إلى السوق', 'التفاصيل قريبًا', cta.ar] },
+  },
+  { path: '/contact', h1: { en: 'Get in Touch', ar: 'تواصل معنا' }, h2: { en: [], ar: [] } },
+] as const
+
+const problems = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
+  return violations.map((v) => [v.id, v.nodes.map((n) => n.target.join(' '))])
+}
+
+for (const locale of ['en', 'ar'] as const) {
+  for (const { path, h1, h2 } of pages) {
+    test.describe(`/${locale}${path}`, () => {
+      test('has the headings of the design, in order', async ({ page }) => {
+        await page.goto(`/${locale}${path}`)
+        await expect(page.locator('h1')).toHaveText(h1[locale])
+        await expect(page.locator('main h2')).toHaveText([...h2[locale]])
+      })
+
+      for (const colorScheme of ['light', 'dark'] as const) {
+        test(`has no accessibility problems in ${colorScheme} mode`, async ({ page }) => {
+          await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+          await page.goto(`/${locale}${path}`)
+          expect(await problems(page)).toEqual([])
+        })
+      }
+
+      test('fits a 360 px screen', async ({ page }) => {
+        await page.setViewportSize({ width: 360, height: 740 })
+        await page.goto(`/${locale}${path}`)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+      })
+
+      test('shows nothing unconfirmed in production', async ({ page }) => {
+        expect((await page.goto(`${PRODUCTION}/${locale}${path}`))?.status()).toBe(200)
+        expect(await page.locator('body').innerText()).not.toMatch(/To confirm|قيد التأكيد|12,000|150,000|Demo:/)
+      })
+    })
+  }
+
+  test(`every link on the ${locale} pages opens a real page`, async ({ page, request }) => {
+    const links = new Set<string>()
+    for (const { path } of pages) {
+      await page.goto(`/${locale}${path}`)
+      for (const href of await page.locator('a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) links.add(href)
+    }
+    expect(links.size).toBeGreaterThanOrEqual(10)
+    for (const href of links) expect((await request.get(href)).status(), href).toBe(200)
+  })
+}
+
+test('lists the five services and the four kinds of produce', async ({ page }) => {
+  const names = ['Land reclamation', 'Soil enhancement', 'Irrigation development', 'Food processing', 'Local and international distribution']
+  for (const path of ['', '/services', '/projects']) {
+    await page.goto(`/en${path}`)
+    await expect(page.locator('[data-services] h3')).toHaveText(names)
+  }
+  await page.goto('/en/services')
+  await expect(page.locator('[data-produce] li')).toHaveText(['Berries', 'Oranges', 'Carrots', 'Green vegetables'])
+})
+
+test('Arabic is never slanted and English headlines always are', async ({ page }) => {
+  for (const { path } of pages) {
+    await page.goto(`/ar${path}`)
+    const slanted = await page.locator('body *').evaluateAll((all) => all.filter((e) => /italic|oblique/.test(getComputedStyle(e).fontStyle)).map((e) => e.outerHTML.slice(0, 80)))
+    expect(slanted, path).toEqual([])
+    await page.goto(`/en${path}`)
+    for (const style of await page.locator('h1, h2, h3').evaluateAll((all) => all.map((e) => getComputedStyle(e).fontStyle))) expect(style, path).toBe('italic')
+  }
+})
+
+test('an unknown page keeps the look of the site', async ({ page }) => {
+  await page.goto('/en/no-such-page')
+  await expect(page.locator('h1')).toHaveText('This field is empty.')
+  expect((await problems(page)).filter(([id]) => id !== 'document-title')).toEqual([])
+})

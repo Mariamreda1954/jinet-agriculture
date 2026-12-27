@@ -9,7 +9,7 @@ function SwitchLink({ query }: { query: string }) {
   const other = useLocale() === 'en' ? 'ar' : 'en'
   const path = usePathname()
   return (
-    <Link href={`${path}${query ? `?${query}` : ''}`} locale={other} lang={other} hrefLang={other} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+    <Link href={`${path}${query ? `?${query}` : ''}`} locale={other} lang={other} hrefLang={other} className="lang">
       {t('switch')}
     </Link>
   )

@@ -2,7 +2,8 @@
   "site": {
     "name": "Jinet Agriculture Corporation",
     "tagline": "A Hassan Allam Holding company",
-    "description": "Jinet Agriculture Corporation advances sustainable agriculture and innovative land management in Egypt, from land reclamation to food processing and distribution."
+    "description": "Jinet Agriculture Corporation advances sustainable agriculture and innovative land management in Egypt, from land reclamation to food processing and distribution.",
+    "short": "Jinet"
   },
   "language": {
     "switch": "العربية",
@@ -13,33 +14,19 @@
     "main": "Main menu",
     "menu": "Menu",
     "home": "Home",
-    "about": "About",
-    "aboutMore": "More about Jinet",
-    "sustainability": "Sustainability",
-    "news": "News",
-    "careers": "Careers",
+    "about": "About Us",
     "services": "Services",
     "projects": "Projects",
-    "products": "Products",
     "contact": "Get in Touch",
-    "breadcrumb": "Breadcrumb"
+    "theme": "Switch light or dark mode"
   },
   "footer": {
     "explore": "Explore",
     "headOffice": "Head office",
-    "phone": "Tel:",
-    "fax": "Fax:",
-    "rights": "© {year} Jinet Agriculture Corporation. All rights reserved.",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Use",
-    "cookies": "Cookie Policy",
-    "legal": "Legal"
-  },
-  "newsletter": {
-    "title": "Newsletter",
-    "text": "News from our farms, by email.",
-    "email": "Email",
-    "submit": "Subscribe"
+    "phone": "T:",
+    "fax": "F:",
+    "rights": "© {year} Jinet Agriculture Corporation",
+    "subsidiary": "Jinet Agriculture Corporation is a subsidiary of Hassan Allam Holding."
   },
   "demo": {
     "notice": "Demo: nothing is sent"
@@ -87,25 +74,17 @@
       "server": "Something went wrong on our side. Your details are still here, so please try again."
     }
   },
-  "home": {
-    "ourServices": "Our services",
-    "figures": "Jinet in figures",
-    "aboutLink": "Discover our story",
-    "servicesTitle": "From barren land to global markets.",
-    "servicesText": "Six services cover the full agricultural value chain.",
-    "servicesLink": "All services",
-    "journeyTitle": "The land reclamation journey",
-    "journeyText": "Seven steps take desert land to a productive, export-ready farm.",
-    "projectsTitle": "Featured projects",
-    "projectsText": "Land we have reclaimed, farms we operate and the communities around them.",
-    "projectsLink": "All projects",
-    "productsTitle": "Fresh from our fields.",
-    "productsText": "Jinet Organics brings premium fruit and vegetables from our farms to tables in Egypt and abroad.",
-    "productsLink": "All products",
-    "sustainabilityTitle": "Sustainability and food security",
-    "sustainabilityLink": "Our approach",
-    "newsTitle": "Latest news",
-    "newsLink": "All news",
-    "partnershipLink": "Start a partnership"
+  "contact": {
+    "headOffice": "Head office",
+    "phone": "Telephone",
+    "fax": "Fax",
+    "website": "Website",
+    "name": "Your name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "consent": "By sending this form, you agree that we use these details to reply to you.",
+    "send": "Send message",
+    "thanks": "Thank you. We will reply by email."
   }
 }

@@ -1,36 +1,48 @@
-import { useTranslations } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { use } from 'react'
+import { Brackets } from '@/brand/Brackets'
 import { CtaBand } from '@/components/layout/CtaBand'
-import { company } from '@/content/company'
+import { Panels } from '@/components/layout/Panels'
+import { ServiceList } from '@/components/layout/ServiceList'
+import { Photo } from '@/components/ui/Photo'
+import { home } from '@/content/pages'
 import type { Locale } from '@/content/types'
-import { About } from '@/features/home/About'
-import { Figures } from '@/features/home/Figures'
-import { Hero } from '@/features/home/Hero'
-import { Journey } from '@/features/home/Journey'
-import { News } from '@/features/home/News'
-import { Products } from '@/features/home/Products'
-import { Projects } from '@/features/home/Projects'
-import { Services } from '@/features/home/Services'
-import { Sustainability } from '@/features/home/Sustainability'
+import { Link } from '@/i18n/navigation'
 
 export default function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = use(params)
   setRequestLocale(locale)
-  const t = useTranslations('home')
-  const { title, text } = company.partnership
   return (
     <>
-      <Hero />
-      <Figures figures={company.figures} />
-      <About />
-      <Services />
-      <Journey />
-      <Projects />
-      <Products />
-      <Sustainability />
-      <News />
-      <CtaBand title={title[locale]} text={text[locale]} href="/contact?form=partnership" label={t('partnershipLink')} />
+      <section className="hero">
+        <div className="w">
+          <Brackets>
+            <div className="g2">
+              <div>
+                <h1>{home.title[locale]}</h1>
+                <p>{home.text[locale]}</p>
+                <div className="cta">
+                  <Link className="btn" href="/services">{home.servicesLink[locale]}</Link>
+                  <Link className="btn g" href="/about">{home.aboutLink[locale]}</Link>
+                </div>
+              </div>
+              <Photo name="design-chard" sizes="(max-width: 860px) 85vw, 492px" eager />
+            </div>
+          </Brackets>
+        </div>
+      </section>
+      <Panels first="committed" />
+      <section className="sec">
+        <div className="w two">
+          <div><p className="k">{home.about.label[locale]}</p><h2>{home.about.title[locale]}</h2></div>
+          <div>
+            {home.about.text[locale].map((text) => <p key={text}>{text}</p>)}
+            <Link className="btn s" href="/about">{home.about.link[locale]}</Link>
+          </div>
+        </div>
+        <div className="w"><ServiceList /></div>
+      </section>
+      <CtaBand />
     </>
   )
 }

@@ -1,18 +1,22 @@
+import { useLocale } from 'next-intl'
 import { Brackets } from '@/brand/Brackets'
-import { Arrow } from '@/components/ui/Arrow'
-import { ButtonLink } from '@/components/ui/Button'
+import { Photo } from '@/components/ui/Photo'
+import { cta } from '@/content/pages'
+import { Link } from '@/i18n/navigation'
 
-export function CtaBand({ title, text, href, label }: { title: string; text: string; href: string; label: string }) {
+/** The brown band that closes every page except Get in Touch. */
+export function CtaBand() {
+  const locale = useLocale()
   return (
-    <section className="bg-lime text-brown">
-      <div className="wrap py-12 md:py-20">
-        <Brackets tone="brown" className="grid items-end gap-8 py-8 md:grid-cols-[1fr_auto] md:py-12">
-          <div>
-            <h2 className="text-display">{title}</h2>
-            <p className="mt-5 max-w-2xl text-lg">{text}</p>
-          </div>
-          <ButtonLink href={href}>{label}<Arrow /></ButtonLink>
-        </Brackets>
+    <section className="sec band">
+      <div className="w g2">
+        <div>
+          <p className="k">{cta.label[locale]}</p>
+          <h2>{cta.title[locale]}</h2>
+          <p>{cta.text[locale]}</p>
+          <Link className="btn" href="/contact">{cta.link[locale]}</Link>
+        </div>
+        <Brackets><Photo name="design-soil" sizes="(max-width: 820px) 85vw, 460px" /></Brackets>
       </div>
     </section>
   )

@@ -8,13 +8,13 @@ const tones: Record<LogoTone, string> = {
 }
 const names: Record<Locale, string> = { en: 'Jinet Agriculture Corporation', ar: 'جينيت – مؤسسة زراعية' }
 
-type Props = { locale: Locale; tone: LogoTone; variant: 'full' | 'wordmark' | 'icon'; className?: string }
+type Props = { locale: Locale; /** Without a tone the logo takes the text colour. */ tone?: LogoTone; variant: 'full' | 'wordmark' | 'icon'; className?: string }
 
 export function Logo({ locale, tone, variant, className = '' }: Props) {
   // Only the full logo has an Arabic drawing; the wordmark and icon are the same in both languages.
   const logo = variant === 'full' ? logoPaths[locale === 'ar' ? 'fullAr' : 'fullEn'] : logoPaths[variant]
   return (
-    <svg role="img" aria-label={names[locale]} viewBox={logo.viewBox} fill="currentColor" className={`block ${tones[tone]} ${className}`}>
+    <svg role="img" aria-label={names[locale]} viewBox={logo.viewBox} fill="currentColor" className={`block ${tone ? tones[tone] : ''} ${className}`}>
       <path d={logo.d} />
     </svg>
   )

@@ -2,13 +2,14 @@ import { existsSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { company } from './company'
 import { images } from './images'
+import * as pages from './pages'
 import { legal } from './legal'
 import { articles } from './news'
 import { products } from './products'
 import { projects } from './projects'
 import { services } from './services'
 
-const everything = { company, services, projects, products, articles, legal, images }
+const everything = { company, services, projects, products, articles, legal, images, pages }
 
 /** Visits every { en, ar } pair in the content. */
 function pairs(value: unknown, path: string, found: [string, { en: unknown; ar: unknown }][] = []) {

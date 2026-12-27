@@ -8,16 +8,12 @@ test('switching language keeps the page and its query', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/services\?x=1$/)
 })
 
-test('the About menu opens by keyboard and closes with Escape', async ({ page }) => {
-  await page.goto('/en')
-  const toggle = page.getByRole('button', { name: 'More about Jinet' })
-  await toggle.focus()
-  await page.keyboard.press('Enter')
-  const careers = page.getByRole('banner').getByRole('link', { name: 'Careers' })
-  await expect(careers).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(careers).toBeHidden()
-  await expect(toggle).toBeFocused()
+test('the menu has the four pages of the design and marks the current one', async ({ page }) => {
+  await page.goto('/en/about')
+  const menu = page.getByRole('navigation', { name: 'Main menu' })
+  await expect(menu.getByRole('link').filter({ visible: true })).toHaveText(['Home', 'About Us', 'Services', 'Projects'])
+  await expect(menu.locator('[aria-current=page]')).toHaveText('About Us')
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Get in Touch' }).filter({ visible: true })).toHaveAttribute('href', '/en/contact')
 })
 
 test('skip to content moves past the menu', async ({ page }) => {

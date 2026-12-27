@@ -1,5 +1,7 @@
 # Jinet website: front-end design
 
+> **Update, 27 December 2026:** the look, menu, homepage order and page layouts of the public site now follow `docs/sources/mockup.html` exactly, at the client's request. Where this document differs on those points, the mockup wins. The admin, data contract, languages and accessibility rules below still apply.
+
 Date: 26 December 2026
 Status: approved by the client on 26 December 2026
 

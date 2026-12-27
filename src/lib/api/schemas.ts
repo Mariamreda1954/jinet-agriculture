@@ -58,8 +58,9 @@ export const applicationSchema = z.object({
 
 const person = { fullName: required, email, phone: optional(phone), consent }
 const company = { company: required }
+export const generalEnquirySchema = z.object({ type: z.literal('general'), ...person, subject: required, message: longText })
 export const enquirySchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('general'), ...person, subject: required, message: longText }),
+  generalEnquirySchema,
   z.object({ type: z.literal('partnership'), ...person, ...company, country: required, interest: z.enum(interests, 'errors.required'), message: longText }),
   z.object({ type: z.literal('supplier'), ...person, ...company, category: z.enum(supplyCategories, 'errors.required'), website: optional(link('errors.website')), message: longText }),
   z.object({ type: z.literal('quote'), ...person, ...company, country: required, product: required, quantity: optional(z.string().trim().max(200, 'errors.tooLong')), message: optional(z.string().trim().max(5000, 'errors.tooLong')) }),

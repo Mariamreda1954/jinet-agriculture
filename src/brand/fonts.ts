@@ -4,8 +4,8 @@ import localFont from 'next/font/local'
  * The only place fonts are chosen. These are free stand-ins: when Jinet supplies its licences,
  * replace the files and paths here (Sharp Sans No1, Recoleta, Neufile Grotesk). Nothing else changes.
  */
-const headline = localFont({ src: './fonts/plus-jakarta-sans-latin-wght-italic.woff2', weight: '200 800', style: 'italic', variable: '--font-headline-latin' })
-const subtitle = localFont({ src: './fonts/fraunces-latin-wght-normal.woff2', weight: '100 900', style: 'normal', variable: '--font-subtitle-latin', preload: false })
+const headline = localFont({ src: './fonts/figtree-latin-wght-italic.woff2', weight: '300 900', style: 'italic', variable: '--font-headline-latin' })
+const subtitle = localFont({ src: './fonts/fraunces-latin-opsz-normal.woff2', weight: '100 900', style: 'normal', variable: '--font-subtitle-latin' })
 const body = localFont({ src: './fonts/public-sans-latin-wght-normal.woff2', weight: '100 900', style: 'normal', variable: '--font-body-latin' })
 const arabic = localFont({
   src: [

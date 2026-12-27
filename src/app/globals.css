@@ -39,7 +39,6 @@
 }
 
 :root {
-  --bracket: 0.75rem;
   --font-headline-stack: var(--font-headline-latin), 'Helvetica Neue', Arial, sans-serif;
   --font-subtitle-stack: var(--font-subtitle-latin), Georgia, serif;
   --font-body-stack: var(--font-body-latin), 'Helvetica Neue', Arial, sans-serif;
@@ -103,10 +102,6 @@
   max-width: 88rem;
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
-/* Arrows point along the reading direction. */
-@utility arrow {
-  [dir='rtl'] & { transform: scaleX(-1); }
-}
 @utility control {
   display: block;
   width: 100%;
@@ -117,18 +112,4 @@
   padding: 0.65rem 0.85rem;
   &[aria-invalid='true'] { border-color: var(--color-burgundy); border-width: 2px; }
   &:focus-visible { outline-color: var(--color-green); outline-offset: 1px; }
-}
-
-/* The journey brackets grow as they scroll into view, inside a box of fixed height, so nothing else moves. */
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .journey-stem {
-      animation: grow linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 45%;
-    }
-  }
-}
-@keyframes grow {
-  from { height: 4.5rem; }
 }

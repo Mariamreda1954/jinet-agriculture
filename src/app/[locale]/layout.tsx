@@ -1,4 +1,5 @@
 import '../globals.css'
+import './site.css'
 import type { Metadata } from 'next'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -7,6 +8,7 @@ import type { ReactNode } from 'react'
 import { fontVariables } from '@/brand/fonts'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { themeScript } from '@/components/layout/themeScript'
 import type { Locale } from '@/content/types'
 import { routing } from '@/i18n/routing'
 import { readEnv } from '@/lib/env'
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { siteEnv, siteUrl } = readEnv(process.env)
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t('name'), template: `%s | ${t('name')}` },
+    title: { default: t('name'), template: `%s – ${t('short')}` },
     description: t('description'),
     robots: siteEnv === 'production' ? undefined : { index: false, follow: false },
   }
@@ -30,7 +32,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={fontVariables} data-scroll-behavior="smooth">
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <NextIntlClientProvider>
           <Header />

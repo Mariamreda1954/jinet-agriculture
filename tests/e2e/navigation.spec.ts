@@ -179,6 +179,15 @@ test('the footer links to careers and the legal pages', async ({ page }) => {
   }
 })
 
+for (const [locale, name] of [['en', 'Log in'], ['ar', 'تسجيل الدخول']] as const) {
+  test(`the ${locale} footer leads to the admin login`, async ({ page }) => {
+    await page.goto(`/${locale}`)
+    await page.getByRole('contentinfo').getByRole('link', { name, exact: true }).click()
+    await expect(page).toHaveURL(/\/admin\/login$/)
+    await expect(page.getByLabel('Password')).toBeVisible()
+  })
+}
+
 for (const [path, name] of [['/en/projects', 'Projects'], ['/en', 'Home'], ['/en/services', 'Services']] as const) {
   test(`on a phone, tapping ${name} while on it closes the menu`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 })

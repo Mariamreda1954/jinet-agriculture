@@ -1,4 +1,4 @@
-import type { z } from 'zod'
+import type { z } from '@/lib/zod'
 import type { Career, CareerInput } from '@/lib/api'
 import type { careerFormSchema } from '@/lib/api/schemas'
 

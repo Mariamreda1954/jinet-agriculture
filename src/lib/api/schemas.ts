@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '../zod'
 import { interests, supplyCategories } from './types'
 
 /** Messages are translation keys, so each page shows them in its own language. */

@@ -50,7 +50,7 @@ export default function HomePage({ params }: Props) {
           <div><p className="k">{home.about.label[locale]}</p><h2>{home.about.title[locale]}</h2></div>
           <div>
             {home.about.text[locale].map((text) => <p key={text}>{text}</p>)}
-            <Link className="btn s" href="/about">{home.about.link[locale]}</Link>
+            <Link className="btn s" href="/about">{home.about.link[locale]}<span className="sr-only"> {home.about.linkTopic[locale]}</span></Link>
           </div>
         </div>
         <div className="w"><ServiceList /></div>

@@ -60,6 +60,8 @@ export const home = {
       ],
     },
     link: { en: 'Read more', ar: 'اقرأ المزيد' },
+    /** Only heard by screen readers and read by search engines. */
+    linkTopic: { en: 'about Jinet', ar: 'عن جينيت' },
   },
 }
 

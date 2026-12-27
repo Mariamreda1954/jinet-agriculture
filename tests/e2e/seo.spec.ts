@@ -97,7 +97,8 @@ test('every answer carries the security headers', async ({ request }) => {
 
 test('the security policy blocks nothing the pages need', async ({ page }) => {
   const blocked: string[] = []
-  page.on('console', (message) => { if (/content security policy/i.test(message.text())) blocked.push(message.text()) })
+  await page.exposeFunction('report', (text: string) => { blocked.push(text) })
+  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', (e) => (window as unknown as { report(text: string): void }).report(`${location.pathname}: ${e.violatedDirective} ${e.blockedURI}`)))
   for (const path of ['/en', '/ar/careers', '/en/contact', '/en/products/tomatoes', '/admin/login']) await page.goto(path, { waitUntil: 'load' })
   expect(blocked).toEqual([])
 })
@@ -110,6 +111,17 @@ const moved: [string, string][] = [
   ['/projects/west-minya-reclamation', '/en/projects'], ['/ar/projects/toshka-pack-house', '/ar/projects'],
   ['/services/food-processing', '/en/services/food-processing'], ['/products/tomatoes', '/en/products/tomatoes'],
 ]
+test('the main photo of a page is loaded first', async ({ request }) => {
+  for (const path of ['/en', '/en/services/land-reclamation', '/en/products/tomatoes']) expect(await (await request.get(path)).text(), path).toMatch(/<link rel="preload" as="image"[^>]*fetchPriority="high"/i)
+})
+
+test('links say where they lead', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.getByRole('link', { name: 'Read more about Jinet' })).toBeVisible()
+  await page.goto('/ar')
+  await expect(page.getByRole('link', { name: 'اقرأ المزيد عن جينيت' })).toBeVisible()
+})
+
 test('addresses of the old site lead to the new pages', async ({ request }) => {
   for (const [from, to] of moved) {
     const response = await request.get(from)

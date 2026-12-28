@@ -1,3 +1,5 @@
+import type { AdminContent, Kind, OrderedKind, PublicContent, UploadedPhoto } from './content'
+
 export type CareerType = 'full_time' | 'part_time'
 export type CareerStatus = 'open' | 'closed'
 export type Section = { id: string; nameEn: string; nameAr: string }
@@ -33,7 +35,7 @@ export type EnquiryInput = Person & (
 
 export type Page<T> = { items: T[]; total: number; page: number; pageSize: number }
 
-export const apiErrorCodes = ['validation', 'unauthorized', 'not_found', 'career_closed', 'network', 'server'] as const
+export const apiErrorCodes = ['validation', 'unauthorized', 'not_found', 'career_closed', 'network', 'server', 'storage'] as const
 export type ApiErrorCode = (typeof apiErrorCodes)[number]
 export class ApiError extends Error {
   constructor(public code: ApiErrorCode, public fields: Record<string, string> = {}) {
@@ -61,6 +63,7 @@ export interface Api {
   applications: { submit(input: ApplicationInput): Promise<void> }
   enquiries: { submit(input: EnquiryInput): Promise<void> }
   newsletter: { subscribe(email: string): Promise<void> }
+  content: { [K in Kind]: PublicContent<K> }
   admin: {
     careers: {
       list(q: { page: number; search?: string }): Promise<Page<Career>>
@@ -75,6 +78,10 @@ export interface Api {
     }
     sections: NamesApi
     locations: NamesApi
+    content: { [K in Kind]: AdminContent<K> }
+    /** ids: every item of that kind, in the new order. */
+    reorder(kind: OrderedKind, ids: string[]): Promise<void>
+    photos: { upload(photo: Blob, size: { width: number; height: number }): Promise<UploadedPhoto> }
   }
 }
 

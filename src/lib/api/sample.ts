@@ -1,3 +1,6 @@
+import { kinds } from './content'
+import { contentSeed } from './contentSeed'
+import { createSampleContent } from './sampleContent'
 import { createSeed, type Store } from './seed'
 import { ApiError, GENERAL, type Api, type Career, type NameInput, type NamesApi, type Page, type Section } from './types'
 
@@ -12,6 +15,12 @@ const isStore = (value: unknown): value is Store =>
   typeof value === 'object' && value !== null &&
   (['careers', 'sections', 'locations', 'applications'] as const).every((key) => Array.isArray((value as Store)[key]))
 
+const hasContent = ({ content }: Partial<Store>) => typeof content === 'object' && content !== null && kinds.every((kind) => Array.isArray(content[kind]))
+
+/** Where the demo keeps photo files, which are too big for the storage used for text. */
+export type PhotoStore = { put(id: string, photo: Blob): Promise<void>; get(id: string): Promise<Blob | undefined> }
+export const DEMO_PHOTO = 'demo-photo:'
+
 function paged<T>(items: T[], page: number): Page<T> {
   return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: items.length, page, pageSize: PAGE_SIZE }
 }
@@ -23,30 +32,38 @@ const matches = (search: string | undefined, ...texts: string[]) => {
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
 /** The whole back end, kept in this browser. Nothing is sent anywhere. */
-export function createSampleApi(getStorage: () => Storage = () => window.localStorage): Api {
+export function createSampleApi(getStorage: () => Storage = () => window.localStorage, photoStore?: PhotoStore): Api {
   // Used when the browser blocks storage: changes then last until the page is closed.
   const memory = new Map<string, string>()
 
   function read(key: string) {
     try {
-      return getStorage().getItem(key)
+      return getStorage().getItem(key) ?? memory.get(key) ?? null
     } catch {
       return memory.get(key) ?? null
     }
   }
   function write(key: string, value: string | null) {
+    memory.delete(key)
     try {
-      if (value === null) getStorage().removeItem(key)
-      else getStorage().setItem(key, value)
-    } catch {
-      if (value === null) memory.delete(key)
-      else memory.set(key, value)
+      const storage = getStorage()
+      if (value === null) return storage.removeItem(key)
+      try {
+        return storage.setItem(key, value)
+      } catch {
+        // Full. What was saved before is still there, so keeping this in memory would hide the loss.
+        if (storage.length > 0) throw new ApiError('storage')
+      }
+    } catch (error) {
+      if (error instanceof ApiError) throw error
     }
+    if (value !== null) memory.set(key, value)
   }
   function load(): Store {
     try {
       const saved: unknown = JSON.parse(read(STORE_KEY) ?? 'null')
-      if (isStore(saved)) return saved
+      // A browser may hold demo careers from before the other content could be edited.
+      if (isStore(saved)) return hasContent(saved) ? saved : { ...saved, content: contentSeed() }
     } catch {
       // Unreadable: start again from the sample data.
     }
@@ -92,7 +109,10 @@ export function createSampleApi(getStorage: () => Storage = () => window.localSt
     },
   })
 
+  const content = createSampleContent<Store>({ load, save, requireLogin, newId, paged, matches })
+
   return {
+    content: content.visitors,
     auth: {
       async login(email, password) {
         if (email.trim().toLowerCase() !== SAMPLE_LOGIN.email || password !== SAMPLE_LOGIN.password) throw new ApiError('unauthorized')
@@ -171,6 +191,17 @@ export function createSampleApi(getStorage: () => Storage = () => window.localSt
       },
       sections: names('sections'),
       locations: names('locations'),
+      content: content.admin,
+      reorder: content.reorder,
+      photos: {
+        async upload(photo, size) {
+          requireLogin()
+          if (!photoStore) throw new ApiError('storage')
+          const id = newId()
+          await photoStore.put(id, photo).catch(() => { throw new ApiError('storage') })
+          return { src: DEMO_PHOTO + id, ...size }
+        },
+      },
     },
   }
 }

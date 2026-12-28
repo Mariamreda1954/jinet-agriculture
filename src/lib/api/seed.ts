@@ -1,7 +1,8 @@
+import { contentSeed, type StoredContent } from './contentSeed'
 import type { Application, CareerInput, Section } from './types'
 
 export type StoredCareer = CareerInput & { id: string; createdAt: string }
-export type Store = { careers: StoredCareer[]; sections: Section[]; locations: Section[]; applications: Application[] }
+export type Store = { careers: StoredCareer[]; sections: Section[]; locations: Section[]; applications: Application[]; content: StoredContent }
 
 const sections: Section[] = [
   { id: 'agronomy', nameEn: 'Agronomy', nameAr: 'الهندسة الزراعية' },
@@ -85,4 +86,4 @@ const applications: Application[] = Array.from({ length: 45 }, (_, i) => {
   }
 })
 
-export const createSeed = (): Store => structuredClone({ careers, sections, locations, applications })
+export const createSeed = (): Store => ({ ...structuredClone({ careers, sections, locations, applications }), content: contentSeed() })

@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, expect, it } from 'vitest'
 import { createLiveApi } from './live'
+import { kinds } from './content'
 import { interests, supplyCategories, type CareerInput } from './types'
 
 const BASE = 'http://site.test/api'
@@ -49,10 +50,28 @@ it.each<[string, () => Promise<unknown>]>([
   ['GET /admin/locations?page=1', () => api.admin.locations.list({ page: 1 })],
   ['POST /admin/locations', () => api.admin.locations.create(name)],
   ['PUT /admin/locations/l1', () => api.admin.locations.update('l1', name)],
+  ...kinds.flatMap((kind): [string, () => Promise<unknown>][] => [
+    [`GET /${kind}?page=1`, () => api.content[kind].list()],
+    [`GET /${kind}/a-b`, () => api.content[kind].get('a-b')],
+    [`GET /admin/${kind}?page=2&search=x`, () => api.admin.content[kind].list({ page: 2, search: 'x' })],
+    [`GET /admin/${kind}/1`, () => api.admin.content[kind].get('1')],
+    [`POST /admin/${kind}`, () => api.admin.content[kind].create({} as never)],
+    [`PUT /admin/${kind}/1`, () => api.admin.content[kind].update('1', {} as never)],
+    [`DELETE /admin/${kind}/1`, () => api.admin.content[kind].remove('1')],
+  ]),
+  ['PUT /admin/products/order', () => api.admin.reorder('products', ['2', '1'])],
+  ['POST /admin/photos', () => api.admin.photos.upload(new Blob(['x']), { width: 1, height: 1 })],
 ])('calls %s', async (call, run) => {
   await run()
   expect(seen.map((s) => s.call)).toEqual([call])
   if (!call.startsWith('GET')) expect(seen[0]!.request.headers.get('x-requested-with')).toBe('jinet-web')
+})
+
+it('sends the new order and the photo file', async () => {
+  await api.admin.reorder('services', ['b', 'a'])
+  await api.admin.photos.upload(new Blob(['picture'], { type: 'image/jpeg' }), { width: 1, height: 1 })
+  expect(JSON.parse(seen[0]!.body)).toEqual({ ids: ['b', 'a'] })
+  expect(seen[1]!.body).toMatch(/name="photo"; filename="photo.jpg"[\s\S]*picture/)
 })
 
 it('sends an application as form data, with the file and without empty fields', async () => {

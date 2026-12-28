@@ -32,6 +32,25 @@ it.each(['/users', '/careers/a/b', '/admin', '/careers/..%2Fadmin', '/careers/%2
     expect((await send(path)).status).toBe(404)
     expect(backend).not.toHaveBeenCalled()
   })
+it.each(['projects', 'services', 'products', 'news'])('forwards everything the admin does with %s', async (kind) => {
+  const calls: [string, string][] = [['GET', `/${kind}`], ['GET', `/${kind}/a-b`], ['GET', `/admin/${kind}`], ['POST', `/admin/${kind}`], ['GET', `/admin/${kind}/1`], ['PUT', `/admin/${kind}/1`], ['DELETE', `/admin/${kind}/1`]]
+  for (const [method, path] of calls) expect((await send(path, { method, headers: trusted })).status, `${method} ${path}`).toBe(200)
+  expect((await send(`/admin/${kind}/1`, { method: 'DELETE' })).status).toBe(403)
+  expect((await send(`/${kind}/a-b`, { method: 'DELETE', headers: trusted })).status).toBe(404)
+  expect((await send(`/admin/${kind}/order`, { method: 'PUT', headers: trusted })).status).toBe(200)
+})
+
+it('shows uploaded photos, and nothing else in their place', async () => {
+  backend.mockImplementation(async () => new Response('jpg', { headers: { 'content-type': 'image/jpeg', 'set-cookie': 'a=b' } }))
+  const photo = await send('/photos/p1')
+  expect([photo.status, photo.headers.get('content-type'), photo.headers.get('cache-control'), photo.headers.get('set-cookie')]).toEqual([200, 'image/jpeg', 'public, max-age=31536000, immutable', null])
+  for (const type of ['text/html', 'image/svg+xml']) {
+    backend.mockImplementation(async () => new Response('<script>', { headers: { 'content-type': type } }))
+    expect((await send('/photos/p1')).status, type).toBe(502)
+  }
+  expect((await post('/admin/photos')).status).toBe(502)
+})
+
 it('does not forward an unexpected method', async () => {
   expect((await send('/admin/careers/c1', { method: 'DELETE', headers: trusted })).status).toBe(404)
   expect(backend).not.toHaveBeenCalled()

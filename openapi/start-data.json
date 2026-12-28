@@ -1,0 +1,2711 @@
+{
+  "projects": [
+    {
+      "id": "west-minya-reclamation",
+      "slug": "west-minya-reclamation",
+      "title": {
+        "en": "West Minya Reclamation Project",
+        "ar": "مشروع استصلاح غرب المنيا"
+      },
+      "state": "draft",
+      "photo": {
+        "src": "/images/zip-farm-aerial.jpg",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "en": "Aerial view of large irrigated fields beside desert hills",
+          "ar": "منظر جوي لحقول مروية واسعة بجوار تلال صحراوية"
+        }
+      },
+      "governorate": "minya",
+      "progress": "completed",
+      "serviceIds": [
+        "land-reclamation",
+        "irrigation-development"
+      ],
+      "crops": {
+        "en": "Citrus, potatoes, wheat",
+        "ar": "موالح، بطاطس، قمح"
+      },
+      "irrigation": {
+        "en": "Drip & centre pivot",
+        "ar": "تنقيط وري محوري"
+      },
+      "area": {
+        "value": {
+          "en": "5,000 feddans",
+          "ar": "5,000 فدان"
+        },
+        "verified": false
+      },
+      "year": {
+        "value": 2021,
+        "verified": false
+      },
+      "jobsCreated": {
+        "value": 350,
+        "verified": false
+      },
+      "challenge": {
+        "en": "Raw desert with sandy, low-fertility soil and no irrigation infrastructure.",
+        "ar": "أرض صحراوية بكر ذات تربة رملية منخفضة الخصوبة ودون أي بنية تحتية للري."
+      },
+      "solution": {
+        "en": "Full reclamation: groundwater wells, laser levelling, soil enhancement and a drip-and-pivot network.",
+        "ar": "استصلاح متكامل: آبار مياه جوفية وتسوية بالليزر وتحسين للتربة وشبكة ري بالتنقيط والري المحوري."
+      },
+      "result": {
+        "en": "A productive farm supplying local markets and export programmes, with year-round jobs for the surrounding community.",
+        "ar": "مزرعة منتجة تورّد للأسواق المحلية وبرامج التصدير، وتوفر فرص عمل دائمة للمجتمع المحيط."
+      },
+      "photos": [
+        {
+          "src": "/images/aerial-farm.jpg",
+          "width": 1600,
+          "height": 1600,
+          "alt": {
+            "en": "Aerial view of farmland and access roads",
+            "ar": "منظر جوي لأراضٍ زراعية وطريق يمر بينها"
+          }
+        },
+        {
+          "src": "/images/drip-rows.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Rows of seedlings with drip irrigation lines",
+            "ar": "صفوف شتلات تُروى بخطوط التنقيط"
+          }
+        },
+        {
+          "src": "/images/orange-grove.jpg",
+          "width": 1600,
+          "height": 1062,
+          "alt": {
+            "en": "Rows of orange trees in a citrus grove",
+            "ar": "صفوف أشجار البرتقال في بستان موالح"
+          }
+        },
+        {
+          "src": "/images/tractor-hay.jpg",
+          "width": 1600,
+          "height": 1053,
+          "alt": {
+            "en": "Tractor working a field under a blue sky",
+            "ar": "جرار يعمل في حقل تحت سماء زرقاء"
+          }
+        }
+      ],
+      "beforeAfter": {
+        "before": {
+          "src": "/images/desert.jpg",
+          "width": 1600,
+          "height": 1067,
+          "alt": {
+            "en": "Sand dunes in the desert",
+            "ar": "كثبان رملية في الصحراء"
+          }
+        },
+        "after": {
+          "src": "/images/zip-farm-aerial.jpg",
+          "width": 1376,
+          "height": 768,
+          "alt": {
+            "en": "Aerial view of large irrigated fields beside desert hills",
+            "ar": "منظر جوي لحقول مروية واسعة بجوار تلال صحراوية"
+          }
+        }
+      }
+    },
+    {
+      "id": "east-owainat-farms",
+      "slug": "east-owainat-farms",
+      "title": {
+        "en": "East Owainat Farms",
+        "ar": "مزارع شرق العوينات"
+      },
+      "state": "draft",
+      "photo": {
+        "src": "/images/zip-pivots-day.jpg",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "en": "Rows of centre-pivot circles in the desert",
+          "ar": "صفوف من دوائر الري المحوري في الصحراء"
+        }
+      },
+      "governorate": "new-valley",
+      "progress": "ongoing",
+      "serviceIds": [
+        "irrigation-development",
+        "modern-farming"
+      ],
+      "crops": {
+        "en": "Wheat, maize, potatoes",
+        "ar": "قمح، ذرة، بطاطس"
+      },
+      "irrigation": {
+        "en": "Centre pivot",
+        "ar": "ري محوري"
+      },
+      "area": {
+        "value": {
+          "en": "10,000 feddans",
+          "ar": "10,000 فدان"
+        },
+        "verified": false
+      },
+      "year": {
+        "value": 2023,
+        "verified": false
+      },
+      "jobsCreated": {
+        "value": 350,
+        "verified": false
+      },
+      "challenge": {
+        "en": "A remote desert location with extreme temperatures and deep groundwater.",
+        "ar": "موقع صحراوي ناءٍ بدرجات حرارة قاسية ومياه جوفية عميقة."
+      },
+      "solution": {
+        "en": "Large-scale centre-pivot cultivation powered by efficient pumping and precision agronomy.",
+        "ar": "زراعة واسعة النطاق بالري المحوري مدعومة بضخ عالي الكفاءة وزراعة دقيقة."
+      },
+      "result": {
+        "en": "A growing strategic-crop operation contributing to national food security.",
+        "ar": "مشروع متنامٍ للمحاصيل الاستراتيجية يسهم في الأمن الغذائي الوطني."
+      },
+      "photos": [
+        {
+          "src": "/images/pivot-sky.jpg",
+          "width": 1600,
+          "height": 1078,
+          "alt": {
+            "en": "Centre-pivot irrigation span under a blue sky",
+            "ar": "ذراع ري محوري تحت سماء زرقاء"
+          }
+        },
+        {
+          "src": "/images/combine-wheat.jpg",
+          "width": 1600,
+          "height": 1143,
+          "alt": {
+            "en": "Combine harvesters in a golden wheat field",
+            "ar": "حصادات تعمل في حقل قمح ذهبي"
+          }
+        },
+        {
+          "src": "/images/wheat-close.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": {
+            "en": "Ripe wheat ears against a blue sky",
+            "ar": "سنابل قمح ناضجة أمام سماء زرقاء"
+          }
+        },
+        {
+          "src": "/images/aerial-harvest.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": {
+            "en": "Aerial view of a harvester loading a trailer",
+            "ar": "منظر جوي لآلة حصاد تفرّغ المحصول في مقطورة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wadi-el-natrun-orchards",
+      "slug": "wadi-el-natrun-orchards",
+      "title": {
+        "en": "Wadi El Natrun Orchards",
+        "ar": "بساتين وادي النطرون"
+      },
+      "state": "draft",
+      "photo": {
+        "src": "/images/zip-orchard.jpg",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "en": "Rows of citrus trees at the edge of the desert",
+          "ar": "صفوف أشجار موالح على حافة الصحراء"
+        }
+      },
+      "governorate": "beheira",
+      "progress": "completed",
+      "serviceIds": [
+        "soil-enhancement",
+        "modern-farming"
+      ],
+      "crops": {
+        "en": "Oranges, mandarins",
+        "ar": "برتقال، يوسفي"
+      },
+      "irrigation": {
+        "en": "Drip",
+        "ar": "تنقيط"
+      },
+      "area": {
+        "value": {
+          "en": "1,800 feddans",
+          "ar": "1,800 فدان"
+        },
+        "verified": false
+      },
+      "year": {
+        "value": 2020,
+        "verified": false
+      },
+      "jobsCreated": {
+        "value": 350,
+        "verified": false
+      },
+      "challenge": {
+        "en": "Saline, compacted soil limited earlier attempts to grow fruit.",
+        "ar": "تربة ملحية متماسكة حدّت من المحاولات السابقة لزراعة الفاكهة."
+      },
+      "solution": {
+        "en": "Gypsum, compost and drainage reshaped the soil before a high-density citrus orchard was planted.",
+        "ar": "أعاد الجبس والسماد العضوي والصرف تشكيل التربة قبل زراعة بستان موالح عالي الكثافة."
+      },
+      "result": {
+        "en": "Export-grade citrus with consistent size and sugar levels.",
+        "ar": "موالح بجودة التصدير بأحجام ونسب سكر ثابتة."
+      },
+      "photos": [
+        {
+          "src": "/images/orange-laden.jpg",
+          "width": 1600,
+          "height": 1198,
+          "alt": {
+            "en": "Citrus tree heavy with ripe oranges",
+            "ar": "شجرة موالح محمّلة بالثمار الناضجة"
+          }
+        },
+        {
+          "src": "/images/orange-branch.jpg",
+          "width": 1600,
+          "height": 2187,
+          "alt": {
+            "en": "Oranges ripening among green leaves",
+            "ar": "برتقال ينضج بين الأوراق الخضراء"
+          }
+        },
+        {
+          "src": "/images/citrus-basket.jpg",
+          "width": 1600,
+          "height": 2400,
+          "alt": {
+            "en": "A basket of oranges and limes",
+            "ar": "سلة من البرتقال والليمون"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toshka-pack-house",
+      "slug": "toshka-pack-house",
+      "title": {
+        "en": "Toshka Pack-House & Cold Store",
+        "ar": "محطة تعبئة ومخزن مبرد توشكى"
+      },
+      "state": "draft",
+      "photo": {
+        "src": "/images/punnets.jpg",
+        "width": 1600,
+        "height": 1067,
+        "alt": {
+          "en": "Cherry tomatoes packed in punnets",
+          "ar": "طماطم شيري معبأة في علب"
+        }
+      },
+      "governorate": "aswan",
+      "progress": "ongoing",
+      "serviceIds": [
+        "food-processing"
+      ],
+      "crops": {
+        "en": "Vegetables, citrus",
+        "ar": "خضروات، موالح"
+      },
+      "area": {
+        "value": {
+          "en": "12,000 m² facility",
+          "ar": "منشأة 12,000 م²"
+        },
+        "verified": false
+      },
+      "year": {
+        "value": 2024,
+        "verified": false
+      },
+      "jobsCreated": {
+        "value": 350,
+        "verified": false
+      },
+      "challenge": {
+        "en": "Harvests were losing value between field and market.",
+        "ar": "كانت المحاصيل تفقد قيمتها بين الحقل والسوق."
+      },
+      "solution": {
+        "en": "A modern pack-house with pre-cooling, optical grading and cold storage beside the farms.",
+        "ar": "محطة تعبئة حديثة بتبريد مبدئي وفرز بصري وتخزين مبرد بجوار المزارع."
+      },
+      "result": {
+        "en": "Less waste, longer shelf life and market-ready products for retail and export.",
+        "ar": "فاقد أقل وعمر تخزيني أطول ومنتجات جاهزة للتجزئة والتصدير."
+      },
+      "photos": [
+        {
+          "src": "/images/crate-veg.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "A crate of freshly harvested vegetables",
+            "ar": "صندوق خضروات طازجة"
+          }
+        },
+        {
+          "src": "/images/crate-peppers.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Bell peppers and lemons in a crate",
+            "ar": "فلفل ملون وليمون في صندوق خشبي"
+          }
+        },
+        {
+          "src": "/images/crates-market.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Wooden crates full of fresh produce",
+            "ar": "صناديق خشبية مليئة بالخضروات والفواكه"
+          }
+        },
+        {
+          "src": "/images/tomato-pile.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "Glossy red vine tomatoes",
+            "ar": "طماطم حمراء لامعة على العناقيد"
+          }
+        }
+      ]
+    },
+    {
+      "id": "north-coast-pilot",
+      "slug": "north-coast-pilot",
+      "title": {
+        "en": "North Coast Pilot Reclamation",
+        "ar": "المشروع التجريبي للساحل الشمالي"
+      },
+      "state": "draft",
+      "photo": {
+        "src": "/images/zip-coast-field.jpg",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "en": "Prepared fields running towards the coast",
+          "ar": "حقول مجهزة تمتد نحو الساحل"
+        }
+      },
+      "governorate": "matrouh",
+      "progress": "upcoming",
+      "serviceIds": [
+        "land-reclamation",
+        "soil-enhancement"
+      ],
+      "crops": {
+        "en": "Olives, field crops",
+        "ar": "زيتون، محاصيل حقلية"
+      },
+      "irrigation": {
+        "en": "Drip (planned)",
+        "ar": "تنقيط (مخطط)"
+      },
+      "area": {
+        "value": {
+          "en": "3,000 feddans",
+          "ar": "3,000 فدان"
+        },
+        "verified": false
+      },
+      "year": {
+        "value": 2026,
+        "verified": false
+      },
+      "jobsCreated": {
+        "value": 350,
+        "verified": false
+      },
+      "challenge": {
+        "en": "Rain-fed land with variable soils and limited water.",
+        "ar": "أراضٍ مطرية ذات تربة متباينة ومياه محدودة."
+      },
+      "solution": {
+        "en": "Feasibility studies and a phased reclamation plan focused on drought-tolerant crops.",
+        "ar": "دراسات جدوى وخطة استصلاح على مراحل تركز على المحاصيل المتحملة للجفاف."
+      },
+      "result": {
+        "en": "The first phase is being planned.",
+        "ar": "يجري التخطيط للمرحلة الأولى."
+      },
+      "photos": [
+        {
+          "src": "/images/desert.jpg",
+          "width": 1600,
+          "height": 1067,
+          "alt": {
+            "en": "Sand dunes in the desert",
+            "ar": "كثبان رملية في الصحراء"
+          }
+        },
+        {
+          "src": "/images/aerial-edge.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": {
+            "en": "Aerial view where bare land meets green crops",
+            "ar": "منظر جوي لأرض جرداء تلتقي بمحاصيل خضراء"
+          }
+        },
+        {
+          "src": "/images/soil-handful.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "A handful of rich soil",
+            "ar": "حفنة من التربة الخصبة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ismailia-export-hub",
+      "slug": "ismailia-export-hub",
+      "title": {
+        "en": "Ismailia Export Hub",
+        "ar": "مركز الإسماعيلية للتصدير"
+      },
+      "state": "draft",
+      "photo": {
+        "src": "/images/port-containers.jpg",
+        "width": 1600,
+        "height": 1066,
+        "alt": {
+          "en": "Stacked shipping containers",
+          "ar": "حاويات شحن مرصوصة"
+        }
+      },
+      "governorate": "ismailia",
+      "progress": "completed",
+      "serviceIds": [
+        "distribution"
+      ],
+      "crops": {
+        "en": "Citrus, vegetables",
+        "ar": "موالح، خضروات"
+      },
+      "area": {
+        "value": {
+          "en": "45,000 tons / year",
+          "ar": "45,000 طن / سنويًا"
+        },
+        "verified": false
+      },
+      "year": {
+        "value": 2022,
+        "verified": false
+      },
+      "jobsCreated": {
+        "value": 350,
+        "verified": false
+      },
+      "challenge": {
+        "en": "Export volumes needed faster consolidation close to Suez Canal ports.",
+        "ar": "احتاجت أحجام التصدير إلى تجميع أسرع بالقرب من موانئ قناة السويس."
+      },
+      "solution": {
+        "en": "A consolidation and dispatch hub with reefer logistics and documentation desk.",
+        "ar": "مركز تجميع وشحن مزود بلوجستيات التبريد ومكتب للوثائق."
+      },
+      "result": {
+        "en": "Faster, fully traceable shipments to Gulf and European customers.",
+        "ar": "شحنات أسرع وقابلة للتتبع بالكامل لعملاء الخليج وأوروبا."
+      },
+      "photos": [
+        {
+          "src": "/images/port-ship.jpg",
+          "width": 1600,
+          "height": 2400,
+          "alt": {
+            "en": "Container ship being loaded at port",
+            "ar": "سفينة حاويات أثناء التحميل في الميناء"
+          }
+        },
+        {
+          "src": "/images/port-aerial.jpg",
+          "width": 1600,
+          "height": 1067,
+          "alt": {
+            "en": "Aerial view of a container terminal",
+            "ar": "منظر جوي لمحطة حاويات"
+          }
+        },
+        {
+          "src": "/images/citrus-leaves.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "Ripe citrus fruit among the leaves",
+            "ar": "ثمار موالح ناضجة بين الأوراق"
+          }
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "land-reclamation",
+      "slug": "land-reclamation",
+      "title": {
+        "en": "Land Reclamation",
+        "ar": "استصلاح الأراضي"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/tractor-plough.jpg",
+        "width": 1600,
+        "height": 1066,
+        "alt": {
+          "en": "Tractor ploughing dry land",
+          "ar": "جرار يحرث أرضًا جافة"
+        }
+      },
+      "listTitle": {
+        "en": "Land reclamation",
+        "ar": "استصلاح الأراضي"
+      },
+      "listText": {
+        "en": "Transforming underutilized land into fertile areas ready for farming.",
+        "ar": "تحويل الأراضي غير المستغلة إلى مساحات خصبة جاهزة للزراعة."
+      },
+      "summary": {
+        "en": "Transforming underutilised desert land into fertile, productive farmland.",
+        "ar": "نحوّل الأراضي الصحراوية غير المستغلة إلى أراضٍ زراعية خصبة ومنتجة."
+      },
+      "overview": {
+        "en": [
+          "Land reclamation is where every Jinet farm begins. We take underutilised desert and marginal land and transform it into fertile, productive acreage through a disciplined programme of surveying, soil enhancement and irrigation development.",
+          "Our teams manage the full cycle — from feasibility and soil analysis to land levelling, infrastructure and first planting — so that every reclaimed feddan is ready for sustainable, commercial agriculture."
+        ],
+        "ar": [
+          "يبدأ كل مشروع لجينيت باستصلاح الأرض. نأخذ الأراضي الصحراوية والهامشية غير المستغلة ونحوّلها إلى مساحات خصبة منتجة عبر برنامج منضبط من المسح وتحسين التربة وتطوير الري.",
+          "تدير فرقنا الدورة كاملة؛ من دراسات الجدوى وتحليل التربة إلى تسوية الأرض والبنية التحتية وأول زراعة، ليصبح كل فدان مستصلح جاهزًا لزراعة تجارية مستدامة."
+        ]
+      },
+      "why": {
+        "en": [
+          "Egypt’s cultivated area is a small fraction of its total land. Responsible reclamation expands the agricultural base, strengthens national food security and creates jobs in new rural communities."
+        ],
+        "ar": [
+          "لا تمثل المساحة المزروعة في مصر سوى جزء صغير من إجمالي أراضيها. ويوسّع الاستصلاح المسؤول القاعدة الزراعية ويعزز الأمن الغذائي ويخلق فرص عمل في مجتمعات ريفية جديدة."
+        ]
+      },
+      "technologies": {
+        "en": [
+          "GPS laser land levelling",
+          "Satellite & drone surveys",
+          "Soil and water laboratory analysis",
+          "Groundwater studies"
+        ],
+        "ar": [
+          "تسوية الأراضي بالليزر وGPS",
+          "المسح بالأقمار الصناعية والطائرات المسيّرة",
+          "التحليل المعملي للتربة والمياه",
+          "دراسات المياه الجوفية"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Survey & soil analysis",
+            "ar": "المسح وتحليل التربة"
+          },
+          "text": {
+            "en": "Topographic, soil and water studies define what the land can become.",
+            "ar": "دراسات طبوغرافية وللتربة والمياه تحدد إمكانات الأرض."
+          }
+        },
+        {
+          "title": {
+            "en": "Land preparation",
+            "ar": "تجهيز الأرض"
+          },
+          "text": {
+            "en": "Clearing, levelling and access roads prepare the site for farming.",
+            "ar": "التطهير والتسوية وشق الطرق لتهيئة الموقع للزراعة."
+          }
+        },
+        {
+          "title": {
+            "en": "Soil enhancement",
+            "ar": "تحسين التربة"
+          },
+          "text": {
+            "en": "Organic matter and amendments build fertility from the ground up.",
+            "ar": "المادة العضوية والمحسّنات تبني الخصوبة من الأساس."
+          }
+        },
+        {
+          "title": {
+            "en": "Irrigation systems",
+            "ar": "أنظمة الري"
+          },
+          "text": {
+            "en": "Wells, pipelines and drip or pivot networks bring water efficiently.",
+            "ar": "آبار وخطوط وشبكات تنقيط أو ري محوري توصل المياه بكفاءة."
+          }
+        },
+        {
+          "title": {
+            "en": "First cultivation",
+            "ar": "الزراعة الأولى"
+          },
+          "text": {
+            "en": "Pioneer crops stabilise the soil and start production.",
+            "ar": "محاصيل رائدة تثبّت التربة وتبدأ الإنتاج."
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "en": "More productive land",
+            "ar": "أراضٍ أكثر إنتاجًا"
+          },
+          "text": {
+            "en": "Each project adds new cultivated area to Egypt’s agricultural base.",
+            "ar": "يضيف كل مشروع مساحة مزروعة جديدة إلى القاعدة الزراعية لمصر."
+          }
+        },
+        {
+          "title": {
+            "en": "Long-term fertility",
+            "ar": "خصوبة طويلة الأمد"
+          },
+          "text": {
+            "en": "Soil is managed for decades of production, not one season.",
+            "ar": "ندير التربة لعقود من الإنتاج لا لموسم واحد."
+          }
+        },
+        {
+          "title": {
+            "en": "New communities",
+            "ar": "مجتمعات جديدة"
+          },
+          "text": {
+            "en": "Reclaimed land creates rural jobs and services.",
+            "ar": "تخلق الأراضي المستصلحة وظائف وخدمات في الريف."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "question": {
+            "en": "What size of land do you work with?",
+            "ar": "ما حجم الأراضي التي تعملون عليها؟"
+          },
+          "answer": {
+            "en": "From a few hundred to several thousand feddans.",
+            "ar": "من بضع مئات إلى عدة آلاف من الأفدنة."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "How long does reclamation take?",
+            "ar": "كم يستغرق الاستصلاح؟"
+          },
+          "answer": {
+            "en": "Typically 12–24 months from survey to first harvest, depending on soil and water.",
+            "ar": "عادةً من 12 إلى 24 شهرًا من المسح حتى أول حصاد بحسب التربة والمياه."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "Do you partner with landowners?",
+            "ar": "هل تتشاركون مع ملاك الأراضي؟"
+          },
+          "answer": {
+            "en": "Yes — we offer partnership and management models. Contact us to discuss.",
+            "ar": "نعم، نقدم نماذج للشراكة والإدارة. تواصل معنا للنقاش."
+          },
+          "verified": true
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/farm-mint-field-wide.jpg",
+          "width": 1280,
+          "height": 825,
+          "alt": {
+            "en": "Productive green field on reclaimed desert land",
+            "ar": "حقل أخضر منتج على أرض صحراوية مستصلحة"
+          }
+        },
+        {
+          "src": "/images/farm-pivot-sunrise-field.jpg",
+          "width": 1156,
+          "height": 478,
+          "alt": {
+            "en": "A field on a Jinet farm with a centre pivot at sunrise",
+            "ar": "حقل في إحدى مزارع جينيت مع جهاز ري محوري عند الشروق"
+          }
+        },
+        {
+          "src": "/images/farm-mint-field-rows.jpg",
+          "width": 1156,
+          "height": 478,
+          "alt": {
+            "en": "Rows of mint on a Jinet farm",
+            "ar": "صفوف النعناع في إحدى مزارع جينيت"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soil-enhancement",
+      "slug": "soil-enhancement",
+      "title": {
+        "en": "Soil Enhancement",
+        "ar": "تحسين التربة"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/soil-handful.jpg",
+        "width": 1600,
+        "height": 1066,
+        "alt": {
+          "en": "A handful of rich soil",
+          "ar": "حفنة من التربة الخصبة"
+        }
+      },
+      "listTitle": {
+        "en": "Soil enhancement",
+        "ar": "تحسين التربة"
+      },
+      "listText": {
+        "en": "Improving soil so that reclaimed land can support healthy, productive crops.",
+        "ar": "تحسين التربة لتصبح الأرض المستصلحة قادرة على إنتاج محاصيل سليمة ووفيرة."
+      },
+      "summary": {
+        "en": "Building living, fertile soil through science-led amendment and testing.",
+        "ar": "نبني تربة حيّة وخصبة عبر محسّنات واختبارات قائمة على العلم."
+      },
+      "overview": {
+        "en": [
+          "Healthy soil is the foundation of premium produce. Our agronomists analyse every block for texture, salinity, pH and nutrients, then design an enhancement plan that builds fertility year after year.",
+          "We combine compost and organic matter, gypsum and mineral amendments, green manures and crop rotation to improve structure and water-holding capacity."
+        ],
+        "ar": [
+          "التربة الصحية هي أساس المنتجات الفاخرة. يحلل مهندسونا الزراعيون كل قطعة من حيث القوام والملوحة ودرجة الحموضة والعناصر الغذائية، ثم يضعون خطة تحسين تبني الخصوبة عامًا بعد عام.",
+          "نجمع بين السماد العضوي والمادة العضوية والجبس والمحسّنات المعدنية والسماد الأخضر والدورة الزراعية لتحسين بنية التربة وقدرتها على الاحتفاظ بالمياه."
+        ]
+      },
+      "technologies": {
+        "en": [
+          "Soil laboratory testing",
+          "Compost production",
+          "Green manure & cover crops",
+          "Salinity management"
+        ],
+        "ar": [
+          "تحاليل معملية للتربة",
+          "إنتاج السماد العضوي",
+          "السماد الأخضر ومحاصيل التغطية",
+          "إدارة الملوحة"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Sampling",
+            "ar": "أخذ العينات"
+          },
+          "text": {
+            "en": "Grid-based soil sampling across every block.",
+            "ar": "عينات شبكية من كل قطعة أرض."
+          }
+        },
+        {
+          "title": {
+            "en": "Laboratory analysis",
+            "ar": "التحليل المعملي"
+          },
+          "text": {
+            "en": "Texture, salinity, pH, organic matter and nutrients.",
+            "ar": "القوام والملوحة والحموضة والمادة العضوية والعناصر."
+          }
+        },
+        {
+          "title": {
+            "en": "Amendment plan",
+            "ar": "خطة التحسين"
+          },
+          "text": {
+            "en": "Tailored compost, gypsum and mineral inputs.",
+            "ar": "سماد عضوي وجبس ومدخلات معدنية مصممة خصيصًا."
+          }
+        },
+        {
+          "title": {
+            "en": "Monitoring",
+            "ar": "المتابعة"
+          },
+          "text": {
+            "en": "Seasonal re-testing to track progress.",
+            "ar": "إعادة التحليل كل موسم لقياس التقدم."
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "en": "Higher yields",
+            "ar": "إنتاجية أعلى"
+          },
+          "text": {
+            "en": "Fertile soil produces more and better produce.",
+            "ar": "التربة الخصبة تنتج أكثر وأفضل."
+          }
+        },
+        {
+          "title": {
+            "en": "Water savings",
+            "ar": "توفير المياه"
+          },
+          "text": {
+            "en": "Improved structure holds moisture longer.",
+            "ar": "البنية المحسّنة تحتفظ بالرطوبة لفترة أطول."
+          }
+        },
+        {
+          "title": {
+            "en": "Resilience",
+            "ar": "قدرة على الصمود"
+          },
+          "text": {
+            "en": "Living soil resists stress and disease.",
+            "ar": "التربة الحيّة تقاوم الإجهاد والأمراض."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "question": {
+            "en": "Can saline soils be improved?",
+            "ar": "هل يمكن تحسين التربة الملحية؟"
+          },
+          "answer": {
+            "en": "Yes — through leaching, gypsum and good drainage design.",
+            "ar": "نعم، عبر الغسيل والجبس وتصميم صرف جيد."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "Do you use organic inputs?",
+            "ar": "هل تستخدمون مدخلات عضوية؟"
+          },
+          "answer": {
+            "en": "Wherever possible, alongside precise mineral nutrition.",
+            "ar": "كلما أمكن، إلى جانب تغذية معدنية دقيقة."
+          },
+          "verified": true
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/soil-seedling.jpg",
+          "width": 1600,
+          "height": 2000,
+          "alt": {
+            "en": "Hands holding fertile soil with a young plant",
+            "ar": "يدان تحملان تربة خصبة ونبتة صغيرة"
+          }
+        },
+        {
+          "src": "/images/soil-planting.jpg",
+          "width": 1600,
+          "height": 1327,
+          "alt": {
+            "en": "Hands planting a seedling in dark soil",
+            "ar": "يدان تزرعان شتلة في تربة داكنة"
+          }
+        },
+        {
+          "src": "/images/soil-garden.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Hands planting seedlings in a bed",
+            "ar": "يدان تزرعان شتلات في حوض"
+          }
+        }
+      ]
+    },
+    {
+      "id": "irrigation-development",
+      "slug": "irrigation-development",
+      "title": {
+        "en": "Irrigation Development",
+        "ar": "تطوير أنظمة الري"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/farm-pivot-tower.jpg",
+        "width": 1156,
+        "height": 478,
+        "alt": {
+          "en": "Centre-pivot irrigation tower in the field",
+          "ar": "برج جهاز ري محوري في الحقل"
+        }
+      },
+      "listTitle": {
+        "en": "Irrigation development",
+        "ar": "تطوير أنظمة الري"
+      },
+      "listText": {
+        "en": "Designing and building irrigation that brings water where the land needs it.",
+        "ar": "تصميم وتنفيذ أنظمة ري توصل المياه إلى حيث تحتاجها الأرض."
+      },
+      "summary": {
+        "en": "Efficient drip and pivot systems that make every drop count.",
+        "ar": "أنظمة ري بالتنقيط ومحورية عالية الكفاءة تجعل لكل قطرة قيمة."
+      },
+      "overview": {
+        "en": [
+          "Water is the most precious input on reclaimed land. We engineer irrigation systems that deliver exactly what each crop needs — no more, no less.",
+          "From groundwater studies and well drilling to reservoirs, filtration, drip networks and centre pivots, our engineers deliver complete, efficient systems backed by sensor-driven scheduling."
+        ],
+        "ar": [
+          "المياه هي أثمن المدخلات في الأراضي المستصلحة. نصمم أنظمة ري توفر لكل محصول ما يحتاجه بالضبط، دون زيادة أو نقصان.",
+          "من دراسات المياه الجوفية وحفر الآبار إلى الخزانات والفلترة وشبكات التنقيط والري المحوري، يقدّم مهندسونا أنظمة متكاملة وفعالة مدعومة بجدولة تعتمد على أجهزة الاستشعار."
+        ]
+      },
+      "technologies": {
+        "en": [
+          "Drip irrigation",
+          "Centre-pivot irrigation",
+          "Soil-moisture sensors",
+          "Fertigation",
+          "Solar-powered pumping"
+        ],
+        "ar": [
+          "الري بالتنقيط",
+          "الري المحوري",
+          "حساسات رطوبة التربة",
+          "التسميد مع الري",
+          "الضخ بالطاقة الشمسية"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Water study",
+            "ar": "دراسة المياه"
+          },
+          "text": {
+            "en": "Groundwater and water-quality assessment.",
+            "ar": "تقييم المياه الجوفية وجودتها."
+          }
+        },
+        {
+          "title": {
+            "en": "System design",
+            "ar": "تصميم النظام"
+          },
+          "text": {
+            "en": "Hydraulic design matched to crops and soil.",
+            "ar": "تصميم هيدروليكي يناسب المحاصيل والتربة."
+          }
+        },
+        {
+          "title": {
+            "en": "Installation",
+            "ar": "التركيب"
+          },
+          "text": {
+            "en": "Wells, pumps, filtration, drip lines and pivots.",
+            "ar": "آبار ومضخات وفلاتر وخطوط تنقيط وري محوري."
+          }
+        },
+        {
+          "title": {
+            "en": "Smart operation",
+            "ar": "التشغيل الذكي"
+          },
+          "text": {
+            "en": "Sensors and scheduling to optimise every cycle.",
+            "ar": "أجهزة استشعار وجدولة لتحسين كل دورة ري."
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "en": "Water savings",
+            "ar": "توفير المياه"
+          },
+          "text": {
+            "en": "Compared with flood irrigation.",
+            "ar": "مقارنة بالري بالغمر."
+          }
+        },
+        {
+          "title": {
+            "en": "Uniform crops",
+            "ar": "محاصيل متجانسة"
+          },
+          "text": {
+            "en": "Precise delivery means consistent quality.",
+            "ar": "التوصيل الدقيق يعني جودة ثابتة."
+          }
+        },
+        {
+          "title": {
+            "en": "Lower costs",
+            "ar": "تكاليف أقل"
+          },
+          "text": {
+            "en": "Efficient energy and fertiliser use.",
+            "ar": "استخدام فعال للطاقة والأسمدة."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "question": {
+            "en": "Do you use solar pumping?",
+            "ar": "هل تستخدمون الضخ بالطاقة الشمسية؟"
+          },
+          "answer": {
+            "en": "Yes, where it makes economic sense.",
+            "ar": "نعم، حيثما كان مجديًا اقتصاديًا."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "Can you upgrade existing farms?",
+            "ar": "هل يمكنكم تطوير مزارع قائمة؟"
+          },
+          "answer": {
+            "en": "Yes — we retrofit flood-irrigated land with modern systems.",
+            "ar": "نعم، نحوّل الأراضي المروية بالغمر إلى أنظمة حديثة."
+          },
+          "verified": true
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/farm-pivot-sunrise-wide.jpg",
+          "width": 1156,
+          "height": 478,
+          "alt": {
+            "en": "Centre-pivot irrigation across a green field",
+            "ar": "جهاز ري محوري فوق حقل أخضر"
+          }
+        },
+        {
+          "src": "/images/farm-pivot-wheel.jpg",
+          "width": 1156,
+          "height": 478,
+          "alt": {
+            "en": "Centre-pivot irrigation wheel and span",
+            "ar": "عجلة وذراع جهاز ري محوري"
+          }
+        },
+        {
+          "src": "/images/farm-drip-line-real.jpg",
+          "width": 520,
+          "height": 1064,
+          "alt": {
+            "en": "A drip irrigation line watering young plants on a Jinet farm",
+            "ar": "خط ري بالتنقيط يروي نباتات صغيرة في إحدى مزارع جينيت"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modern-farming",
+      "slug": "modern-farming",
+      "title": {
+        "en": "Modern Farming & Cultivation",
+        "ar": "الزراعة الحديثة"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/farm-mint-field-rows.jpg",
+        "width": 1156,
+        "height": 478,
+        "alt": {
+          "en": "Rows of mint on a Jinet farm",
+          "ar": "صفوف النعناع في إحدى مزارع جينيت"
+        }
+      },
+      "listTitle": {
+        "en": "Modern farming and cultivation",
+        "ar": "الزراعة الحديثة"
+      },
+      "listText": {
+        "en": "Growing crops with modern, efficient methods suited to each field.",
+        "ar": "زراعة المحاصيل بأساليب حديثة وفعالة تناسب كل حقل."
+      },
+      "summary": {
+        "en": "Precision cultivation of fruits, vegetables and field crops at scale.",
+        "ar": "زراعة دقيقة للفواكه والخضروات والمحاصيل الحقلية على نطاق واسع."
+      },
+      "overview": {
+        "en": [
+          "Our farms combine experienced Egyptian growers with modern agronomy. We plan crops for each soil and climate zone, use certified seed and seedlings, and apply integrated pest management to protect quality and the environment.",
+          "Traceability from field to pack-house ensures every product meets the standards of local retailers and international buyers."
+        ],
+        "ar": [
+          "تجمع مزارعنا بين خبرة المزارع المصري وعلوم الزراعة الحديثة. نخطط المحاصيل لكل نطاق من التربة والمناخ، ونستخدم تقاوي وشتلات معتمدة، ونطبق المكافحة المتكاملة للآفات لحماية الجودة والبيئة.",
+          "ويضمن التتبع من الحقل إلى محطة التعبئة أن كل منتج يستوفي معايير تجار التجزئة المحليين والمشترين الدوليين."
+        ]
+      },
+      "technologies": {
+        "en": [
+          "Precision agronomy",
+          "Integrated pest management",
+          "Nursery & seedling production",
+          "Field traceability"
+        ],
+        "ar": [
+          "الزراعة الدقيقة",
+          "المكافحة المتكاملة للآفات",
+          "إنتاج المشاتل والشتلات",
+          "التتبع في الحقل"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Crop planning",
+            "ar": "تخطيط المحاصيل"
+          },
+          "text": {
+            "en": "Varieties chosen for soil, climate and market.",
+            "ar": "أصناف مختارة وفق التربة والمناخ والسوق."
+          }
+        },
+        {
+          "title": {
+            "en": "Planting",
+            "ar": "الزراعة"
+          },
+          "text": {
+            "en": "Certified seed and nursery-raised seedlings.",
+            "ar": "تقاوٍ معتمدة وشتلات من مشاتلنا."
+          }
+        },
+        {
+          "title": {
+            "en": "Crop care",
+            "ar": "رعاية المحصول"
+          },
+          "text": {
+            "en": "Precision nutrition and integrated pest management.",
+            "ar": "تغذية دقيقة ومكافحة متكاملة للآفات."
+          }
+        },
+        {
+          "title": {
+            "en": "Harvest",
+            "ar": "الحصاد"
+          },
+          "text": {
+            "en": "Picked at peak quality and moved fast to the pack-house.",
+            "ar": "قطف في ذروة الجودة ونقل سريع إلى محطة التعبئة."
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "en": "Premium quality",
+            "ar": "جودة فاخرة"
+          },
+          "text": {
+            "en": "Consistent size, taste and shelf life.",
+            "ar": "حجم وطعم وعمر تخزيني ثابت."
+          }
+        },
+        {
+          "title": {
+            "en": "Safe produce",
+            "ar": "منتجات آمنة"
+          },
+          "text": {
+            "en": "Residue-controlled, traceable farming.",
+            "ar": "زراعة قابلة للتتبع مع ضبط المتبقيات."
+          }
+        },
+        {
+          "title": {
+            "en": "Sustainable yields",
+            "ar": "إنتاجية مستدامة"
+          },
+          "text": {
+            "en": "Productivity without depleting the land.",
+            "ar": "إنتاج دون استنزاف الأرض."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "question": {
+            "en": "Which crops do you grow?",
+            "ar": "ما المحاصيل التي تزرعونها؟"
+          },
+          "answer": {
+            "en": "Citrus, vegetables, potatoes and field crops.",
+            "ar": "الموالح والخضروات والبطاطس والمحاصيل الحقلية."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "Are your farms certified?",
+            "ar": "هل مزارعكم معتمدة؟"
+          },
+          "answer": {
+            "en": "We follow GlobalG.A.P.-aligned practices.",
+            "ar": "نتبع ممارسات متوافقة مع GlobalG.A.P."
+          },
+          "verified": false
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/farm-mint-field-2.jpg",
+          "width": 1156,
+          "height": 478,
+          "alt": {
+            "en": "Mint field on reclaimed desert land",
+            "ar": "حقل نعناع أخضر في إحدى مزارع جينيت"
+          }
+        },
+        {
+          "src": "/images/farm-mint-field-wide.jpg",
+          "width": 1280,
+          "height": 825,
+          "alt": {
+            "en": "Productive green field on reclaimed desert land",
+            "ar": "حقل أخضر منتج على أرض صحراوية مستصلحة"
+          }
+        },
+        {
+          "src": "/images/farm-mint-leaves-dew.jpg",
+          "width": 1280,
+          "height": 883,
+          "alt": {
+            "en": "Mint leaves with morning dew",
+            "ar": "أوراق نعناع عليها ندى الصباح"
+          }
+        }
+      ]
+    },
+    {
+      "id": "food-processing",
+      "slug": "food-processing",
+      "title": {
+        "en": "Food Processing",
+        "ar": "التصنيع الغذائي"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/punnets.jpg",
+        "width": 1600,
+        "height": 1067,
+        "alt": {
+          "en": "Cherry tomatoes packed in punnets",
+          "ar": "طماطم شيري معبأة في علب"
+        }
+      },
+      "listTitle": {
+        "en": "Food processing",
+        "ar": "التصنيع الغذائي"
+      },
+      "listText": {
+        "en": "Preparing fresh produce for the market under controlled conditions.",
+        "ar": "تجهيز المنتجات الطازجة للسوق في ظروف خاضعة للرقابة."
+      },
+      "summary": {
+        "en": "Adding value from farm to pack-house to finished product.",
+        "ar": "نضيف القيمة من المزرعة إلى محطة التعبئة وحتى المنتج النهائي."
+      },
+      "overview": {
+        "en": [
+          "Our comprehensive approach goes beyond the field. Jinet’s pack-houses and processing lines sort, grade, wash, pack and process produce under strict hygiene and food-safety controls.",
+          "By adding value close to the farm, we reduce waste, extend shelf life and capture more value for the Egyptian economy."
+        ],
+        "ar": [
+          "يتجاوز نهجنا المتكامل حدود الحقل؛ إذ تقوم محطات التعبئة وخطوط التصنيع في جينيت بفرز المنتجات وتدريجها وغسلها وتعبئتها وتصنيعها وفق ضوابط صارمة للنظافة وسلامة الغذاء.",
+          "وبإضافة القيمة بالقرب من المزرعة، نقلل الفاقد ونطيل العمر التخزيني ونحقق قيمة أكبر للاقتصاد المصري."
+        ]
+      },
+      "technologies": {
+        "en": [
+          "Optical sorting",
+          "Pre-cooling & cold storage",
+          "Food-safety systems",
+          "Private-label packing"
+        ],
+        "ar": [
+          "الفرز البصري",
+          "التبريد المبدئي والتخزين المبرد",
+          "أنظمة سلامة الغذاء",
+          "التعبئة بعلامات العملاء الخاصة"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Receiving",
+            "ar": "الاستلام"
+          },
+          "text": {
+            "en": "Fast intake and pre-cooling after harvest.",
+            "ar": "استلام سريع وتبريد مبدئي بعد الحصاد."
+          }
+        },
+        {
+          "title": {
+            "en": "Sorting & grading",
+            "ar": "الفرز والتدريج"
+          },
+          "text": {
+            "en": "Optical and manual grading by size and quality.",
+            "ar": "تدريج بصري ويدوي حسب الحجم والجودة."
+          }
+        },
+        {
+          "title": {
+            "en": "Packing & processing",
+            "ar": "التعبئة والتصنيع"
+          },
+          "text": {
+            "en": "Retail, wholesale and processed formats.",
+            "ar": "عبوات للتجزئة والجملة ومنتجات مصنّعة."
+          }
+        },
+        {
+          "title": {
+            "en": "Cold chain",
+            "ar": "سلسلة التبريد"
+          },
+          "text": {
+            "en": "Temperature-controlled storage and dispatch.",
+            "ar": "تخزين وشحن بدرجات حرارة مضبوطة."
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "en": "Less waste",
+            "ar": "فاقد أقل"
+          },
+          "text": {
+            "en": "Fast handling protects every harvest.",
+            "ar": "التداول السريع يحمي كل محصول."
+          }
+        },
+        {
+          "title": {
+            "en": "Longer shelf life",
+            "ar": "عمر تخزيني أطول"
+          },
+          "text": {
+            "en": "Cold chain from field to truck.",
+            "ar": "سلسلة تبريد من الحقل إلى الشاحنة."
+          }
+        },
+        {
+          "title": {
+            "en": "Market-ready",
+            "ar": "جاهزية للأسواق"
+          },
+          "text": {
+            "en": "Formats for retail, food service and export.",
+            "ar": "عبوات للتجزئة وخدمات الطعام والتصدير."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "question": {
+            "en": "Do you offer private-label packing?",
+            "ar": "هل تقدمون التعبئة بعلامات خاصة؟"
+          },
+          "answer": {
+            "en": "Yes, for retail and export customers.",
+            "ar": "نعم، لعملاء التجزئة والتصدير."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "Which certifications apply?",
+            "ar": "ما الشهادات المطبقة؟"
+          },
+          "answer": {
+            "en": "ISO 22000 and HACCP.",
+            "ar": "شهادتا ISO 22000 وHACCP."
+          },
+          "verified": false
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/crate-veg.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "A crate of freshly harvested vegetables",
+            "ar": "صندوق خضروات طازجة"
+          }
+        },
+        {
+          "src": "/images/crate-peppers.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Bell peppers and lemons in a crate",
+            "ar": "فلفل ملون وليمون في صندوق خشبي"
+          }
+        },
+        {
+          "src": "/images/crates-market.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Wooden crates full of fresh produce",
+            "ar": "صناديق خشبية مليئة بالخضروات والفواكه"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "slug": "distribution",
+      "title": {
+        "en": "Local & International Distribution",
+        "ar": "التوزيع المحلي والدولي"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/port-ship.jpg",
+        "width": 1600,
+        "height": 2400,
+        "alt": {
+          "en": "Container ship being loaded at port",
+          "ar": "سفينة حاويات أثناء التحميل في الميناء"
+        }
+      },
+      "listTitle": {
+        "en": "Local and international distribution",
+        "ar": "التوزيع المحلي والدولي"
+      },
+      "listText": {
+        "en": "Delivering to customers in Egypt and abroad.",
+        "ar": "التوصيل إلى العملاء في مصر وخارجها."
+      },
+      "summary": {
+        "en": "Reliable supply to Egyptian and international markets.",
+        "ar": "توريد موثوق للأسواق المصرية والدولية."
+      },
+      "overview": {
+        "en": [
+          "Jinet connects Egyptian fields with tables at home and abroad. Our commercial team manages local distribution to retailers, wholesalers and food-service partners, alongside export programmes for international importers.",
+          "Consistent quality, documentation and on-time logistics make Jinet a dependable supply partner season after season."
+        ],
+        "ar": [
+          "تربط جينيت الحقول المصرية بالموائد في الداخل والخارج. يدير فريقنا التجاري التوزيع المحلي لتجار التجزئة والجملة وشركاء خدمات الطعام، إلى جانب برامج التصدير للمستوردين الدوليين.",
+          "وتجعل الجودة الثابتة والوثائق الدقيقة والخدمات اللوجستية المنضبطة من جينيت شريك توريد يُعتمد عليه موسمًا بعد موسم."
+        ]
+      },
+      "technologies": {
+        "en": [
+          "Reefer logistics",
+          "Export documentation & phytosanitary compliance",
+          "Traceability codes",
+          "Demand planning"
+        ],
+        "ar": [
+          "لوجستيات التبريد",
+          "وثائق التصدير والالتزام بالحجر الزراعي",
+          "أكواد التتبع",
+          "تخطيط الطلب"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Programme planning",
+            "ar": "تخطيط البرامج"
+          },
+          "text": {
+            "en": "Volumes and varieties agreed per season.",
+            "ar": "الاتفاق على الكميات والأصناف لكل موسم."
+          }
+        },
+        {
+          "title": {
+            "en": "Quality control",
+            "ar": "مراقبة الجودة"
+          },
+          "text": {
+            "en": "Pre-shipment inspection and documentation.",
+            "ar": "فحص ما قبل الشحن والوثائق."
+          }
+        },
+        {
+          "title": {
+            "en": "Logistics",
+            "ar": "الخدمات اللوجستية"
+          },
+          "text": {
+            "en": "Reefer trucks and containers, by land, sea and air.",
+            "ar": "شاحنات وحاويات مبردة برًا وبحرًا وجوًا."
+          }
+        },
+        {
+          "title": {
+            "en": "After-sales",
+            "ar": "خدمة ما بعد البيع"
+          },
+          "text": {
+            "en": "Feedback loops with every customer.",
+            "ar": "متابعة مستمرة مع كل عميل."
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "en": "Dependable supply",
+            "ar": "توريد موثوق"
+          },
+          "text": {
+            "en": "Planned programmes, not one-off shipments.",
+            "ar": "برامج مخططة لا شحنات منفردة."
+          }
+        },
+        {
+          "title": {
+            "en": "Full traceability",
+            "ar": "تتبع كامل"
+          },
+          "text": {
+            "en": "From field block to pallet.",
+            "ar": "من قطعة الأرض إلى المنصة."
+          }
+        },
+        {
+          "title": {
+            "en": "Global reach",
+            "ar": "انتشار عالمي"
+          },
+          "text": {
+            "en": "Supplying customers in Egypt and abroad.",
+            "ar": "نورّد إلى عملاء في مصر وخارجها."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "question": {
+            "en": "What is the minimum order?",
+            "ar": "ما الحد الأدنى للطلب؟"
+          },
+          "answer": {
+            "en": "Contact our commercial team for programme terms.",
+            "ar": "تواصل مع فريقنا التجاري لمعرفة شروط البرامج."
+          },
+          "verified": true
+        },
+        {
+          "question": {
+            "en": "Which markets do you export to?",
+            "ar": "إلى أي أسواق تصدّرون؟"
+          },
+          "answer": {
+            "en": "Gulf, Europe and Africa.",
+            "ar": "الخليج وأوروبا وأفريقيا."
+          },
+          "verified": false
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/port-containers.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Stacked shipping containers",
+            "ar": "حاويات شحن مرصوصة"
+          }
+        },
+        {
+          "src": "/images/port-aerial.jpg",
+          "width": 1600,
+          "height": 1067,
+          "alt": {
+            "en": "Aerial view of a container terminal",
+            "ar": "منظر جوي لمحطة حاويات"
+          }
+        },
+        {
+          "src": "/images/crates-market.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Wooden crates full of fresh produce",
+            "ar": "صناديق خشبية مليئة بالخضروات والفواكه"
+          }
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "valencia-oranges",
+      "slug": "valencia-oranges",
+      "title": {
+        "en": "Valencia Oranges",
+        "ar": "برتقال فالنسيا"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/orange-close.jpg",
+        "width": 1600,
+        "height": 2134,
+        "alt": {
+          "en": "A ripe orange on the tree",
+          "ar": "برتقالة ناضجة على الشجرة"
+        }
+      },
+      "category": "fruits",
+      "summary": {
+        "en": "Juicy, sweet Valencia oranges grown on reclaimed land and packed for export.",
+        "ar": "برتقال فالنسيا عصيري حلو المذاق، يُزرع في أراضٍ مستصلحة ويُعبأ للتصدير."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12
+      ],
+      "varieties": {
+        "en": [
+          "Valencia Late",
+          "Navel"
+        ],
+        "ar": [
+          "فالنسيا متأخر",
+          "بسرة"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "15 kg open-top carton",
+          "8 kg retail carton",
+          "Bulk bins"
+        ],
+        "ar": [
+          "كرتونة مفتوحة 15 كجم",
+          "كرتونة تجزئة 8 كجم",
+          "صناديق سائبة"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "Saudi Arabia",
+            "UAE",
+            "Netherlands",
+            "Russia"
+          ],
+          "ar": [
+            "السعودية",
+            "الإمارات",
+            "هولندا",
+            "روسيا"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/citrus-leaves.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "Ripe citrus fruit among the leaves",
+            "ar": "ثمار موالح ناضجة بين الأوراق"
+          }
+        },
+        {
+          "src": "/images/orange-tree.jpg",
+          "width": 1600,
+          "height": 2006,
+          "alt": {
+            "en": "Orange tree laden with fruit under a blue sky",
+            "ar": "شجرة برتقال تحت سماء زرقاء"
+          }
+        },
+        {
+          "src": "/images/citrus-basket.jpg",
+          "width": 1600,
+          "height": 2400,
+          "alt": {
+            "en": "A basket of oranges and limes",
+            "ar": "سلة من البرتقال والليمون"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pomegranates",
+      "slug": "pomegranates",
+      "title": {
+        "en": "Pomegranates",
+        "ar": "رمان"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/pomegranate-cut.jpg",
+        "width": 1600,
+        "height": 1600,
+        "alt": {
+          "en": "A whole red pomegranate",
+          "ar": "ثمرة رمان حمراء كاملة"
+        }
+      },
+      "category": "fruits",
+      "summary": {
+        "en": "Deep-red Wonderful pomegranates with juicy, sweet-tart arils — one of Egypt’s signature exports.",
+        "ar": "رمان «وندرفول» بلون أحمر عميق وحبات عصيرية حلوة مائلة للحموضة؛ من أبرز صادرات مصر."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعها جينيت وتحصدها وتعبئها مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "varieties": {
+        "en": [
+          "Wonderful",
+          "Manfalouty"
+        ],
+        "ar": [
+          "وندرفول",
+          "منفلوطي"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "4 kg open-top carton",
+          "3.5 kg export carton",
+          "Arils in 250 g cups (processed)"
+        ],
+        "ar": [
+          "كرتونة مفتوحة 4 كجم",
+          "كرتونة تصدير 3.5 كجم",
+          "حبات في أكواب 250 جم (مصنّعة)"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "Saudi Arabia",
+            "UAE",
+            "Netherlands",
+            "Russia"
+          ],
+          "ar": [
+            "السعودية",
+            "الإمارات",
+            "هولندا",
+            "روسيا"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/zip-pomegranates.jpg",
+          "width": 1200,
+          "height": 896,
+          "alt": {
+            "en": "Whole and cut pomegranates on a table",
+            "ar": "رمان كامل ومقطوع على طاولة"
+          }
+        },
+        {
+          "src": "/images/pomegranate-tree.jpg",
+          "width": 1600,
+          "height": 2400,
+          "alt": {
+            "en": "Ripe pomegranates hanging on the tree",
+            "ar": "ثمار رمان ناضجة على الشجرة"
+          }
+        },
+        {
+          "src": "/images/pomegranate-open.jpg",
+          "width": 1600,
+          "height": 2400,
+          "alt": {
+            "en": "Pomegranate opened to show its seeds",
+            "ar": "رمانة مفتوحة تظهر حباتها"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strawberries",
+      "slug": "strawberries",
+      "title": {
+        "en": "Strawberries",
+        "ar": "فراولة"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/straw-pile.jpg",
+        "width": 1600,
+        "height": 1066,
+        "alt": {
+          "en": "Freshly picked strawberries",
+          "ar": "فراولة طازجة"
+        }
+      },
+      "category": "fruits",
+      "summary": {
+        "en": "Sweet, aromatic winter strawberries picked by hand and cooled within hours.",
+        "ar": "فراولة شتوية حلوة عطرية تُقطف يدويًا وتُبرَّد خلال ساعات."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعها جينيت وتحصدها وتعبئها مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "varieties": {
+        "en": [
+          "Festival",
+          "Fortuna",
+          "Sensation"
+        ],
+        "ar": [
+          "فستيفال",
+          "فورتونا",
+          "سنسيشن"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "250 g & 500 g punnets",
+          "2 kg trays",
+          "IQF frozen (processed)"
+        ],
+        "ar": [
+          "علب 250 و500 جم",
+          "صواني 2 كجم",
+          "مجمدة IQF (مصنّعة)"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "UK",
+            "Germany",
+            "Gulf"
+          ],
+          "ar": [
+            "المملكة المتحدة",
+            "ألمانيا",
+            "الخليج"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/zip-strawberries.jpg",
+          "width": 1200,
+          "height": 896,
+          "alt": {
+            "en": "A basket of strawberries in a greenhouse",
+            "ar": "سلة فراولة في صوبة زراعية"
+          }
+        },
+        {
+          "src": "/images/straw-basket.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "A basket of strawberries in the field",
+            "ar": "سلة فراولة في الحقل"
+          }
+        },
+        {
+          "src": "/images/straw-hand.jpg",
+          "width": 1600,
+          "height": 1068,
+          "alt": {
+            "en": "A handful of ripe strawberries",
+            "ar": "حفنة من الفراولة الناضجة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tomatoes",
+      "slug": "tomatoes",
+      "title": {
+        "en": "Tomatoes",
+        "ar": "طماطم"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/tomato-vine.jpg",
+        "width": 1600,
+        "height": 2400,
+        "alt": {
+          "en": "Ripe tomatoes on the vine",
+          "ar": "طماطم ناضجة على الشجيرة"
+        }
+      },
+      "category": "vegetables",
+      "summary": {
+        "en": "Firm, flavourful field and greenhouse tomatoes for fresh markets and processing.",
+        "ar": "طماطم متماسكة غنية بالنكهة من الحقول والصوب للأسواق الطازجة والتصنيع."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "varieties": {
+        "en": [
+          "Round",
+          "Plum",
+          "Cherry"
+        ],
+        "ar": [
+          "مستديرة",
+          "بلحية",
+          "شيري"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "6 kg crate",
+          "250 g punnet (cherry)"
+        ],
+        "ar": [
+          "صندوق 6 كجم",
+          "علبة 250 جم (شيري)"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "Saudi Arabia",
+            "Libya",
+            "Sudan"
+          ],
+          "ar": [
+            "السعودية",
+            "ليبيا",
+            "السودان"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/zip-tomatoes.jpg",
+          "width": 1200,
+          "height": 896,
+          "alt": {
+            "en": "Tomatoes on the vine in a greenhouse",
+            "ar": "طماطم على العناقيد داخل صوبة زراعية"
+          }
+        },
+        {
+          "src": "/images/tomato-pile.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "Glossy red vine tomatoes",
+            "ar": "طماطم حمراء لامعة على العناقيد"
+          }
+        },
+        {
+          "src": "/images/tomato-plant.jpg",
+          "width": 1600,
+          "height": 2400,
+          "alt": {
+            "en": "Tomatoes ripening on the plant",
+            "ar": "طماطم تنضج على النبات"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandarins",
+      "slug": "mandarins",
+      "title": {
+        "en": "Mandarins",
+        "ar": "يوسفي"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/produce-mandarin.jpg",
+        "width": 1600,
+        "height": 2000,
+        "alt": {
+          "en": "A mandarin on a plain blue background",
+          "ar": "ثمرة يوسفي على خلفية زرقاء"
+        }
+      },
+      "category": "fruits",
+      "summary": {
+        "en": "Easy-peel mandarins with bright colour and balanced sweetness.",
+        "ar": "يوسفي سهل التقشير بلون زاهٍ وحلاوة متوازنة."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "varieties": {
+        "en": [
+          "Murcott",
+          "Fremont"
+        ],
+        "ar": [
+          "موركت",
+          "فريمونت"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "10 kg carton",
+          "2.3 kg net bags"
+        ],
+        "ar": [
+          "كرتونة 10 كجم",
+          "شباك 2.3 كجم"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "UAE",
+            "UK",
+            "Kuwait"
+          ],
+          "ar": [
+            "الإمارات",
+            "المملكة المتحدة",
+            "الكويت"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/orange-laden.jpg",
+          "width": 1600,
+          "height": 1198,
+          "alt": {
+            "en": "Citrus tree heavy with ripe oranges",
+            "ar": "شجرة موالح محمّلة بالثمار الناضجة"
+          }
+        },
+        {
+          "src": "/images/orange-branch.jpg",
+          "width": 1600,
+          "height": 2187,
+          "alt": {
+            "en": "Oranges ripening among green leaves",
+            "ar": "برتقال ينضج بين الأوراق الخضراء"
+          }
+        }
+      ]
+    },
+    {
+      "id": "potatoes",
+      "slug": "potatoes",
+      "title": {
+        "en": "Potatoes",
+        "ar": "بطاطس"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/potato-hands.jpg",
+        "width": 1600,
+        "height": 1066,
+        "alt": {
+          "en": "Hands holding freshly dug potatoes",
+          "ar": "يدان تحملان بطاطس حديثة الحصاد"
+        }
+      },
+      "category": "vegetables",
+      "summary": {
+        "en": "Export-grade table and processing potatoes from desert-grown fields.",
+        "ar": "بطاطس مائدة وتصنيع بجودة التصدير من حقول صحراوية."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "varieties": {
+        "en": [
+          "Spunta",
+          "Cara",
+          "Lady Rosetta"
+        ],
+        "ar": [
+          "سبونتا",
+          "كارا",
+          "ليدي روزيتا"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "25 kg mesh bags",
+          "1 tonne big bags"
+        ],
+        "ar": [
+          "شباك 25 كجم",
+          "أكياس جامبو 1 طن"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "EU",
+            "Russia",
+            "Gulf"
+          ],
+          "ar": [
+            "الاتحاد الأوروبي",
+            "روسيا",
+            "الخليج"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/potato-pile.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": {
+            "en": "Freshly harvested potatoes",
+            "ar": "كومة بطاطس طازجة"
+          }
+        },
+        {
+          "src": "/images/potato-field.jpg",
+          "width": 1600,
+          "height": 1066,
+          "alt": {
+            "en": "Potatoes lifted onto the field",
+            "ar": "بطاطس بعد قلعها من الأرض"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carrots",
+      "slug": "carrots",
+      "title": {
+        "en": "Carrots",
+        "ar": "جزر"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/produce-carrots.jpg",
+        "width": 1600,
+        "height": 1068,
+        "alt": {
+          "en": "Fresh carrots on a wooden board",
+          "ar": "جزر طازج على لوح خشبي"
+        }
+      },
+      "category": "vegetables",
+      "summary": {
+        "en": "Sweet, crunchy carrots washed, graded and packed to order.",
+        "ar": "جزر حلو مقرمش يُغسل ويُدرّج ويُعبأ حسب الطلب."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ],
+      "varieties": {
+        "en": [
+          "Nantes"
+        ],
+        "ar": [
+          "نانت"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "10 kg bags",
+          "1 kg retail bags"
+        ],
+        "ar": [
+          "أكياس 10 كجم",
+          "أكياس تجزئة 1 كجم"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "UAE",
+            "Qatar",
+            "Europe"
+          ],
+          "ar": [
+            "الإمارات",
+            "قطر",
+            "أوروبا"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/zip-carrots.jpg",
+          "width": 1200,
+          "height": 896,
+          "alt": {
+            "en": "Freshly pulled carrots on a wooden crate",
+            "ar": "جزر طازج على صندوق خشبي"
+          }
+        },
+        {
+          "src": "/images/crate-veg.jpg",
+          "width": 1600,
+          "height": 2134,
+          "alt": {
+            "en": "A crate of freshly harvested vegetables",
+            "ar": "صندوق خضروات طازجة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-asparagus",
+      "slug": "green-asparagus",
+      "title": {
+        "en": "Green Asparagus",
+        "ar": "هليون أخضر"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/produce-asparagus.jpg",
+        "width": 1600,
+        "height": 2000,
+        "alt": {
+          "en": "Green asparagus on a white background",
+          "ar": "هليون أخضر على خلفية بيضاء"
+        }
+      },
+      "category": "vegetables",
+      "summary": {
+        "en": "Tender green asparagus, hand-harvested and shipped cold.",
+        "ar": "هليون أخضر طري يُحصد يدويًا ويُشحن مبردًا."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        2,
+        3,
+        4,
+        10,
+        11
+      ],
+      "varieties": {
+        "en": [
+          "Green spears (16–22 mm)"
+        ],
+        "ar": [
+          "رماح خضراء (16–22 مم)"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "5 kg carton",
+          "500 g bunches"
+        ],
+        "ar": [
+          "كرتونة 5 كجم",
+          "حزم 500 جم"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "Europe",
+            "UK"
+          ],
+          "ar": [
+            "أوروبا",
+            "المملكة المتحدة"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/zip-asparagus.jpg",
+          "width": 1200,
+          "height": 896,
+          "alt": {
+            "en": "A bundle of green asparagus on a table",
+            "ar": "حزمة هليون أخضر على طاولة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wheat",
+      "slug": "wheat",
+      "title": {
+        "en": "Wheat",
+        "ar": "قمح"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/wheat-close.jpg",
+        "width": 1600,
+        "height": 1200,
+        "alt": {
+          "en": "Ripe wheat ears against a blue sky",
+          "ar": "سنابل قمح ناضجة أمام سماء زرقاء"
+        }
+      },
+      "category": "grains",
+      "summary": {
+        "en": "High-quality wheat supporting Egypt’s strategic food-security goals.",
+        "ar": "قمح عالي الجودة يدعم أهداف الأمن الغذائي الاستراتيجية لمصر."
+      },
+      "body": {
+        "en": [
+          "Grown, harvested and packed by Jinet under full traceability."
+        ],
+        "ar": [
+          "تزرعه جينيت وتحصده وتعبئه مع إمكانية تتبع كاملة."
+        ]
+      },
+      "months": [
+        4,
+        5
+      ],
+      "varieties": {
+        "en": [
+          "Bread wheat"
+        ],
+        "ar": [
+          "قمح الخبز"
+        ]
+      },
+      "packaging": {
+        "en": [
+          "Bulk",
+          "50 kg bags"
+        ],
+        "ar": [
+          "سائب",
+          "أجولة 50 كجم"
+        ]
+      },
+      "markets": {
+        "value": {
+          "en": [
+            "Local market"
+          ],
+          "ar": [
+            "السوق المحلي"
+          ]
+        },
+        "verified": false
+      },
+      "photos": [
+        {
+          "src": "/images/wheat-sky.jpg",
+          "width": 1600,
+          "height": 899,
+          "alt": {
+            "en": "Golden wheat field under a blue sky",
+            "ar": "حقل قمح ذهبي تحت السماء"
+          }
+        },
+        {
+          "src": "/images/combine-wheat.jpg",
+          "width": 1600,
+          "height": 1143,
+          "alt": {
+            "en": "Combine harvesters in a golden wheat field",
+            "ar": "حصادات تعمل في حقل قمح ذهبي"
+          }
+        },
+        {
+          "src": "/images/wheat-harvest.jpg",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "en": "Harvester working a wheat field",
+            "ar": "حصادة تعمل في حقل قمح"
+          }
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "jinet-unveils-new-brand",
+      "slug": "jinet-unveils-new-brand",
+      "title": {
+        "en": "Jinet unveils its new brand identity",
+        "ar": "جينيت تطلق هويتها المؤسسية الجديدة"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/farm-mint-leaves-dew.jpg",
+        "width": 1280,
+        "height": 883,
+        "alt": {
+          "en": "Mint leaves with morning dew",
+          "ar": "أوراق نعناع عليها ندى الصباح"
+        }
+      },
+      "category": "company",
+      "date": {
+        "value": "2026-11-02",
+        "verified": false
+      },
+      "summary": {
+        "en": "A new identity built around “Jinet’s Brackets” reflects a corporation designed to grow and hold future sub-brands.",
+        "ar": "هوية جديدة مستوحاة من «أقواس جينيت» تعكس مؤسسة مصممة للنمو واحتضان علامات تجارية مستقبلية."
+      },
+      "body": {
+        "en": [
+          "Jinet Agriculture Corporation has introduced a new brand identity that expresses its commitment to sustainability, premium quality and authenticity.",
+          "At its heart are “Jinet’s Brackets” — the J of the wordmark mirrored to form the T — symbolising a corporation with endless room to expand and to hold future sub-brands such as Jinet Organics."
+        ],
+        "ar": [
+          "قدّمت جينيت – مؤسسة زراعية هويتها المؤسسية الجديدة التي تعبّر عن التزامها بالاستدامة والجودة الفائقة والأصالة.",
+          "وفي قلب الهوية «أقواس جينيت»؛ حيث ينعكس حرف J في الشعار ليشكّل حرف T، في رمز لمؤسسة تتسع للتوسع بلا حدود ولاحتضان علامات مستقبلية مثل جينيت أورجانيكس."
+        ]
+      }
+    },
+    {
+      "id": "first-harvest-west-minya",
+      "slug": "first-harvest-west-minya",
+      "title": {
+        "en": "First harvest on reclaimed land in West Minya",
+        "ar": "أول حصاد على الأراضي المستصلحة في غرب المنيا"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/zip-harvest.jpg",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "en": "A combine harvester filling a grain trailer",
+          "ar": "حصادة تفرّغ الحبوب في مقطورة"
+        }
+      },
+      "category": "projects",
+      "date": {
+        "value": "2026-10-08",
+        "verified": false
+      },
+      "summary": {
+        "en": "Land that was open desert two years ago delivered its first commercial harvest.",
+        "ar": "أرض كانت صحراء مفتوحة قبل عامين قدّمت أول حصاد تجاري لها."
+      },
+      "body": {
+        "en": [
+          "Our West Minya team celebrated the first commercial harvest on newly reclaimed land — a milestone made possible by careful soil enhancement and efficient drip irrigation."
+        ],
+        "ar": [
+          "احتفل فريقنا في غرب المنيا بأول حصاد تجاري على أرض مستصلحة حديثًا؛ إنجاز تحقق بفضل التحسين الدقيق للتربة والري بالتنقيط عالي الكفاءة."
+        ]
+      }
+    },
+    {
+      "id": "water-efficiency-programme",
+      "slug": "water-efficiency-programme",
+      "title": {
+        "en": "How smart irrigation saves water on every Jinet farm",
+        "ar": "كيف يوفّر الري الذكي المياه في كل مزارع جينيت"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/farm-pivot-sunrise-wide.jpg",
+        "width": 1156,
+        "height": 478,
+        "alt": {
+          "en": "Centre-pivot irrigation across a green field",
+          "ar": "جهاز ري محوري فوق حقل أخضر"
+        }
+      },
+      "category": "sustainability",
+      "date": {
+        "value": "2026-09-13",
+        "verified": false
+      },
+      "summary": {
+        "en": "Sensors, scheduling and drip systems are helping us grow more with less.",
+        "ar": "أجهزة الاستشعار والجدولة وأنظمة التنقيط تساعدنا على إنتاج المزيد بموارد أقل."
+      },
+      "body": {
+        "en": [
+          "Water is the most precious resource on reclaimed land. Across our farms, soil-moisture sensors and scheduled drip irrigation deliver exactly what each crop needs."
+        ],
+        "ar": [
+          "المياه أثمن الموارد في الأراضي المستصلحة. وفي مزارعنا، توفّر حساسات رطوبة التربة والري المجدول بالتنقيط ما يحتاجه كل محصول بالضبط."
+        ]
+      }
+    },
+    {
+      "id": "jinet-organics-launch",
+      "slug": "jinet-organics-launch",
+      "title": {
+        "en": "Jinet Organics brings premium produce to new markets",
+        "ar": "جينيت أورجانيكس تصل بمنتجاتها الفاخرة إلى أسواق جديدة"
+      },
+      "state": "published",
+      "photo": {
+        "src": "/images/straw-basket.jpg",
+        "width": 1600,
+        "height": 2134,
+        "alt": {
+          "en": "A basket of strawberries in the field",
+          "ar": "سلة فراولة في الحقل"
+        }
+      },
+      "category": "company",
+      "date": {
+        "value": "2026-08-14",
+        "verified": false
+      },
+      "summary": {
+        "en": "Our produce sub-brand expands its export programme for citrus and vegetables.",
+        "ar": "علامتنا للمنتجات الطازجة توسّع برنامج تصدير الموالح والخضروات."
+      },
+      "body": {
+        "en": [
+          "Jinet Organics — “Nature’s Organics” — is expanding its export programme, bringing oranges, mandarins and vegetables from Jinet farms to new international customers."
+        ],
+        "ar": [
+          "تعمل جينيت أورجانيكس على توسيع برنامج التصدير، لتصل بالبرتقال واليوسفي والخضروات من مزارع جينيت إلى عملاء دوليين جدد."
+        ]
+      }
+    }
+  ]
+}

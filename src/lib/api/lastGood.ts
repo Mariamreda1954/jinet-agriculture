@@ -1,0 +1,31 @@
+const FRESH = 60_000
+const PATIENCE = 2_000
+const REST = 10_000
+
+/**
+ * Remembers the last answer. After a minute it asks again, but a visitor waits two seconds at most
+ * before the last answer is shown. After a failure it leaves the backend alone for ten seconds.
+ */
+export function lastGood<T>(load: () => Promise<T>): () => Promise<T> {
+  let kept: { value: T; at: number } | undefined
+  let failed: { error: unknown; at: number } | undefined
+  let running: Promise<T> | undefined
+
+  return async () => {
+    if (kept && Date.now() - kept.at < FRESH) return kept.value
+    if (!running && failed && Date.now() - failed.at < REST) {
+      if (kept) return kept.value
+      throw failed.error
+    }
+    running ??= load().then(
+      (value) => { kept = { value, at: Date.now() }; failed = undefined; return value },
+      (error) => { failed = { error, at: Date.now() }; throw error },
+    ).finally(() => { running = undefined })
+    if (!kept) return running
+
+    const last = kept.value
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const enough = new Promise<T>((resolve) => { timer = setTimeout(() => resolve(last), PATIENCE) })
+    return Promise.race([running.catch(() => last), enough]).finally(() => clearTimeout(timer))
+  }
+}

@@ -3,6 +3,7 @@ import { createSampleApi } from './sample'
 import type { Api } from './types'
 
 export * from './types'
+export type * from './content'
 
 /** Built into the page, so it cannot change after the build. */
 export const isSample = process.env.NEXT_PUBLIC_DATA_MODE !== 'live'

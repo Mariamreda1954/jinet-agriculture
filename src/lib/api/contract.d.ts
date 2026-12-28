@@ -151,6 +151,193 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Published news, newest first
+         * @description Leave out drafts, and leave out every fact with verified false as if it were empty.
+         */
+        get: operations["listNews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/news/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        /**
+         * One published news article
+         * @description A draft is not found. Leave out every fact with verified false.
+         */
+        get: operations["getNews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Published products, in the order set in the admin
+         * @description Leave out drafts, and leave out every fact with verified false as if it were empty.
+         */
+        get: operations["listProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/products/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        /**
+         * One published product
+         * @description A draft is not found. Leave out every fact with verified false.
+         */
+        get: operations["getProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Published services, in the order set in the admin
+         * @description Leave out drafts, and leave out every fact with verified false as if it were empty.
+         */
+        get: operations["listService"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/services/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        /**
+         * One published service
+         * @description A draft is not found. Leave out every fact with verified false.
+         */
+        get: operations["getService"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Published projects, in the order set in the admin
+         * @description Leave out drafts, and leave out every fact with verified false as if it were empty.
+         */
+        get: operations["listProject"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        /**
+         * One published project
+         * @description A draft is not found. Leave out every fact with verified false.
+         */
+        get: operations["getProject"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/photos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** An uploaded photo */
+        get: operations["getPhoto"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/careers": {
         parameters: {
             query?: never;
@@ -321,6 +508,260 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All news with drafts, newest first */
+        get: operations["adminListNews"];
+        put?: never;
+        /**
+         * Add a news article
+         * @description Make the slug from the English title, with -2, -3 and so on when it is taken.
+         */
+        post: operations["createNews"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/news/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** One news article */
+        get: operations["adminGetNews"];
+        /**
+         * Change, publish or hide a news article
+         * @description Replaces the whole item. A part that is left out is emptied. The slug never changes.
+         */
+        put: operations["updateNews"];
+        post?: never;
+        /** Delete a news article */
+        delete: operations["deleteNews"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All products with drafts, in the order set in the admin */
+        get: operations["adminListProduct"];
+        put?: never;
+        /**
+         * Add a product
+         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+         */
+        post: operations["createProduct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** One product */
+        get: operations["adminGetProduct"];
+        /**
+         * Change, publish or hide a product
+         * @description Replaces the whole item. A part that is left out is emptied. The slug never changes.
+         */
+        put: operations["updateProduct"];
+        post?: never;
+        /** Delete a product */
+        delete: operations["deleteProduct"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the order of all products */
+        put: operations["orderProduct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All services with drafts, in the order set in the admin */
+        get: operations["adminListService"];
+        put?: never;
+        /**
+         * Add a service
+         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+         */
+        post: operations["createService"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/services/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** One service */
+        get: operations["adminGetService"];
+        /**
+         * Change, publish or hide a service
+         * @description Replaces the whole item. A part that is left out is emptied. The slug never changes.
+         */
+        put: operations["updateService"];
+        post?: never;
+        /**
+         * Delete a service
+         * @description Also remove it from the projects that name it.
+         */
+        delete: operations["deleteService"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/services/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the order of all services */
+        put: operations["orderService"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All projects with drafts, in the order set in the admin */
+        get: operations["adminListProject"];
+        put?: never;
+        /**
+         * Add a project
+         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+         */
+        post: operations["createProject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/projects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** One project */
+        get: operations["adminGetProject"];
+        /**
+         * Change, publish or hide a project
+         * @description Replaces the whole item. A part that is left out is emptied. The slug never changes.
+         */
+        put: operations["updateProject"];
+        post?: never;
+        /** Delete a project */
+        delete: operations["deleteProject"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/projects/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the order of all projects */
+        put: operations["orderProject"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload one photo
+         * @description The website shrinks it to at most 2,000 pixels and sends JPEG. Check that the file really is a picture. A photo that no item uses may be removed after a day.
+         */
+        post: operations["uploadPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -453,6 +894,176 @@ export interface components {
             quantity?: string;
             message?: string;
         };
+        /** @enum {string} */
+        State: "draft" | "published";
+        Text60: {
+            en: string;
+            ar: string;
+        };
+        Text120: {
+            en: string;
+            ar: string;
+        };
+        Text200: {
+            en: string;
+            ar: string;
+        };
+        Text300: {
+            en: string;
+            ar: string;
+        };
+        Text1000: {
+            en: string;
+            ar: string;
+        };
+        Text2000: {
+            en: string;
+            ar: string;
+        };
+        /** @description One item or paragraph per line. Both languages have the same number of lines. */
+        TextLines: {
+            en: string[];
+            ar: string[];
+        };
+        UploadedPhoto: {
+            /** @description For an upload /api/photos/ and its id; for a photo of the website itself /images/ and its file name. Refuse any other address. */
+            src: string;
+            width: number;
+            height: number;
+        };
+        Photo: components["schemas"]["UploadedPhoto"] & {
+            alt: components["schemas"]["Text300"];
+        };
+        /** @description verified is false until Jinet confirms the fact. */
+        DateFact: {
+            /** Format: date */
+            value: string;
+            verified: boolean;
+        };
+        /** @description verified is false until Jinet confirms the fact. A year is 1980 to 2100. */
+        NumberFact: {
+            value: number;
+            verified: boolean;
+        };
+        /** @description verified is false until Jinet confirms the fact. */
+        SizeFact: {
+            value: components["schemas"]["Text60"];
+            verified: boolean;
+        };
+        /** @description verified is false until Jinet confirms the fact. */
+        LinesFact: {
+            value: components["schemas"]["TextLines"];
+            verified: boolean;
+        };
+        Block: {
+            title: components["schemas"]["Text120"];
+            text: components["schemas"]["Text1000"];
+        };
+        ServiceQuestion: {
+            question: components["schemas"]["Text300"];
+            answer: components["schemas"]["Text2000"];
+            /** @description Leave the whole question out for visitors while false. */
+            verified: boolean;
+        };
+        ServiceLink: {
+            slug: string;
+            title: components["schemas"]["Text120"];
+        };
+        Saved: {
+            id: string;
+            /** @description The address on the website. */
+            slug: string;
+        };
+        Order: {
+            /** @description Every item once, in the new order. Refuse any other list. */
+            ids: string[];
+        };
+        NewsText: {
+            title: components["schemas"]["Text120"];
+            state: components["schemas"]["State"];
+            photo: components["schemas"]["Photo"];
+            /** @enum {string} */
+            category: "company" | "projects" | "sustainability";
+            summary: components["schemas"]["Text300"];
+            body: components["schemas"]["TextLines"];
+        };
+        NewsInput: components["schemas"]["NewsText"] & {
+            date: components["schemas"]["DateFact"];
+        };
+        News: components["schemas"]["NewsText"] & components["schemas"]["Saved"] & {
+            date?: components["schemas"]["DateFact"];
+        };
+        ProductInput: {
+            title: components["schemas"]["Text120"];
+            state: components["schemas"]["State"];
+            photo: components["schemas"]["Photo"];
+            /** @enum {string} */
+            category: "fruits" | "vegetables" | "grains";
+            summary: components["schemas"]["Text300"];
+            body: components["schemas"]["TextLines"];
+            months: number[];
+            varieties?: components["schemas"]["TextLines"];
+            packaging?: components["schemas"]["TextLines"];
+            markets?: components["schemas"]["LinesFact"];
+            photos: components["schemas"]["Photo"][];
+        };
+        ServiceInput: {
+            title: components["schemas"]["Text120"];
+            state: components["schemas"]["State"];
+            photo: components["schemas"]["Photo"];
+            listTitle?: components["schemas"]["Text120"];
+            listText: components["schemas"]["Text200"];
+            summary: components["schemas"]["Text300"];
+            overview: components["schemas"]["TextLines"];
+            why?: components["schemas"]["TextLines"];
+            technologies?: components["schemas"]["TextLines"];
+            steps: components["schemas"]["Block"][];
+            benefits: components["schemas"]["Block"][];
+            questions: components["schemas"]["ServiceQuestion"][];
+            photos: components["schemas"]["Photo"][];
+        };
+        ProjectInput: {
+            title: components["schemas"]["Text120"];
+            state: components["schemas"]["State"];
+            photo: components["schemas"]["Photo"];
+            /** @enum {string} */
+            governorate: "minya" | "new-valley" | "beheira" | "aswan" | "matrouh" | "ismailia" | "alexandria" | "asyut" | "beni-suef" | "cairo" | "dakahlia" | "damietta" | "fayoum" | "gharbia" | "giza" | "kafr-el-sheikh" | "luxor" | "monufia" | "north-sinai" | "port-said" | "qalyubia" | "qena" | "red-sea" | "sharqia" | "sohag" | "south-sinai" | "suez";
+            /** @enum {string} */
+            progress: "completed" | "ongoing" | "upcoming";
+            /** @description For visitors, only published services. */
+            serviceIds: string[];
+            crops?: components["schemas"]["Text200"];
+            irrigation?: components["schemas"]["Text200"];
+            area?: components["schemas"]["SizeFact"];
+            year?: components["schemas"]["NumberFact"];
+            jobsCreated?: components["schemas"]["NumberFact"];
+            challenge: components["schemas"]["Text1000"];
+            solution: components["schemas"]["Text1000"];
+            result: components["schemas"]["Text1000"];
+            photos: components["schemas"]["Photo"][];
+            beforeAfter?: {
+                before: components["schemas"]["Photo"];
+                after: components["schemas"]["Photo"];
+            };
+        };
+        Product: components["schemas"]["ProductInput"] & components["schemas"]["Saved"];
+        Service: components["schemas"]["ServiceInput"] & components["schemas"]["Saved"];
+        Project: components["schemas"]["ProjectInput"] & components["schemas"]["Saved"] & {
+            /** @description The services of serviceIds. For visitors, only published ones. */
+            services: components["schemas"]["ServiceLink"][];
+        };
+        NewsPage: components["schemas"]["PageInfo"] & {
+            items: components["schemas"]["News"][];
+        };
+        ProductPage: components["schemas"]["PageInfo"] & {
+            items: components["schemas"]["Product"][];
+        };
+        ServicePage: components["schemas"]["PageInfo"] & {
+            items: components["schemas"]["Service"][];
+        };
+        ProjectPage: components["schemas"]["PageInfo"] & {
+            items: components["schemas"]["Project"][];
+        };
     };
     responses: {
         /** @description Not logged in, or wrong details */
@@ -496,6 +1107,9 @@ export interface components {
         /** @description Starts at 1. */
         Page: number;
         Id: string;
+        Slug: string;
+        /** @description Part of the English or Arabic title. */
+        Search: string;
     };
     requestBodies: {
         Career: {
@@ -732,6 +1346,217 @@ export interface operations {
                 content?: never;
             };
             422: components["responses"]["Invalid"];
+        };
+    };
+    listNews: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsPage"];
+                };
+            };
+            422: components["responses"]["Invalid"];
+        };
+    };
+    getNews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The news article */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["News"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listProduct: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductPage"];
+                };
+            };
+            422: components["responses"]["Invalid"];
+        };
+    };
+    getProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The product */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listService: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServicePage"];
+                };
+            };
+            422: components["responses"]["Invalid"];
+        };
+    };
+    getService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The service */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listProject: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectPage"];
+                };
+            };
+            422: components["responses"]["Invalid"];
+        };
+    };
+    getProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The project */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The picture */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                };
+            };
+            404: components["responses"]["NotFound"];
         };
     };
     adminListCareers: {
@@ -1046,6 +1871,616 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminListNews: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+                /** @description Part of the English or Arabic title. */
+                search?: components["parameters"]["Search"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    createNews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewsInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["News"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminGetNews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The news article */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["News"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateNews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewsInput"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["News"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    deleteNews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListProduct: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+                /** @description Part of the English or Arabic title. */
+                search?: components["parameters"]["Search"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    createProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminGetProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The product */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductInput"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    deleteProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    orderProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Order"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminListService: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+                /** @description Part of the English or Arabic title. */
+                search?: components["parameters"]["Search"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServicePage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    createService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminGetService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The service */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceInput"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    deleteService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    orderService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Order"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminListProject: {
+        parameters: {
+            query?: {
+                /** @description Starts at 1. */
+                page?: components["parameters"]["Page"];
+                /** @description Part of the English or Arabic title. */
+                search?: components["parameters"]["Search"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    createProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProjectInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    adminGetProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The project */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProjectInput"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    deleteProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    orderProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Order"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Invalid"];
+        };
+    };
+    uploadPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    photo: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadedPhoto"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            413: components["responses"]["TooLarge"];
             422: components["responses"]["Invalid"];
         };
     };

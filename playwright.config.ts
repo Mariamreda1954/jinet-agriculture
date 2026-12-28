@@ -29,6 +29,7 @@ export default defineConfig({
     { name: 'iphone', use: devices['iPhone 15'] },
   ],
   webServer: [
+    { command: `node tests/backend.mjs ${port + 2}`, url: `http://127.0.0.1:${port + 2}/`, reuseExistingServer: true },
     serve(port, { NEXT_DIST_DIR: '.next-e2e' }),
     serve(port + 1, { NEXT_DIST_DIR: '.next-production', SITE_ENV: 'production', NEXT_PUBLIC_DATA_MODE: 'live', BACKEND_URL: `http://127.0.0.1:${port + 2}` }),
   ],

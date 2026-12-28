@@ -1,5 +1,6 @@
 /** Everything in openapi/jinet.yaml, and nothing else. */
 const id = '[A-Za-z0-9_-]{1,100}'
+const content = '(projects|services|products|news)'
 const routes: [string, RegExp][] = [
   ['POST', /^\/auth\/(login|logout)$/],
   ['GET', /^\/auth\/me$/],
@@ -9,6 +10,12 @@ const routes: [string, RegExp][] = [
   ['GET PUT', new RegExp(`^/admin/careers/${id}$`)],
   ['PUT', new RegExp(`^/admin/(sections|locations)/${id}$`)],
   ['GET', new RegExp(`^/admin/applications(/${id}(/cv)?)?$`)],
+  ['GET', new RegExp(`^/${content}(/${id})?$`)],
+  ['GET POST', new RegExp(`^/admin/${content}$`)],
+  // Also covers PUT /admin/products/order.
+  ['GET PUT DELETE', new RegExp(`^/admin/${content}/${id}$`)],
+  ['POST', /^\/admin\/photos$/],
+  ['GET', new RegExp(`^/photos/${id}$`)],
 ]
 const MAX_BYTES = 6 * 1024 * 1024
 const safeHeaders = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }
@@ -69,8 +76,9 @@ export async function forward(request: Request, { backendUrl, siteUrl }: Setting
     body = read
   }
 
-  // The limit is for the backend to answer. A CV may then take longer to arrive on a slow connection.
-  const isFile = path.endsWith('/cv')
+  // The limit is for the backend to answer. A file may then take longer to arrive on a slow connection.
+  const isPhoto = method === 'GET' && path.startsWith('/photos/')
+  const isFile = isPhoto || path.endsWith('/cv')
   const abort = new AbortController()
   const timer = setTimeout(() => abort.abort(), 30_000)
   let response: Response
@@ -84,12 +92,22 @@ export async function forward(request: Request, { backendUrl, siteUrl }: Setting
   }
   if (isFile && response.ok) clearTimeout(timer)
 
+  if (isPhoto) return toPhoto(response)
   const result = await toBrowser(response, isFile)
   for (const cookie of response.headers.getSetCookie()) {
     // Without a Domain the cookie belongs to this site only, and the backend's name stays private.
     result.headers.append('set-cookie', cookie.replace(/;\s*domain=[^;]*/i, ''))
   }
   return result
+}
+
+/** Anything but a picture is refused: a page or a drawing with a script would run as part of this site. */
+function toPhoto(response: Response): Response | Promise<Response> {
+  if (response.status >= 400) return cleanError(response)
+  const type = response.headers.get('content-type')?.split(';')[0]?.trim() ?? ''
+  if (response.status !== 200 || !/^image\/(jpeg|png|webp)$/.test(type)) return fail(502, 'server')
+  // A photo never changes; a new one gets a new address.
+  return new Response(response.body, { headers: { ...safeHeaders, 'cache-control': 'public, max-age=31536000, immutable', 'content-type': type } })
 }
 
 async function toBrowser(response: Response, isFile: boolean): Promise<Response> {

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Jinet website API
-  version: 1.0.0
+  version: 1.1.0
   license: { name: Proprietary, identifier: LicenseRef-Proprietary }
   description: |
     Contract between the Jinet website and its backend.
@@ -10,6 +10,7 @@ info:
     - The backend must repeat every validation rule here and must protect every request marked with `session`.
     - Errors always have the shape of `Error`. `fields` maps a field name to a short reason.
     - Never return a file path from disk, such as `C:/files/cv.pdf`.
+    - `openapi/start-data.json` holds the projects, services, products and news to start with.
     - Text sent by visitors is untrusted. Store it as text and never as HTML.
 servers:
   - { url: https://backend.jinet.test, description: 'Set by BACKEND_URL' }
@@ -132,6 +133,95 @@ paths:
       responses:
         '204': { description: 'Received' }
         '422': { $ref: '#/components/responses/Invalid' }
+  /news:
+    get:
+      tags: [Public]
+      operationId: listNews
+      summary: Published news, newest first
+      description: Leave out drafts, and leave out every fact with verified false as if it were empty.
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/NewsPage' } } } }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /news/{slug}:
+    parameters: [{ $ref: '#/components/parameters/Slug' }]
+    get:
+      tags: [Public]
+      operationId: getNews
+      summary: One published news article
+      description: A draft is not found. Leave out every fact with verified false.
+      responses:
+        '200': { description: 'The news article', content: { application/json: { schema: { $ref: '#/components/schemas/News' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /products:
+    get:
+      tags: [Public]
+      operationId: listProduct
+      summary: Published products, in the order set in the admin
+      description: Leave out drafts, and leave out every fact with verified false as if it were empty.
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ProductPage' } } } }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /products/{slug}:
+    parameters: [{ $ref: '#/components/parameters/Slug' }]
+    get:
+      tags: [Public]
+      operationId: getProduct
+      summary: One published product
+      description: A draft is not found. Leave out every fact with verified false.
+      responses:
+        '200': { description: 'The product', content: { application/json: { schema: { $ref: '#/components/schemas/Product' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /services:
+    get:
+      tags: [Public]
+      operationId: listService
+      summary: Published services, in the order set in the admin
+      description: Leave out drafts, and leave out every fact with verified false as if it were empty.
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ServicePage' } } } }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /services/{slug}:
+    parameters: [{ $ref: '#/components/parameters/Slug' }]
+    get:
+      tags: [Public]
+      operationId: getService
+      summary: One published service
+      description: A draft is not found. Leave out every fact with verified false.
+      responses:
+        '200': { description: 'The service', content: { application/json: { schema: { $ref: '#/components/schemas/Service' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /projects:
+    get:
+      tags: [Public]
+      operationId: listProject
+      summary: Published projects, in the order set in the admin
+      description: Leave out drafts, and leave out every fact with verified false as if it were empty.
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ProjectPage' } } } }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /projects/{slug}:
+    parameters: [{ $ref: '#/components/parameters/Slug' }]
+    get:
+      tags: [Public]
+      operationId: getProject
+      summary: One published project
+      description: A draft is not found. Leave out every fact with verified false.
+      responses:
+        '200': { description: 'The project', content: { application/json: { schema: { $ref: '#/components/schemas/Project' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /photos/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Public]
+      operationId: getPhoto
+      summary: An uploaded photo
+      responses:
+        '200': { description: 'The picture', content: { image/jpeg: { schema: { type: string, format: binary } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
   /admin/careers:
     get:
       tags: [Admin]
@@ -278,12 +368,285 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Invalid' }
+  /admin/news:
+    get:
+      tags: [Admin]
+      operationId: adminListNews
+      summary: All news with drafts, newest first
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/NewsPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createNews
+      summary: Add a news article
+      description: Make the slug from the English title, with -2, -3 and so on when it is taken.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewsInput' } } } }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/News' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/news/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: adminGetNews
+      summary: One news article
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The news article', content: { application/json: { schema: { $ref: '#/components/schemas/News' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Admin]
+      operationId: updateNews
+      summary: Change, publish or hide a news article
+      description: Replaces the whole item. A part that is left out is emptied. The slug never changes.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewsInput' } } } }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/News' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteNews
+      summary: Delete a news article
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/products:
+    get:
+      tags: [Admin]
+      operationId: adminListProduct
+      summary: All products with drafts, in the order set in the admin
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ProductPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createProduct
+      summary: Add a product
+      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProductInput' } } } }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/Product' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/products/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: adminGetProduct
+      summary: One product
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The product', content: { application/json: { schema: { $ref: '#/components/schemas/Product' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Admin]
+      operationId: updateProduct
+      summary: Change, publish or hide a product
+      description: Replaces the whole item. A part that is left out is emptied. The slug never changes.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProductInput' } } } }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/Product' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteProduct
+      summary: Delete a product
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/products/order:
+    put:
+      tags: [Admin]
+      operationId: orderProduct
+      summary: Set the order of all products
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+      responses:
+        '204': { description: 'Saved' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/services:
+    get:
+      tags: [Admin]
+      operationId: adminListService
+      summary: All services with drafts, in the order set in the admin
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ServicePage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createService
+      summary: Add a service
+      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ServiceInput' } } } }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/Service' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/services/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: adminGetService
+      summary: One service
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The service', content: { application/json: { schema: { $ref: '#/components/schemas/Service' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Admin]
+      operationId: updateService
+      summary: Change, publish or hide a service
+      description: Replaces the whole item. A part that is left out is emptied. The slug never changes.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ServiceInput' } } } }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/Service' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteService
+      summary: Delete a service
+      description: Also remove it from the projects that name it.
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/services/order:
+    put:
+      tags: [Admin]
+      operationId: orderService
+      summary: Set the order of all services
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+      responses:
+        '204': { description: 'Saved' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/projects:
+    get:
+      tags: [Admin]
+      operationId: adminListProject
+      summary: All projects with drafts, in the order set in the admin
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200': { description: 'One page', content: { application/json: { schema: { $ref: '#/components/schemas/ProjectPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Admin]
+      operationId: createProject
+      summary: Add a project
+      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProjectInput' } } } }
+      responses:
+        '201': { description: 'Created', content: { application/json: { schema: { $ref: '#/components/schemas/Project' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/projects/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Admin]
+      operationId: adminGetProject
+      summary: One project
+      security: [{ session: [] }]
+      responses:
+        '200': { description: 'The project', content: { application/json: { schema: { $ref: '#/components/schemas/Project' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Admin]
+      operationId: updateProject
+      summary: Change, publish or hide a project
+      description: Replaces the whole item. A part that is left out is emptied. The slug never changes.
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProjectInput' } } } }
+      responses:
+        '200': { description: 'Updated', content: { application/json: { schema: { $ref: '#/components/schemas/Project' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteProject
+      summary: Delete a project
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/projects/order:
+    put:
+      tags: [Admin]
+      operationId: orderProject
+      summary: Set the order of all projects
+      security: [{ session: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+      responses:
+        '204': { description: 'Saved' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /admin/photos:
+    post:
+      tags: [Admin]
+      operationId: uploadPhoto
+      summary: Upload one photo
+      description: The website shrinks it to at most 2,000 pixels and sends JPEG. Check that the file really is a picture. A photo that no item uses may be removed after a day.
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { type: object, required: [photo], properties: { photo: { type: string, format: binary } } }
+      responses:
+        '201': { description: 'Saved', content: { application/json: { schema: { $ref: '#/components/schemas/UploadedPhoto' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/Invalid' }
 components:
   securitySchemes:
     session: { type: apiKey, in: cookie, name: jinet_session, description: 'Set by /auth/login. The name is up to the backend.' }
   parameters:
     Page: { name: page, in: query, description: 'Starts at 1.', schema: { type: integer, minimum: 1, default: 1 } }
     Id: { name: id, in: path, required: true, schema: { type: string } }
+    Slug: { name: slug, in: path, required: true, schema: { type: string } }
+    Search: { name: search, in: query, description: 'Part of the English or Arabic title.', schema: { type: string } }
   requestBodies:
     Career: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CareerInput' } } } }
     Name: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NameInput' } } } }
@@ -431,3 +794,192 @@ components:
             product: { type: string, minLength: 1, maxLength: 200, description: 'Product slug from the website, such as valencia-oranges.' }
             quantity: { type: string, maxLength: 200, description: 'Estimated tons, as typed.' }
             message: { type: string, maxLength: 5000 }
+    State: { type: string, enum: [draft, published] }
+    Text60:
+      type: object
+      required: [en, ar]
+      properties: { en: { type: string, minLength: 1, maxLength: 60 }, ar: { type: string, minLength: 1, maxLength: 60 } }
+    Text120:
+      type: object
+      required: [en, ar]
+      properties: { en: { type: string, minLength: 1, maxLength: 120 }, ar: { type: string, minLength: 1, maxLength: 120 } }
+    Text200:
+      type: object
+      required: [en, ar]
+      properties: { en: { type: string, minLength: 1, maxLength: 200 }, ar: { type: string, minLength: 1, maxLength: 200 } }
+    Text300:
+      type: object
+      required: [en, ar]
+      properties: { en: { type: string, minLength: 1, maxLength: 300 }, ar: { type: string, minLength: 1, maxLength: 300 } }
+    Text1000:
+      type: object
+      required: [en, ar]
+      properties: { en: { type: string, minLength: 1, maxLength: 1000 }, ar: { type: string, minLength: 1, maxLength: 1000 } }
+    Text2000:
+      type: object
+      required: [en, ar]
+      properties: { en: { type: string, minLength: 1, maxLength: 2000 }, ar: { type: string, minLength: 1, maxLength: 2000 } }
+    TextLines:
+      type: object
+      description: One item or paragraph per line. Both languages have the same number of lines.
+      required: [en, ar]
+      properties:
+        en: { type: array, minItems: 1, maxItems: 30, items: { type: string, minLength: 1, maxLength: 2000 } }
+        ar: { type: array, minItems: 1, maxItems: 30, items: { type: string, minLength: 1, maxLength: 2000 } }
+    UploadedPhoto:
+      type: object
+      required: [src, width, height]
+      properties:
+        src: { type: string, description: 'For an upload /api/photos/ and its id; for a photo of the website itself /images/ and its file name. Refuse any other address.', pattern: '^(/images/[A-Za-z0-9_-]+\.(jpg|png|webp)|/api/photos/[A-Za-z0-9_-]{1,100})$' }
+        width: { type: integer, minimum: 1 }
+        height: { type: integer, minimum: 1 }
+    Photo:
+      allOf:
+        - { $ref: '#/components/schemas/UploadedPhoto' }
+        - { type: object, required: [alt], properties: { alt: { $ref: '#/components/schemas/Text300' } } }
+    DateFact:
+      type: object
+      required: [value, verified]
+      description: 'verified is false until Jinet confirms the fact.'
+      properties: { value: { type: string, format: date }, verified: { type: boolean } }
+    NumberFact:
+      type: object
+      required: [value, verified]
+      description: 'verified is false until Jinet confirms the fact. A year is 1980 to 2100.'
+      properties: { value: { type: integer, minimum: 0, maximum: 1000000 }, verified: { type: boolean } }
+    SizeFact:
+      type: object
+      required: [value, verified]
+      description: 'verified is false until Jinet confirms the fact.'
+      properties: { value: { $ref: '#/components/schemas/Text60' }, verified: { type: boolean } }
+    LinesFact:
+      type: object
+      required: [value, verified]
+      description: 'verified is false until Jinet confirms the fact.'
+      properties: { value: { $ref: '#/components/schemas/TextLines' }, verified: { type: boolean } }
+    Block:
+      type: object
+      required: [title, text]
+      properties:
+        title: { $ref: '#/components/schemas/Text120' }
+        text: { $ref: '#/components/schemas/Text1000' }
+    ServiceQuestion:
+      type: object
+      required: [question, answer, verified]
+      properties:
+        question: { $ref: '#/components/schemas/Text300' }
+        answer: { $ref: '#/components/schemas/Text2000' }
+        verified: { type: boolean, description: 'Leave the whole question out for visitors while false.' }
+    ServiceLink:
+      type: object
+      required: [slug, title]
+      properties:
+        slug: { type: string }
+        title: { $ref: '#/components/schemas/Text120' }
+    Saved:
+      type: object
+      required: [id, slug]
+      properties:
+        id: { type: string }
+        slug: { type: string, description: 'The address on the website.' }
+    Order: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string }, description: 'Every item once, in the new order. Refuse any other list.' } } }
+    NewsText:
+      type: object
+      required: [title, state, photo, category, summary, body]
+      properties:
+        title: { $ref: '#/components/schemas/Text120' }
+        state: { $ref: '#/components/schemas/State' }
+        photo: { $ref: '#/components/schemas/Photo' }
+        category: { type: string, enum: [company, projects, sustainability] }
+        summary: { $ref: '#/components/schemas/Text300' }
+        body: { $ref: '#/components/schemas/TextLines' }
+    NewsInput:
+      allOf:
+        - { $ref: '#/components/schemas/NewsText' }
+        - { type: object, required: [date], properties: { date: { $ref: '#/components/schemas/DateFact' } } }
+    News:
+      allOf:
+        - { $ref: '#/components/schemas/NewsText' }
+        - { $ref: '#/components/schemas/Saved' }
+        - { type: object, properties: { date: { $ref: '#/components/schemas/DateFact' } } }
+    ProductInput:
+      type: object
+      required: [title, state, photo, category, summary, body, months, photos]
+      properties:
+        title: { $ref: '#/components/schemas/Text120' }
+        state: { $ref: '#/components/schemas/State' }
+        photo: { $ref: '#/components/schemas/Photo' }
+        category: { type: string, enum: [fruits, vegetables, grains] }
+        summary: { $ref: '#/components/schemas/Text300' }
+        body: { $ref: '#/components/schemas/TextLines' }
+        months: { type: array, minItems: 1, maxItems: 12, items: { type: integer, minimum: 1, maximum: 12 } }
+        varieties: { $ref: '#/components/schemas/TextLines' }
+        packaging: { $ref: '#/components/schemas/TextLines' }
+        markets: { $ref: '#/components/schemas/LinesFact' }
+        photos: { type: array, maxItems: 3, items: { $ref: '#/components/schemas/Photo' } }
+    ServiceInput:
+      type: object
+      required: [title, state, photo, listText, summary, overview, steps, benefits, questions, photos]
+      properties:
+        title: { $ref: '#/components/schemas/Text120' }
+        state: { $ref: '#/components/schemas/State' }
+        photo: { $ref: '#/components/schemas/Photo' }
+        listTitle: { $ref: '#/components/schemas/Text120' }
+        listText: { $ref: '#/components/schemas/Text200' }
+        summary: { $ref: '#/components/schemas/Text300' }
+        overview: { $ref: '#/components/schemas/TextLines' }
+        why: { $ref: '#/components/schemas/TextLines' }
+        technologies: { $ref: '#/components/schemas/TextLines' }
+        steps: { type: array, maxItems: 30, items: { $ref: '#/components/schemas/Block' } }
+        benefits: { type: array, maxItems: 30, items: { $ref: '#/components/schemas/Block' } }
+        questions: { type: array, maxItems: 30, items: { $ref: '#/components/schemas/ServiceQuestion' } }
+        photos: { type: array, maxItems: 3, items: { $ref: '#/components/schemas/Photo' } }
+    ProjectInput:
+      type: object
+      required: [title, state, photo, governorate, progress, serviceIds, challenge, solution, result, photos]
+      properties:
+        title: { $ref: '#/components/schemas/Text120' }
+        state: { $ref: '#/components/schemas/State' }
+        photo: { $ref: '#/components/schemas/Photo' }
+        governorate: { type: string, enum: [minya, new-valley, beheira, aswan, matrouh, ismailia, alexandria, asyut, beni-suef, cairo, dakahlia, damietta, fayoum, gharbia, giza, kafr-el-sheikh, luxor, monufia, north-sinai, port-said, qalyubia, qena, red-sea, sharqia, sohag, south-sinai, suez] }
+        progress: { type: string, enum: [completed, ongoing, upcoming] }
+        serviceIds: { type: array, maxItems: 100, items: { type: string }, description: 'For visitors, only published services.' }
+        crops: { $ref: '#/components/schemas/Text200' }
+        irrigation: { $ref: '#/components/schemas/Text200' }
+        area: { $ref: '#/components/schemas/SizeFact' }
+        year: { $ref: '#/components/schemas/NumberFact' }
+        jobsCreated: { $ref: '#/components/schemas/NumberFact' }
+        challenge: { $ref: '#/components/schemas/Text1000' }
+        solution: { $ref: '#/components/schemas/Text1000' }
+        result: { $ref: '#/components/schemas/Text1000' }
+        photos: { type: array, maxItems: 6, items: { $ref: '#/components/schemas/Photo' } }
+        beforeAfter: { type: object, required: [before, after], properties: { before: { $ref: '#/components/schemas/Photo' }, after: { $ref: '#/components/schemas/Photo' } } }
+    Product:
+      allOf:
+        - { $ref: '#/components/schemas/ProductInput' }
+        - { $ref: '#/components/schemas/Saved' }
+    Service:
+      allOf:
+        - { $ref: '#/components/schemas/ServiceInput' }
+        - { $ref: '#/components/schemas/Saved' }
+    Project:
+      allOf:
+        - { $ref: '#/components/schemas/ProjectInput' }
+        - { $ref: '#/components/schemas/Saved' }
+        - { type: object, required: [services], properties: { services: { type: array, items: { $ref: '#/components/schemas/ServiceLink' }, description: 'The services of serviceIds. For visitors, only published ones.' } } }
+    NewsPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageInfo' }
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/News' } } } }
+    ProductPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageInfo' }
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Product' } } } }
+    ServicePage:
+      allOf:
+        - { $ref: '#/components/schemas/PageInfo' }
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Service' } } } }
+    ProjectPage:
+      allOf:
+        - { $ref: '#/components/schemas/PageInfo' }
+        - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Project' } } } }

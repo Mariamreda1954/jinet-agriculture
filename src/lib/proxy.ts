@@ -61,7 +61,8 @@ export async function forward(request: Request, { backendUrl, siteUrl }: Setting
   const { method } = request
   if (!routes.some(([methods, pattern]) => methods.split(' ').includes(method) && pattern.test(path))) return fail(404, 'not_found')
 
-  const headers = new Headers({ accept: 'application/json' })
+  const isPhoto = method === 'GET' && path.startsWith('/photos/')
+  const headers = new Headers({ accept: isPhoto ? 'image/*' : 'application/json' })
   for (const name of ['cookie', 'content-type', 'x-forwarded-for']) {
     const value = request.headers.get(name)
     if (value) headers.set(name, value)
@@ -77,7 +78,6 @@ export async function forward(request: Request, { backendUrl, siteUrl }: Setting
   }
 
   // The limit is for the backend to answer. A file may then take longer to arrive on a slow connection.
-  const isPhoto = method === 'GET' && path.startsWith('/photos/')
   const isFile = isPhoto || path.endsWith('/cv')
   const abort = new AbortController()
   const timer = setTimeout(() => abort.abort(), 30_000)

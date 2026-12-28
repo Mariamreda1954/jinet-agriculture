@@ -1,6 +1,6 @@
 'use client'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { FormProvider, type DefaultValues, type FieldValues, type Path, type UseFormReturn } from 'react-hook-form'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
@@ -43,6 +43,9 @@ export function EditorForm<Values extends FieldValues, Input>({ form, what, draf
   const onError = useAdminError()
   const { saved, save, clear } = useDraft<Values>(draftKey)
   const [failure, setFailure] = useState<ApiError | null>(null)
+  // Stays on after a save, while the list opens. Otherwise a second click would add the item twice.
+  const [saving, setSaving] = useState(false)
+  const lock = useRef(false)
   const { handleSubmit, setError, getValues, reset, subscribe, formState: { isSubmitting, isDirty } } = form
   const { target, stay } = useLeaveGuard(isDirty)
 
@@ -53,13 +56,18 @@ export function EditorForm<Values extends FieldValues, Input>({ form, what, draf
     return subscribe({ formState: { values: true }, callback: ({ values }) => save(values as Values) })
   }, [isDirty, saved, save, getValues, subscribe])
 
-  const submit = handleSubmit(async (input) => {
+  async function store(input: Input) {
+    if (lock.current) return
+    lock.current = true
+    setSaving(true)
     setFailure(null)
     try {
       await onSave(input)
       clear()
       router.push(after)
     } catch (cause) {
+      lock.current = false
+      setSaving(false)
       if (cause instanceof ApiError && cause.code === 'unauthorized') save(getValues())
       const error = onError(cause)
       setFailure(error)
@@ -68,7 +76,7 @@ export function EditorForm<Values extends FieldValues, Input>({ form, what, draf
         if (name) setError(name as Path<Values>, { message })
       }
     }
-  })
+  }
 
   return (
     <>
@@ -82,13 +90,13 @@ export function EditorForm<Values extends FieldValues, Input>({ form, what, draf
         </Notice>
       )}
       <FormProvider {...form}>
-        <form onSubmit={submit} noValidate>
+        <form onSubmit={(event: FormEvent) => void handleSubmit(store)(event)} noValidate>
           {/* Waits for that choice: otherwise new typing would either replace the older draft or be lost. */}
           <fieldset disabled={saved !== null} className="space-y-6">
             <p className="text-brown">{intro}</p>
             {children}
             {failure && <Notice look="error">{errorText.api(failure)}</Notice>}
-            <Button type="submit" disabled={isSubmitting}>Save {what}</Button>
+            <Button type="submit" disabled={isSubmitting || saving}>Save {what}</Button>
           </fieldset>
         </form>
       </FormProvider>

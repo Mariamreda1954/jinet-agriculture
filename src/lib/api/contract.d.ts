@@ -520,7 +520,7 @@ export interface paths {
         put?: never;
         /**
          * Add a news article
-         * @description Make the slug from the English title, with -2, -3 and so on when it is taken.
+         * @description Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use news.
          */
         post: operations["createNews"];
         delete?: never;
@@ -565,7 +565,7 @@ export interface paths {
         put?: never;
         /**
          * Add a product
-         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use products.
          */
         post: operations["createProduct"];
         delete?: never;
@@ -627,7 +627,7 @@ export interface paths {
         put?: never;
         /**
          * Add a service
-         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use services.
          */
         post: operations["createService"];
         delete?: never;
@@ -692,7 +692,7 @@ export interface paths {
         put?: never;
         /**
          * Add a project
-         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+         * @description It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use projects.
          */
         post: operations["createProject"];
         delete?: never;
@@ -970,8 +970,9 @@ export interface components {
             title: components["schemas"]["Text120"];
         };
         Saved: {
+            /** @description The website refuses any other form. */
             id: string;
-            /** @description The address on the website. */
+            /** @description The address on the website, which refuses any other form. */
             slug: string;
         };
         Order: {

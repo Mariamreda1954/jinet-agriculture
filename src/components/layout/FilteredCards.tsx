@@ -1,17 +1,27 @@
 'use client'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
-import { Suspense, type ReactNode } from 'react'
+import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 
 type Props = { categories: Record<string, string>; cards: { key: string; category: string; card: ReactNode }[] }
 
-function Cards({ categories, cards, chosen }: Props & { chosen: string | null }) {
+/** Reads the choice from the address. Kept apart, so that the links are not drawn again just when a visitor clicks one. */
+function Choice({ onChange }: { onChange: (category: string | null) => void }) {
+  const category = useSearchParams().get('category')
+  useEffect(() => onChange(category), [category, onChange])
+  return null
+}
+
+/** Cards with category links. The choice is in the address, so it can be shared and survives a reload. */
+export function FilteredCards({ categories, cards }: Props) {
+  const [chosen, setChosen] = useState<string | null>(null)
   const t = useTranslations()
   const path = usePathname()
   const category = chosen && Object.hasOwn(categories, chosen) ? chosen : null
   return (
     <>
+      <Suspense><Choice onChange={setChosen} /></Suspense>
       <nav aria-label={t('filter.category')} className="filters">
         <Link href={path} scroll={false} aria-current={category ? undefined : 'true'}>{t('ui.all')}</Link>
         {Object.entries(categories).map(([value, label]) => (
@@ -24,7 +34,3 @@ function Cards({ categories, cards, chosen }: Props & { chosen: string | null })
     </>
   )
 }
-const Chosen = (props: Props) => <Cards {...props} chosen={useSearchParams().get('category')} />
-
-/** Cards with category links. The choice is in the address, so it can be shared and survives a reload. */
-export const FilteredCards = (props: Props) => <Suspense fallback={<Cards {...props} chosen={null} />}><Chosen {...props} /></Suspense>

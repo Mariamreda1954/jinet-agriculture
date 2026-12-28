@@ -43,6 +43,7 @@ it.each(['projects', 'services', 'products', 'news'])('forwards everything the a
 it('shows uploaded photos, and nothing else in their place', async () => {
   backend.mockImplementation(async () => new Response('jpg', { headers: { 'content-type': 'image/jpeg', 'set-cookie': 'a=b' } }))
   const photo = await send('/photos/p1')
+  expect(new Headers(backend.mock.calls[0]![1].headers).get('accept')).toBe('image/*')
   expect([photo.status, photo.headers.get('content-type'), photo.headers.get('cache-control'), photo.headers.get('set-cookie')]).toEqual([200, 'image/jpeg', 'public, max-age=31536000, immutable', null])
   for (const type of ['text/html', 'image/svg+xml']) {
     backend.mockImplementation(async () => new Response('<script>', { headers: { 'content-type': type } }))

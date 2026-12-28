@@ -45,3 +45,15 @@ it('gives a silent backend ten seconds of rest', async () => {
   await vi.advanceTimersByTimeAsync(10_000)
   expect(await read()).toBe('back')
 })
+
+it('does not keep a first visitor waiting for a backend that hangs', async () => {
+  load.mockImplementation(later('late', 8_000))
+  const read = lastGood(load)
+  const waiting = expect(read()).rejects.toThrow()
+  await vi.advanceTimersByTimeAsync(2_000)
+  await waiting
+  // The answer is still kept when it comes.
+  await vi.advanceTimersByTimeAsync(6_000)
+  expect(await read()).toBe('late')
+  expect(load).toHaveBeenCalledTimes(1)
+})

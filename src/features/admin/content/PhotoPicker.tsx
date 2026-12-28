@@ -1,6 +1,6 @@
 'use client'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { Field } from '@/components/ui/Field'
@@ -42,8 +42,14 @@ function Upload({ onChoose }: { onChoose: (photo: SitePhoto) => void }) {
   const [errors, setErrors] = useState<Errors>({})
   const [failure, setFailure] = useState<ApiError | null>(null)
   const [busy, setBusy] = useState(false)
+  const open = useRef(true)
+  useEffect(() => {
+    open.current = true
+    return () => { open.current = false }
+  }, [])
 
   async function add() {
+    if (busy) return // Enter also works while the button is off.
     const text = { en: alt.en.trim(), ar: alt.ar.trim() }
     const missing = 'Please fill this in.'
     const found: Errors = { file: file ? undefined : 'Choose a photo.', en: text.en ? undefined : missing, ar: text.ar ? undefined : missing }
@@ -53,8 +59,11 @@ function Upload({ onChoose }: { onChoose: (photo: SitePhoto) => void }) {
     setBusy(true)
     try {
       const { blob, ...size } = await preparePhoto(file)
-      onChoose({ ...await getApi().admin.photos.upload(blob, size), alt: text })
+      const uploaded = await getApi().admin.photos.upload(blob, size)
+      // Closing the window cancels the photo.
+      if (open.current) onChoose({ ...uploaded, alt: text })
     } catch (cause) {
+      if (!open.current) return
       if (cause instanceof PhotoError) setErrors({ file: reasons[cause.reason] })
       else setFailure(onError(cause))
       setBusy(false)

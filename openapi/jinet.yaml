@@ -384,7 +384,7 @@ paths:
       tags: [Admin]
       operationId: createNews
       summary: Add a news article
-      description: Make the slug from the English title, with -2, -3 and so on when it is taken.
+      description: Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use news.
       security: [{ session: [] }]
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewsInput' } } } }
       responses:
@@ -439,7 +439,7 @@ paths:
       tags: [Admin]
       operationId: createProduct
       summary: Add a product
-      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use products.
       security: [{ session: [] }]
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProductInput' } } } }
       responses:
@@ -505,7 +505,7 @@ paths:
       tags: [Admin]
       operationId: createService
       summary: Add a service
-      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use services.
       security: [{ session: [] }]
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ServiceInput' } } } }
       responses:
@@ -572,7 +572,7 @@ paths:
       tags: [Admin]
       operationId: createProject
       summary: Add a project
-      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken.
+      description: It goes last in the order. Make the slug from the English title, with -2, -3 and so on when it is taken. Use a to z, digits and hyphens, 80 characters before the number. When the title gives none, use projects.
       security: [{ session: [] }]
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProjectInput' } } } }
       responses:
@@ -644,8 +644,8 @@ components:
     session: { type: apiKey, in: cookie, name: jinet_session, description: 'Set by /auth/login. The name is up to the backend.' }
   parameters:
     Page: { name: page, in: query, description: 'Starts at 1.', schema: { type: integer, minimum: 1, default: 1 } }
-    Id: { name: id, in: path, required: true, schema: { type: string } }
-    Slug: { name: slug, in: path, required: true, schema: { type: string } }
+    Id: { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,100}$' } }
+    Slug: { name: slug, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,100}$' } }
     Search: { name: search, in: query, description: 'Part of the English or Arabic title.', schema: { type: string } }
   requestBodies:
     Career: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CareerInput' } } } }
@@ -880,8 +880,8 @@ components:
       type: object
       required: [id, slug]
       properties:
-        id: { type: string }
-        slug: { type: string, description: 'The address on the website.' }
+        id: { type: string, pattern: '^[A-Za-z0-9_-]{1,100}$', description: The website refuses any other form. }
+        slug: { type: string, pattern: '^[a-z0-9-]{1,100}$', description: 'The address on the website, which refuses any other form.' }
     Order: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string }, description: 'Every item once, in the new order. Refuse any other list.' } } }
     NewsText:
       type: object

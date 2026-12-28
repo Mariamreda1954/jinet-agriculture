@@ -47,47 +47,52 @@ export function ContentTable<K extends Kind>({ kind }: { kind: K }) {
   const [done, setDone] = useState('')
   const [deleting, setDeleting] = useState<Items[K]>()
   const table = useRef<HTMLDivElement>(null)
-  const focusNext = useRef<{ id: string; way: 'up' | 'down' }>(null)
+  /** The buttons that may take the focus once the table is up to date, best first. */
+  const focusNext = useRef<string[]>(null)
   const rows = data?.items ?? []
+  // Also while the table is loading again: a move made from old rows would undo the one before it.
+  const waiting = busy || state === 'loading'
 
-  // A moved row is drawn elsewhere, so its button gets the focus back. At either end, the other button does.
+  // A pressed button is switched off while it works, and its row may move or go, so the focus would be lost.
   useEffect(() => {
-    const wanted = focusNext.current
-    if (!wanted || state !== 'ready') return
+    if (waiting || !focusNext.current) return
+    const buttons = focusNext.current.map((name) => table.current?.querySelector<HTMLElement>(`[data-focus="${CSS.escape(name)}"]:not(:disabled)`))
     focusNext.current = null
-    const buttons = [...table.current?.querySelectorAll<HTMLButtonElement>(`[data-move="${CSS.escape(wanted.id)}"]`) ?? []]
-    ;(buttons.find((button) => button.dataset.way === wanted.way && !button.disabled) ?? buttons.find((button) => !button.disabled))?.focus()
-  }, [state, data])
+    ;(buttons.find(Boolean) ?? table.current)?.focus()
+  }, [waiting])
 
-  async function run(action: () => Promise<unknown>, message: string) {
+  async function run(action: () => Promise<unknown>, message: string, focus: string[]) {
+    focusNext.current = focus
     setBusy(true)
     setFailure(null)
     setDone('')
     try {
       await action()
       setDone(message)
-      reload()
     } catch (cause) {
-      focusNext.current = null
       setFailure(onError(cause))
-    } finally {
-      setBusy(false)
     }
+    // Also after a failure: someone else may have changed the list.
+    reload()
+    setBusy(false)
   }
   const toggle = ({ id, title: name, state: shown }: Items[K]) => run(async () => {
     // Read it again first, so that an edit made elsewhere since is not undone.
     const item = await content.get(id)
     await content.update(id, { ...toInput(kind, item), state: shown === 'published' ? 'draft' : 'published' })
-  }, `“${name.en}” is now ${shown === 'published' ? 'a draft. Visitors no longer see it' : 'published'}.`)
-  const remove = ({ id, title: name }: Items[K]) => run(() => content.remove(id), `“${name.en}” is deleted.`)
+  }, `“${name.en}” is now ${shown === 'published' ? 'a draft. Visitors no longer see it' : 'published'}.`, [`state ${id}`])
+  function remove({ id, title: name }: Items[K]) {
+    const index = rows.findIndex((item) => item.id === id)
+    const next = rows[index + 1] ?? rows[index - 1]
+    return run(() => content.remove(id), `“${name.en}” is deleted.`, [`delete ${id}`, ...(next ? [`delete ${next.id}`] : [])])
+  }
   function move(index: number, way: 'up' | 'down') {
     const ids = rows.map(({ id }) => id)
     const to = index + (way === 'up' ? -1 : 1)
     const { id, title: name } = rows[index]!
     ids.splice(index, 1)
     ids.splice(to, 0, id)
-    focusNext.current = { id, way }
-    if (kind !== 'news') void run(() => getApi().admin.reorder(kind, ids), `“${name.en}” is now ${to + 1} of ${ids.length}.`)
+    if (kind !== 'news') void run(() => getApi().admin.reorder(kind, ids), `“${name.en}” is now ${to + 1} of ${ids.length}.`, [`${way} ${id}`, `up ${id}`, `down ${id}`])
   }
 
   const detail = about[kind] as { header: string; cell: (item: AnyItem) => string } | undefined
@@ -107,8 +112,8 @@ export function ContentTable<K extends Kind>({ kind }: { kind: K }) {
         <span className="flex gap-2">
           {(['up', 'down'] as const).map((way) => (
             <button
-              key={way} type="button" data-move={item.id} data-way={way} aria-label={`Move ${item.title.en} ${way}`}
-              disabled={busy || Boolean(search) || index === (way === 'up' ? 0 : rows.length - 1)} onClick={() => move(index, way)}
+              key={way} type="button" data-focus={`${way} ${item.id}`} aria-label={`Move ${item.title.en} ${way}`}
+              disabled={waiting || Boolean(search) || index === (way === 'up' ? 0 : rows.length - 1)} onClick={() => move(index, way)}
               className="-my-2 size-11 border border-greige font-semibold disabled:opacity-40"
             >
               <span aria-hidden="true">{way === 'up' ? '↑' : '↓'}</span>
@@ -122,8 +127,8 @@ export function ContentTable<K extends Kind>({ kind }: { kind: K }) {
       return (
         <span className="flex gap-4">
           <Link href={`/admin/${kind}/${encodeURIComponent(item.id)}`} aria-label={`Edit ${item.title.en}`} className={`-my-2 inline-flex items-center ${textButton}`}>Edit</Link>
-          <button type="button" disabled={busy} aria-label={`${action} ${item.title.en}`} onClick={() => toggle(item)} className={`-my-2 ${textButton}`}>{action}</button>
-          <button type="button" disabled={busy} aria-label={`Delete ${item.title.en}`} onClick={() => setDeleting(item)} className={`-my-2 text-burgundy ${textButton}`}>Delete</button>
+          <button type="button" disabled={waiting} data-focus={`state ${item.id}`} aria-label={`${action} ${item.title.en}`} onClick={() => toggle(item)} className={`-my-2 ${textButton}`}>{action}</button>
+          <button type="button" disabled={waiting} data-focus={`delete ${item.id}`} aria-label={`Delete ${item.title.en}`} onClick={() => setDeleting(item)} className={`-my-2 text-burgundy ${textButton}`}>Delete</button>
         </span>
       )
     } },
@@ -137,7 +142,7 @@ export function ContentTable<K extends Kind>({ kind }: { kind: K }) {
       {failure && <Notice look="error" className="mb-6">{errorText.api(failure)}</Notice>}
       <div className="mb-6 max-w-lg"><SearchBox label="Search titles" value={search} onSearch={(text) => filter({ search: text })} /></div>
       {byHand && search && <p className="mb-4 text-brown">Clear the search to change the order.</p>}
-      <div ref={table}>
+      <div ref={table} tabIndex={-1} className="outline-none">
         {/* While an answer is on its way, the last one stays, so that the page does not jump. */}
         <DataTable caption={title} columns={columns} rows={rows} state={state === 'loading' && data ? 'ready' : state} onRetry={reload} emptyText={`No ${title.toLowerCase()} found.`} />
       </div>

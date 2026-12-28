@@ -1,4 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process'
+import { once } from 'node:events'
 import { expect, test } from '@playwright/test'
 import { PRODUCTION } from '../../playwright.config'
 
@@ -41,8 +42,9 @@ test('pages open without a backend, fill when it comes, and keep their content w
   await page.goto(`${site}/en/news`)
   await expect(page.locator('[data-cards] > li')).toHaveCount(4)
 
+  const stopped = once(backend, 'exit')
   backend.kill()
-  await expect.poll(() => fetch(backendUrl).then(() => 'on', () => 'off')).toBe('off')
+  await stopped
   await page.goto(`${site}/en/news`)
   await expect(page.locator('[data-cards] > li')).toHaveCount(4)
   await expect(page.locator('#menu-services a')).toHaveCount(6)

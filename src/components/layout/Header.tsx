@@ -2,6 +2,8 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { Logo } from '@/brand/Logo'
+import type { ServiceLink } from '@/features/services/toLinks'
+import { useServiceLinks } from '@/features/services/useServiceLinks'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitch } from './LanguageSwitch'
 import { MenuGroup, type MenuLink } from './MenuGroup'
@@ -11,11 +13,11 @@ type Group = 'about' | 'services'
 /** hover: closes when the pointer leaves. click: stays until it is closed. */
 type OpenList = { name: Group; by: 'hover' | 'click' } | null
 
-/** The service links come from the layout, so the long service texts stay out of the browser's download. */
-export function Header({ services }: { services: MenuLink[] }) {
+export function Header({ services: initial }: { services: ServiceLink[] | null }) {
   const t = useTranslations('nav')
   const locale = useLocale()
   const path = usePathname()
+  const { data: services } = useServiceLinks(initial)
   const [open, setOpen] = useState(false)
   const [list, setList] = useState<OpenList>(null)
   const [openedOn, setOpenedOn] = useState(path)
@@ -62,7 +64,7 @@ export function Header({ services }: { services: MenuLink[] }) {
       { href: '/news', label: t('news') },
       { href: '/careers', label: t('careers') },
     ],
-    services,
+    services: (services ?? []).map(({ slug, title }) => ({ href: `/services/${slug}`, label: title[locale] })),
   }
   const within = (href: string) => path === href || (href !== '/' && path.startsWith(`${href}/`))
   const group = (name: Group) => (
@@ -75,7 +77,7 @@ export function Header({ services }: { services: MenuLink[] }) {
       onLeave={() => setList((now) => (now?.name === name ? null : now))}
     />
   )
-  const link = (name: 'home' | 'projects' | 'products' | 'contact', className = '') => {
+  const link = (name: 'home' | 'services' | 'projects' | 'products' | 'contact', className = '') => {
     const href = name === 'home' ? '/' : `/${name}`
     return <Link href={href} className={within(href) ? `${className} here` : className} aria-current={path === href ? 'page' : undefined}>{t(name)}</Link>
   }
@@ -95,7 +97,7 @@ export function Header({ services }: { services: MenuLink[] }) {
         <nav id="menu" aria-label={t('main')} className={open ? 'menu open' : 'menu'}>
           {link('home')}
           {group('about')}
-          {group('services')}
+          {groups.services.length > 0 ? group('services') : link('services')}
           {link('projects')}
           {link('products')}
           {/* On wide screens "Get in Touch" is the green button instead. */}

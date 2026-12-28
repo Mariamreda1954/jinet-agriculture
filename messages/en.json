@@ -39,6 +39,7 @@
   },
   "ui": {
     "loading": "Loading…",
+    "empty": "There is nothing here at the moment.",
     "error": "This could not be loaded. Check your connection and try again.",
     "retry": "Try again",
     "previous": "Previous",
@@ -172,5 +173,24 @@
     "benefits": "Benefits",
     "faq": "Questions and answers",
     "back": "All services"
+  },
+  "projects": {
+    "facts": "At a glance",
+    "place": "Place",
+    "progress": "Progress",
+    "services": "Services",
+    "crops": "Crops",
+    "irrigation": "Irrigation",
+    "area": "Size",
+    "year": "Year",
+    "jobsCreated": "Jobs created",
+    "story": "About the project",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "result": "Result",
+    "beforeAfter": "Before and after",
+    "before": "Before",
+    "after": "After",
+    "back": "All projects"
   }
 }

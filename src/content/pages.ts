@@ -131,7 +131,7 @@ export const visionPage = {
 export const services = {
   title: { en: 'Services', ar: 'خدماتنا' },
   lead: { en: 'From raw land to fresh produce, under one company.', ar: 'من الأرض الخام إلى المنتجات الطازجة، في شركة واحدة.' },
-  list: { label: { en: 'What we do', ar: 'ماذا نقدم' }, title: { en: 'Six services, one chain', ar: 'ست خدمات في سلسلة واحدة' } },
+  list: { label: { en: 'What we do', ar: 'ماذا نقدم' }, title: { en: 'Six services, one chain', ar: 'ست خدمات في سلسلة واحدة' }, /** The heading for any other number of services. */ anyNumber: { en: 'Our services', ar: 'خدماتنا' } },
   produce: {
     label: { en: 'Our produce', ar: 'منتجاتنا' },
     title: { en: 'Fruits and vegetables', ar: 'فواكه وخضروات' },
@@ -152,6 +152,8 @@ export const projects = {
   profiles: {
     label: { en: 'Project profiles', ar: 'ملفات المشروعات' },
     title: { en: 'Details to come', ar: 'التفاصيل قريبًا' },
+    /** The heading once there are profiles. */
+    some: { en: 'Our projects', ar: 'مشروعاتنا' },
     text: {
       en: 'Individual project profiles, with location, scale and status, will be added here once Jinet shares them.',
       ar: 'ستُضاف هنا ملفات المشروعات، بموقع كل مشروع وحجمه وحالته، فور أن تشاركها جينيت.',

@@ -108,7 +108,7 @@ const moved: [string, string][] = [
   ['/privacy-policy', '/en/privacy'], ['/ar/terms-of-use', '/ar/terms'], ['/cookie-policy', '/en/cookies'],
   ['/jobs/irrigation-engineer', '/en/careers'], ['/ar/jobs/irrigation-engineer', '/ar/careers'],
   ['/first-harvest-west-minya', '/en/news/first-harvest-west-minya'], ['/ar/jinet-organics-launch', '/ar/news/jinet-organics-launch'],
-  ['/projects/west-minya-reclamation', '/en/projects'], ['/ar/projects/toshka-pack-house', '/ar/projects'],
+  ['/projects/west-minya-reclamation', '/en/projects/west-minya-reclamation'],
   ['/services/food-processing', '/en/services/food-processing'], ['/products/tomatoes', '/en/products/tomatoes'],
 ]
 test('the main photo of a page is loaded first', async ({ request }) => {

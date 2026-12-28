@@ -248,6 +248,11 @@ p { margin: 0 0 1em; max-width: 62ch; text-wrap: wrap; }
 /* Photos of mixed shapes, brought to one height. */
 .gal.even { grid-auto-rows: 340px; }
 .gal.even .tall { grid-row: auto; }
+.gal.even:has(> :nth-child(2):last-child), .gal.even:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+.gal.even:has(> :only-child) { grid-template-columns: 1fr; }
+.gal figure { display: grid; grid-template-rows: 1fr auto; margin: 0; }
+.gal figure img { min-height: 0; }
+.gal figcaption { padding-top: 8px; font-weight: 600; }
 .chain + .gal { margin-top: 56px; }
 .chain + .gal .tall { object-position: 30% 50%; }
 

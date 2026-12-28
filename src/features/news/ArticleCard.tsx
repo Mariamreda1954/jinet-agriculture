@@ -1,18 +1,20 @@
 import { useLocale } from 'next-intl'
-import { FactValue } from '@/components/ui/FactValue'
-import { Photo } from '@/components/ui/Photo'
-import { newsCategories, type Article } from '@/content/news'
+import { Picture } from '@/components/ui/Picture'
+import { ShownFact } from '@/components/ui/ShownFact'
+import { newsCategories } from '@/content/news'
 import { Link } from '@/i18n/navigation'
+import type { Items } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 
 export const cardSizes = '(max-width: 600px) 90vw, (max-width: 900px) 45vw, 368px'
+type Article = Items['news']
 
 export function ArticleMeta({ article }: { article: Article }) {
   const locale = useLocale()
   return (
     <p className="meta">
       {newsCategories[article.category][locale]}
-      <FactValue fact={article.date}>{(date) => <> · <time dateTime={date}>{formatDate(date, locale)}</time></>}</FactValue>
+      <ShownFact fact={article.date}>{(date) => <> · <time dateTime={date}>{formatDate(date, locale)}</time></>}</ShownFact>
     </p>
   )
 }
@@ -21,7 +23,7 @@ export function ArticleCard({ article }: { article: Article }) {
   const locale = useLocale()
   return (
     <>
-      <Photo name={article.image} sizes={cardSizes} />
+      <Picture photo={article.photo} sizes={cardSizes} />
       <ArticleMeta article={article} />
       <h3><Link href={`/news/${article.slug}`}>{article.title[locale]}</Link></h3>
       <p>{article.summary[locale]}</p>

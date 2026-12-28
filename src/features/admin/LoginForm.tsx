@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { Notice } from '@/components/ui/Notice'
 import { ApiError, getApi, isSample } from '@/lib/api'
-import { SAMPLE_LOGIN } from '@/lib/api/sample'
+import { SAMPLE_LOGIN } from '@/lib/api/demo'
 import { loginSchema } from '@/lib/api/schemas'
 import { useErrorText } from '@/lib/useErrorText'
 

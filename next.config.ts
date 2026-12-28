@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // Written into the built files and compared when the server starts (src/instrumentation.ts).
   env: { BUILT_FOR: buildStamp(env) },
   headers: async () => [{ source: '/:path*', headers: securityHeaders({ siteUrl: env.siteUrl, dev: process.env.NODE_ENV === 'development' }) }],
+  // The demo's login and starting content, with drafts and unconfirmed facts, must not reach a live site's visitors.
+  turbopack: env.mode === 'live' ? { resolveAlias: { '@/lib/api/demo': './src/lib/api/demoOff.ts' } } : {},
   redirects: async () => movedPages,
 }
 

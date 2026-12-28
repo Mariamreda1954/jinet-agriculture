@@ -1,11 +1,8 @@
 import { careerText } from '@/features/careers/careerText'
-import type { Career } from '@/lib/api'
+import type { Career, Items } from '@/lib/api'
 import { readEnv } from '@/lib/env'
-import { visibleFact } from '@/lib/facts'
 import { siteName } from '@/lib/seo'
 import { company } from './company'
-import { images } from './images'
-import type { Article } from './news'
 import type { Locale } from './types'
 
 const publisher = (locale: Locale) => ({ '@type': 'Organization', name: siteName(locale), url: readEnv(process.env).siteUrl })
@@ -22,17 +19,15 @@ export function organisation(locale: Locale) {
   }
 }
 
-export function newsArticle(article: Article, locale: Locale) {
-  const { siteEnv, siteUrl } = readEnv(process.env)
-  const date = visibleFact(article.date, siteEnv)
+export function newsArticle(article: Items['news'], locale: Locale) {
   return {
     '@type': 'NewsArticle',
     headline: article.title[locale],
     description: article.summary[locale],
-    image: `${siteUrl}${images[article.image].src}`,
+    image: new URL(article.photo.src, readEnv(process.env).siteUrl).href,
     inLanguage: locale,
     publisher: publisher(locale),
-    ...(date && { datePublished: date.value }),
+    ...(article.date?.verified && { datePublished: article.date.value }),
   }
 }
 

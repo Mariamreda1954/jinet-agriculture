@@ -20,3 +20,6 @@ export const formatList = (items: string[], locale: Locale) => new Intl.ListForm
 /** { fruits: { en, ar } } becomes { fruits: 'Fruits' }. */
 export const inLanguage = (labels: Record<string, L>, locale: Locale): Record<string, string> =>
   Object.fromEntries(Object.entries(labels).map(([key, label]) => [key, label[locale]]))
+
+/** 1,250 in both languages. */
+export const formatNumber = (value: number, locale: Locale) => new Intl.NumberFormat(tag(locale)).format(value)

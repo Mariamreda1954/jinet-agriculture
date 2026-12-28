@@ -9,9 +9,10 @@ import { fontVariables } from '@/brand/fonts'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { themeScript } from '@/components/layout/themeScript'
-import { services } from '@/content/services'
 import type { Locale } from '@/content/types'
 import { routing } from '@/i18n/routing'
+import { toLinks } from '@/features/services/toLinks'
+import { getServerContent } from '@/lib/api/server'
 import { readEnv } from '@/lib/env'
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
@@ -32,12 +33,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
+  const services = await getServerContent().list('services')
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <NextIntlClientProvider>
-          <Header services={services.map(({ slug, title }) => ({ href: `/services/${slug}`, label: title[locale] }))} />
+          <Header services={services && toLinks(services)} />
           <main id="content" tabIndex={-1} className="outline-none">{children}</main>
           <Footer />
         </NextIntlClientProvider>

@@ -3,9 +3,12 @@ import { setRequestLocale } from 'next-intl/server'
 import { CtaBand } from '@/components/layout/CtaBand'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Photo } from '@/components/ui/Photo'
-import { chain, projects } from '@/content/pages'
+import { projects } from '@/content/pages'
 import type { Locale } from '@/content/types'
-import { Link } from '@/i18n/navigation'
+import { ProjectList } from '@/features/projects/ProjectList'
+import { ServiceStrip } from '@/features/services/ServiceList'
+import { toLinks } from '@/features/services/toLinks'
+import { getServerContent } from '@/lib/api/server'
 import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -18,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  const content = getServerContent()
+  const [list, services] = await Promise.all([content.list('projects'), content.list('services')])
   return (
     <>
       <PageHeader title={projects.title[locale]} lead={projects.lead[locale]} />
@@ -25,9 +30,7 @@ export default async function ProjectsPage({ params }: Props) {
         <div className="w">
           <p className="k">{projects.approach.label[locale]}</p>
           <h2>{projects.approach.title[locale]}</h2>
-          <ol className="chain" data-services>
-            {chain.map(({ slug, title }, i) => <li key={slug}><b>0{i + 1}</b><h3>{title[locale]}</h3></li>)}
-          </ol>
+          <ServiceStrip initial={services && toLinks(services)} />
           <div className="gal">
             <Photo name="design-wheat" className="tall" eager sizes="(max-width: 760px) 80vw, 530px" />
             <Photo name="design-aerial" sizes="(max-width: 760px) 50vw, 440px" />
@@ -36,13 +39,7 @@ export default async function ProjectsPage({ params }: Props) {
         </div>
       </section>
       <section className="sec panel">
-        <div className="w two">
-          <div><p className="k">{projects.profiles.label[locale]}</p><h2>{projects.profiles.title[locale]}</h2></div>
-          <div>
-            <p>{projects.profiles.text[locale]}</p>
-            <Link className="btn s" href="/contact">{projects.profiles.link[locale]}</Link>
-          </div>
-        </div>
+        <ProjectList initial={list} />
       </section>
       <CtaBand />
     </>

@@ -3,9 +3,11 @@ import { setRequestLocale } from 'next-intl/server'
 import { ProduceShape } from '@/brand/Produce'
 import { CtaBand } from '@/components/layout/CtaBand'
 import { PageHeader } from '@/components/layout/PageHeader'
-import { ServiceList } from '@/components/layout/ServiceList'
 import { services } from '@/content/pages'
 import type { Locale } from '@/content/types'
+import { ServiceList } from '@/features/services/ServiceList'
+import { toLinks } from '@/features/services/toLinks'
+import { getServerContent } from '@/lib/api/server'
 import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -18,14 +20,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  const list = await getServerContent().list('services')
   return (
     <>
       <PageHeader title={services.title[locale]} lead={services.lead[locale]} />
       <section className="sec">
         <div className="w">
           <p className="k">{services.list.label[locale]}</p>
-          <h2>{services.list.title[locale]}</h2>
-          <ServiceList />
+          <ServiceList initial={list && toLinks(list)} titled />
         </div>
       </section>
       <section className="sec produce">

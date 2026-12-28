@@ -6,7 +6,7 @@ import { Logo } from '@/brand/Logo'
 import { DemoNotice } from '@/components/ui/DemoNotice'
 import { getApi } from '@/lib/api'
 
-const links = [['careers', 'Careers'], ['candidates', 'Candidates'], ['sections', 'Sections'], ['locations', 'Locations']] as const
+const links = [['careers', 'Careers'], ['candidates', 'Candidates'], ['sections', 'Sections'], ['locations', 'Locations'], ['projects', 'Projects'], ['services', 'Services'], ['products', 'Products'], ['news', 'News']] as const
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const path = usePathname()

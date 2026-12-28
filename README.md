@@ -1,6 +1,6 @@
 # Jinet website
 
-The public website of Jinet Agriculture Corporation in English and Arabic, and an English admin for careers and applications. Built with Next.js, TypeScript and React.
+The public website of Jinet Agriculture Corporation in English and Arabic, and an English admin for careers, applications, projects, services, products and news. Built with Next.js, TypeScript and React.
 
 This repository is the front end only. Until the backend is connected, the site runs on built-in sample data: forms and the admin work, but nothing is sent or stored outside the visitor's browser.
 

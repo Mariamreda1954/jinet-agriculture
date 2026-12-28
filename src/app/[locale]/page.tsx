@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { use } from 'react'
 import { Brackets } from '@/brand/Brackets'
 import { CtaBand } from '@/components/layout/CtaBand'
 import { Panels } from '@/components/layout/Panels'
-import { ServiceList } from '@/components/layout/ServiceList'
 import { Photo } from '@/components/ui/Photo'
 import { home } from '@/content/pages'
 import type { Locale } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { JsonLd } from '@/components/JsonLd'
 import { organisation } from '@/content/structuredData'
+import { ServiceList } from '@/features/services/ServiceList'
+import { toLinks } from '@/features/services/toLinks'
+import { getServerContent } from '@/lib/api/server'
 import { pageMeta } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -21,9 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...pageMeta({ locale, path: '', title: t('name'), description: t('description') }), title: { absolute: t('name') } }
 }
 
-export default function HomePage({ params }: Props) {
-  const { locale } = use(params)
+export default async function HomePage({ params }: Props) {
+  const { locale } = await params
   setRequestLocale(locale)
+  const list = await getServerContent().list('services')
   return (
     <>
       <JsonLd data={organisation(locale)} />
@@ -53,7 +55,7 @@ export default function HomePage({ params }: Props) {
             <Link className="btn s" href="/about">{home.about.link[locale]}<span className="sr-only"> {home.about.linkTopic[locale]}</span></Link>
           </div>
         </div>
-        <div className="w"><ServiceList /></div>
+        <div className="w"><ServiceList initial={list && toLinks(list)} /></div>
       </section>
       <CtaBand />
     </>

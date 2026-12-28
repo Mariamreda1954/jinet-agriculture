@@ -8,7 +8,8 @@ test('every service, product and article opens in both languages', async ({ requ
   const paths = [...services.map((s) => `services/${s.slug}`), ...products.map((p) => `products/${p.slug}`), ...articles.map((a) => `news/${a.slug}`)]
   const answers = await Promise.all(paths.flatMap((path) => ['en', 'ar'].map(async (locale) => [`/${locale}/${path}`, (await request.get(`/${locale}/${path}`)).status()] as const)))
   expect(answers.filter(([, status]) => status !== 200)).toEqual([])
-  for (const path of ['services/nothing', 'products/nothing', 'news/nothing']) expect((await request.get(`/en/${path}`)).status(), path).toBe(404)
+  // The demo looks in the browser as well, so there only the text says it.
+  for (const path of ['services/nothing', 'products/nothing', 'news/nothing']) expect((await request.get(`${PRODUCTION}/en/${path}`)).status(), path).toBe(404)
 })
 
 for (const [path, name, all, some] of [['products', 'Vegetables', 9, 4], ['news', 'Company News', 4, 2]] as const) {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { images, type ImageName } from '@/content/images'
 import type { Locale } from '@/content/types'
 import { routing } from '@/i18n/routing'
+import type { SitePhoto } from '@/lib/api'
 import ar from '../../messages/ar.json'
 import en from '../../messages/en.json'
 
@@ -13,14 +14,14 @@ export const languageLinks = (path: string, base = '') => ({
   'x-default': `${base}/${routing.defaultLocale}${path}`,
 })
 
-function shareImage(locale: Locale, name?: ImageName) {
-  if (!name) return { url: `/share-${locale}.png`, width: 1200, height: 630, alt: siteName(locale) }
-  const { src, width, height, alt } = images[name]
+function shareImage(locale: Locale, photo?: ImageName | SitePhoto) {
+  if (!photo) return { url: `/share-${locale}.png`, width: 1200, height: 630, alt: siteName(locale) }
+  const { src, width, height, alt } = typeof photo === 'string' ? images[photo] : photo
   // The originals are too heavy for messaging apps, so this asks Next.js for a smaller copy.
   return { url: `/_next/image?url=${encodeURIComponent(src)}&w=1200&q=75`, width: 1200, height: Math.round((height / width) * 1200), alt: alt[locale] }
 }
 
-type PageMeta = { locale: Locale; /** Without the language, for example /about. */ path: string; title: string; description: string; image?: ImageName; type?: 'website' | 'article' }
+type PageMeta = { locale: Locale; /** Without the language, for example /about. */ path: string; title: string; description: string; image?: ImageName | SitePhoto; type?: 'website' | 'article' }
 
 /** Everything search engines and link previews need to know about a page. */
 export function pageMeta({ locale, path, title, description, image, type = 'website' }: PageMeta): Metadata {

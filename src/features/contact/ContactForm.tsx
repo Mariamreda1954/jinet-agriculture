@@ -1,6 +1,6 @@
 'use client'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { DemoNotice } from '@/components/ui/DemoNotice'
@@ -9,9 +9,10 @@ import { FormBody } from '@/components/ui/FormBody'
 import { Notice } from '@/components/ui/Notice'
 import { Select } from '@/components/ui/Select'
 import { Link } from '@/i18n/navigation'
-import { getApi, type EnquiryInput } from '@/lib/api'
+import { getApi, type EnquiryInput, type Items } from '@/lib/api'
 import { generalEnquirySchema } from '@/lib/api/schemas'
 import { useErrorText } from '@/lib/useErrorText'
+import { useFresh } from '@/lib/useFresh'
 import { useSubmit } from '@/lib/useSubmit'
 
 export function ContactForm({ subjects }: { subjects: string[] }) {
@@ -42,10 +43,14 @@ export function ContactForm({ subjects }: { subjects: string[] }) {
   )
 }
 
+type ProductName = Pick<Items['products'], 'slug' | 'title'>
+
 /** "Request a quote" links here with ?product=, which becomes the first subject. */
-export function ContactFormForProduct({ subjects, products }: { subjects: string[]; products: Record<string, string> }) {
+export function ContactFormForProduct({ subjects, products }: { subjects: string[]; products: ProductName[] | null }) {
   const t = useTranslations('contact')
   const slug = useSearchParams().get('product') ?? ''
-  const product = Object.hasOwn(products, slug) ? products[slug] : undefined
-  return <ContactForm key={slug} subjects={product ? [t('quote', { product }), ...subjects] : subjects} />
+  const locale = useLocale()
+  const { data } = useFresh<ProductName[]>(products, () => getApi().content.products.list())
+  const product = data?.find((item) => item.slug === slug)?.title[locale]
+  return <ContactForm key={product ?? ''} subjects={product ? [t('quote', { product }), ...subjects] : subjects} />
 }

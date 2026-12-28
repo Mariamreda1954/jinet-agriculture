@@ -65,6 +65,7 @@ The live connection has been tested against a mock server, not a real backend.
 
 ## Search and security
 
+- The website does not link to the admin. Staff open it at `/admin` on the same address, so both use the same data and login.
 - Preview copies block search engines. Production allows them, except for `/admin` and `/api`.
 - `/sitemap.xml` lists every page in both languages, plus the open jobs.
 - Addresses from the old site lead to the new pages. The list is in `src/lib/movedPages.ts`.

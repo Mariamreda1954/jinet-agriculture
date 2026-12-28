@@ -1,5 +1,4 @@
 import { useLocale, useTranslations } from 'next-intl'
-import PlainLink from 'next/link'
 import { Logo } from '@/brand/Logo'
 import { company } from '@/content/company'
 import { legal } from '@/content/legal'
@@ -36,8 +35,6 @@ export function Footer() {
         <nav aria-label={t('footer.legal')}>
           <ul>{legalPages.map((name) => <li key={name}><Link href={`/${name}`}>{legal[name].title[locale]}</Link></li>)}</ul>
         </nav>
-        {/* The admin has no language in its address. */}
-        <p><PlainLink href="/admin/login" prefetch={false}>{t('footer.login')}</PlainLink></p>
       </div>
     </footer>
   )

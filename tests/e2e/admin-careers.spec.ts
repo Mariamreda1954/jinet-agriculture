@@ -43,6 +43,23 @@ test('a new career appears first, and editing keeps its values', async ({ page }
   await expect(row(page, 'Senior Drone Pilot')).toContainText('Part time')
 })
 
+test('a career saved in the admin is on the website', async ({ page }) => {
+  await signIn(page, '/admin/careers/new')
+  await fillCareer(page)
+  await page.getByRole('button', { name: 'Save career' }).click()
+  await expect(row(page, 'Drone Pilot')).toBeVisible()
+
+  const opened = page.waitForEvent('popup')
+  await page.getByRole('link', { name: 'View website' }).click()
+  const site = await opened
+  await expect(site).toHaveURL(/\/en$/)
+  await site.goto('/en/careers')
+  await expect(site.getByRole('main').getByText('Drone Pilot')).toBeVisible()
+  await site.goto('/ar/careers')
+  await expect(site.getByRole('main').getByText('طيار مسيّرات')).toBeVisible()
+  await expect(list(page)).toBeVisible()
+})
+
 test('a career can be closed and reopened', async ({ page }) => {
   await signIn(page)
   await page.getByRole('button', { name: 'Close Irrigation Engineer' }).click()

@@ -72,3 +72,10 @@ test('login and menu have no accessibility problems and fit a phone', async ({ p
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   }
 })
+
+test('the short admin address asks for the login, and leads back to the website', async ({ page }) => {
+  await page.goto('/admin')
+  await expect(page).toHaveURL(/\/admin\/login/)
+  await page.getByRole('link', { name: 'Back to the website' }).click()
+  await expect(page).toHaveURL(/\/en$/)
+})

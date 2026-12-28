@@ -36,7 +36,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
               })}
             </ul>
           </nav>
-          <button type="button" onClick={logOut} className="ms-auto min-h-11 font-semibold underline-offset-4 hover:underline">Log out</button>
+          {/* In a new tab, so the work in the admin stays open. */}
+          <a href="/en" target="_blank" className="ms-auto inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">View website<span className="sr-only"> (opens in a new tab)</span></a>
+          <button type="button" onClick={logOut} className="min-h-11 font-semibold underline-offset-4 hover:underline">Log out</button>
         </div>
       </header>
       <main id="content" tabIndex={-1} className="wrap py-8 outline-none md:py-12">

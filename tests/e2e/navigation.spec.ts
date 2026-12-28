@@ -179,14 +179,13 @@ test('the footer links to careers and the legal pages', async ({ page }) => {
   }
 })
 
-for (const [locale, name] of [['en', 'Log in'], ['ar', 'تسجيل الدخول']] as const) {
-  test(`the ${locale} footer leads to the admin login`, async ({ page }) => {
+test('the public site does not link to the admin', async ({ page }) => {
+  for (const locale of ['en', 'ar']) {
     await page.goto(`/${locale}`)
-    await page.getByRole('contentinfo').getByRole('link', { name, exact: true }).click()
-    await expect(page).toHaveURL(/\/admin\/login$/)
-    await expect(page.getByLabel('Password')).toBeVisible()
-  })
-}
+    await expect(page.getByRole('contentinfo')).toBeVisible()
+    await expect(page.locator('a[href*="/admin"]')).toHaveCount(0)
+  }
+})
 
 for (const [path, name] of [['/en/projects', 'Projects'], ['/en', 'Home'], ['/en/services', 'Services']] as const) {
   test(`on a phone, tapping ${name} while on it closes the menu`, async ({ page }) => {

@@ -32,8 +32,7 @@
     "phone": "T:",
     "fax": "F:",
     "rights": "© {year} Jinet Agriculture Corporation",
-    "legal": "Legal",
-    "login": "Log in"
+    "legal": "Legal"
   },
   "demo": {
     "notice": "Demo: nothing is sent"

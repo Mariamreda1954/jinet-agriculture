@@ -55,6 +55,8 @@ export type AdminContent<K extends Kind> = {
   update(id: string, input: Inputs[K]): Promise<Items[K]>
   remove(id: string): Promise<void>
 }
+/** The start of the address of a photo that only this browser holds. */
+export const DEMO_PHOTO = 'demo-photo:'
 export type UploadedPhoto = Omit<SitePhoto, 'alt'>
 
 /** The item's address, from its English title. A number is added when it is taken. */

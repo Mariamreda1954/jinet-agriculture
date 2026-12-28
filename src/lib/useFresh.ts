@@ -3,7 +3,7 @@ import { ApiError, isSample } from '@/lib/api'
 
 /**
  * Shows what the server sent. Asks again from the browser when the server had nothing, and always in
- * the demo, where jobs added in the admin exist only in this browser.
+ * the demo, where what is added in the admin exists only in this browser.
  */
 export function useFresh<T>(initial: T | null, load: () => Promise<T>) {
   const [data, setData] = useState(initial)

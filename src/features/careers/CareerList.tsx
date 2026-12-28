@@ -5,8 +5,8 @@ import { Select } from '@/components/ui/Select'
 import { Link } from '@/i18n/navigation'
 import { getApi, type Career } from '@/lib/api'
 import { careerText } from './careerText'
-import { LoadState } from './LoadState'
-import { useFresh } from './useFresh'
+import { LoadState } from '@/components/ui/LoadState'
+import { useFresh } from '@/lib/useFresh'
 
 export function CareerList({ initial }: { initial: Career[] | null }) {
   const t = useTranslations('careers')

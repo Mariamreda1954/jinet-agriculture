@@ -2,7 +2,7 @@
 import { useTranslations } from 'next-intl'
 import type { ApiError } from '@/lib/api'
 
-/** Shown while jobs load, and when they cannot be loaded. */
+/** Shown while a list or page loads, and when it cannot be loaded. */
 export function LoadState({ error, retry }: { error?: ApiError; retry: () => void }) {
   const t = useTranslations('ui')
   if (!error) return <p role="status">{t('loading')}</p>

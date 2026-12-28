@@ -5,8 +5,8 @@ import { Link } from '@/i18n/navigation'
 import { getApi, type Career } from '@/lib/api'
 import { ApplicationForm } from './ApplicationForm'
 import { careerText } from './careerText'
-import { LoadState } from './LoadState'
-import { useFresh } from './useFresh'
+import { LoadState } from '@/components/ui/LoadState'
+import { useFresh } from '@/lib/useFresh'
 
 export function CareerDetail({ id, initial }: { id: string; initial: Career | null }) {
   const t = useTranslations('careers')

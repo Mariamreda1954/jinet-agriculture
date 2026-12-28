@@ -1,4 +1,4 @@
-import { kinds } from './content'
+import { DEMO_PHOTO, kinds } from './content'
 import { contentSeed } from './contentSeed'
 import { createSampleContent } from './sampleContent'
 import { createSeed, type Store } from './seed'
@@ -19,7 +19,6 @@ const hasContent = ({ content }: Partial<Store>) => typeof content === 'object' 
 
 /** Where the demo keeps photo files, which are too big for the storage used for text. */
 export type PhotoStore = { put(id: string, photo: Blob): Promise<void>; get(id: string): Promise<Blob | undefined> }
-export const DEMO_PHOTO = 'demo-photo:'
 
 function paged<T>(items: T[], page: number): Page<T> {
   return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: items.length, page, pageSize: PAGE_SIZE }

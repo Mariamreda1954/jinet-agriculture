@@ -410,8 +410,18 @@ p { margin: 0 0 1em; max-width: 62ch; text-wrap: wrap; }
   .group { height: auto; flex-wrap: wrap; }
   .group > a { flex: 1; }
   .group > button { width: 44px; height: 40px; }
-  .group > ul { position: static; width: 100%; margin-top: 8px; }
-  .group li a { width: auto; }
+  /* Inside the open menu the lists are white too, set in under their heading. The green box is for wide screens. */
+  .group > ul {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    padding-block: 2px;
+    background: #fff;
+    border: 0;
+    border-inline-start: 2px solid var(--color-greige);
+  }
+  .group li a { width: auto; color: var(--ink); }
+  .group li a:hover, .group li a[aria-current='page'] { border-color: var(--mark); }
   .tog.burger { display: inline-flex; }
   .tools .btn { display: none; }
 }

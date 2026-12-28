@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 /** Moves on to a link. Safari's test browser on Windows never reaches links with Tab, so there the focus is placed. */
@@ -103,6 +104,19 @@ test('on a phone the lists open inside the menu', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
     await link.click()
     await expect(page).toHaveURL(/services\/distribution$/)
+  }
+})
+
+test('in the folded menu the lists are white like the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 })
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/en/about')
+    await page.getByRole('button', { name: 'Menu', exact: true }).click()
+    await page.getByRole('button', { name: 'Show About Us' }).click()
+    await expect(page.locator('#menu-about')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(page.locator('#menu-about').getByRole('link', { name: 'Careers' })).toHaveCSS('color', 'rgb(28, 26, 23)')
+    expect((await new AxeBuilder({ page }).include('#menu').analyze()).violations).toEqual([])
   }
 })
 

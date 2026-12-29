@@ -3,11 +3,11 @@ import { useLocale } from 'next-intl'
 import { FilteredCards } from '@/components/layout/FilteredCards'
 import { PublishedList } from '@/components/layout/Published'
 import { newsCategories } from '@/content/news'
-import type { Items } from '@/lib/api'
 import { inLanguage } from '@/lib/format'
 import { ArticleCard } from './ArticleCard'
+import type { ArticleSummary } from './card'
 
-export function NewsList({ initial }: { initial: Items['news'][] | null }) {
+export function NewsList({ initial }: { initial: ArticleSummary[] | null }) {
   const locale = useLocale()
   return (
     <PublishedList kind="news" initial={initial}>

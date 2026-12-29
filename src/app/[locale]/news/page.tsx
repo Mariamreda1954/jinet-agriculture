@@ -4,6 +4,7 @@ import { CtaBand } from '@/components/layout/CtaBand'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { newsPage } from '@/content/pages'
 import type { Locale } from '@/content/types'
+import { toCard } from '@/features/news/card'
 import { NewsList } from '@/features/news/NewsList'
 import { getServerContent } from '@/lib/api/server'
 import { pageMeta } from '@/lib/seo'
@@ -26,7 +27,7 @@ export default async function NewsPage({ params }: Props) {
         <div className="w">
           <p className="k">{newsPage.list.label[locale]}</p>
           <h2>{newsPage.list.title[locale]}</h2>
-          <NewsList initial={news} />
+          <NewsList initial={news && news.map(toCard)} />
         </div>
       </section>
       <CtaBand />

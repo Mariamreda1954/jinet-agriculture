@@ -6,6 +6,7 @@ import { CtaBand } from '@/components/layout/CtaBand'
 import { newsArticle } from '@/content/structuredData'
 import type { Locale } from '@/content/types'
 import { ArticleView } from '@/features/news/ArticleView'
+import { toCard } from '@/features/news/card'
 import { isSample } from '@/lib/api'
 import { getServerContent } from '@/lib/api/server'
 import { pageMeta } from '@/lib/seo'
@@ -28,7 +29,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       {article && <JsonLd data={newsArticle(article, locale)} />}
-      <ArticleView key={slug} slug={slug} initial={article ?? null} news={news} />
+      <ArticleView key={slug} slug={slug} initial={article ?? null} news={news && news.map(toCard)} />
       <CtaBand />
     </>
   )

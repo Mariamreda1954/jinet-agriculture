@@ -3,16 +3,21 @@ import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 import { LoadState } from '@/components/ui/LoadState'
 import { getApi, type Items, type Kind, type PublicContent } from '@/lib/api'
+import type { ArticleSummary } from '@/features/news/card'
 import { useFresh } from '@/lib/useFresh'
 import { NotFoundText } from './NotFoundText'
 import { PageHeader } from './PageHeader'
 
 const published = <K extends Kind>(kind: K) => getApi().content[kind] as PublicContent<K>
 
-/** The published items of one kind. null: none have arrived yet. */
-export const usePublished = <K extends Kind>(kind: K, initial: Items[K][] | null) => useFresh(initial, () => published(kind).list())
+/** What the lists use of each kind. */
+type Listed = Omit<Items, 'news'> & { news: ArticleSummary }
 
-type ListProps<K extends Kind> = { kind: K; initial: Items[K][] | null; children: (items: Items[K][]) => ReactNode }
+/** The published items of one kind. null: none have arrived yet. */
+export const usePublished = <K extends Kind>(kind: K, initial: Listed[K][] | null) =>
+  useFresh(initial, () => published(kind).list() as Promise<Listed[K][]>)
+
+type ListProps<K extends Kind> = { kind: K; initial: Listed[K][] | null; children: (items: Listed[K][]) => ReactNode }
 export function PublishedList<K extends Kind>({ kind, initial, children }: ListProps<K>) {
   const t = useTranslations('ui')
   const { data, error, retry } = usePublished(kind, initial)

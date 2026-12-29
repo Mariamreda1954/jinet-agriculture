@@ -3,13 +3,12 @@ import { Picture } from '@/components/ui/Picture'
 import { ShownFact } from '@/components/ui/ShownFact'
 import { newsCategories } from '@/content/news'
 import { Link } from '@/i18n/navigation'
-import type { Items } from '@/lib/api'
 import { formatDate } from '@/lib/format'
+import type { ArticleSummary } from './card'
 
 export const cardSizes = '(max-width: 600px) 90vw, (max-width: 900px) 45vw, 368px'
-type Article = Items['news']
 
-export function ArticleMeta({ article }: { article: Article }) {
+export function ArticleMeta({ article }: { article: ArticleSummary }) {
   const locale = useLocale()
   return (
     <p className="meta">
@@ -19,7 +18,7 @@ export function ArticleMeta({ article }: { article: Article }) {
   )
 }
 
-export function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article }: { article: ArticleSummary }) {
   const locale = useLocale()
   return (
     <>

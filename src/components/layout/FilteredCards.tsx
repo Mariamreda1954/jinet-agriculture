@@ -19,6 +19,7 @@ export function FilteredCards({ categories, cards }: Props) {
   const t = useTranslations()
   const path = usePathname()
   const category = chosen && Object.hasOwn(categories, chosen) ? chosen : null
+  const shown = cards.filter((item) => !category || item.category === category)
   return (
     <>
       <Suspense><Choice onChange={setChosen} /></Suspense>
@@ -28,9 +29,9 @@ export function FilteredCards({ categories, cards }: Props) {
           <Link key={value} href={`${path}?category=${value}`} scroll={false} aria-current={category === value ? 'true' : undefined}>{label}</Link>
         ))}
       </nav>
-      <ul className="cards" data-cards>
-        {cards.filter((item) => !category || item.category === category).map(({ key, card }) => <li key={key}>{card}</li>)}
-      </ul>
+      {shown.length === 0 ? <p className="after">{t('ui.empty')}</p> : (
+        <ul className="cards" data-cards>{shown.map(({ key, card }) => <li key={key}>{card}</li>)}</ul>
+      )}
     </>
   )
 }

@@ -42,3 +42,23 @@ test('answers that Jinet has not confirmed are marked in preview and hidden in p
   await expect(page.locator('h1')).toBeVisible()
   await expect(page.getByText('Which certifications apply?')).toHaveCount(0)
 })
+
+test('news pages send the full text of the open article only', async ({ request, baseURL }) => {
+  const open = articles[0]!
+  const extra: string[] = []
+  for (const site of [baseURL!, PRODUCTION]) for (const locale of ['en', 'ar'] as const) {
+    for (const path of ['news', `news/${open.slug}`]) {
+      const answer = await request.get(`${site}/${locale}/${path}`)
+      const html = await answer.text()
+      expect(answer.status()).toBe(200)
+      // The other cards are there; their full text is not.
+      expect(html.includes(articles[1]!.title[locale]), `${site}/${locale}/${path} shows other articles`).toBe(true)
+      if (path !== 'news') expect(html.includes(open.body[locale][0]!)).toBe(true)
+      for (const article of articles) {
+        if (path !== 'news' && article === open) continue
+        if (['en', 'ar'].some((language) => html.includes(article.body[language as 'en' | 'ar'][0]!))) extra.push(`${site}/${locale}/${path}: ${article.slug}`)
+      }
+    }
+  }
+  expect(extra).toEqual([])
+})

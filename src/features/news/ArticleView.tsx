@@ -7,8 +7,9 @@ import { newsPage } from '@/content/pages'
 import { Link } from '@/i18n/navigation'
 import type { Items } from '@/lib/api'
 import { ArticleCard, ArticleMeta } from './ArticleCard'
+import type { ArticleSummary } from './card'
 
-export function ArticleView({ slug, initial, news }: { slug: string; initial: Items['news'] | null; news: Items['news'][] | null }) {
+export function ArticleView({ slug, initial, news }: { slug: string; initial: Items['news'] | null; news: ArticleSummary[] | null }) {
   const t = useTranslations('news')
   const locale = useLocale()
   const others = usePublished('news', news).data?.filter((item) => item.slug !== slug).slice(0, 3) ?? []

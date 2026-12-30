@@ -370,7 +370,11 @@ export interface paths {
         /** Update, open or close a career */
         put: operations["updateCareer"];
         post?: never;
-        delete?: never;
+        /**
+         * Delete a career
+         * @description Its applications stay, with the same careerId and careerTitle.
+         */
+        delete: operations["deleteCareer"];
         options?: never;
         head?: never;
         patch?: never;
@@ -406,7 +410,11 @@ export interface paths {
         get: operations["getApplication"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete an application
+         * @description Delete the CV file too.
+         */
+        delete: operations["deleteApplication"];
         options?: never;
         head?: never;
         patch?: never;
@@ -465,7 +473,11 @@ export interface paths {
         /** Rename a section */
         put: operations["updateSection"];
         post?: never;
-        delete?: never;
+        /**
+         * Delete a section
+         * @description Refuse while any career, open or closed, uses it.
+         */
+        delete: operations["deleteSection"];
         options?: never;
         head?: never;
         patch?: never;
@@ -502,7 +514,11 @@ export interface paths {
         /** Rename a location */
         put: operations["updateLocation"];
         post?: never;
-        delete?: never;
+        /**
+         * Delete a location
+         * @description Refuse while any career, open or closed, uses it.
+         */
+        delete: operations["deleteLocation"];
         options?: never;
         head?: never;
         patch?: never;
@@ -768,7 +784,7 @@ export interface components {
     schemas: {
         Error: {
             /** @enum {string} */
-            code: "validation" | "unauthorized" | "not_found" | "career_closed" | "server";
+            code: "validation" | "unauthorized" | "not_found" | "career_closed" | "in_use" | "server";
             /** @description For developers. Visitors see the website's own text. */
             message: string;
             fields: {
@@ -1657,6 +1673,28 @@ export interface operations {
             422: components["responses"]["Invalid"];
         };
     };
+    deleteCareer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     listApplications: {
         parameters: {
             query?: {
@@ -1704,6 +1742,28 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Application"];
                 };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    deleteApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
@@ -1804,6 +1864,37 @@ export interface operations {
             422: components["responses"]["Invalid"];
         };
     };
+    deleteSection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            /** @description A career still uses it. `code` is `in_use`. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     listLocations: {
         parameters: {
             query?: {
@@ -1873,6 +1964,37 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Invalid"];
+        };
+    };
+    deleteLocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            /** @description A career still uses it. `code` is `in_use`. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     adminListNews: {

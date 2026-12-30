@@ -88,6 +88,7 @@
       "unauthorized": "Your session has ended. Please log in again.",
       "not_found": "This could not be found.",
       "career_closed": "This position closed while you were applying, so your application was not sent.",
+      "in_use": "A career still uses this, so it was not deleted. Choose something else in that career first.",
       "network": "We could not reach the server. Your details are still here, so check your connection and try again.",
       "server": "Something went wrong on our side. Your details are still here, so please try again.",
       "storage": "Your browser has no room left for this. Use a smaller photo or remove an item."

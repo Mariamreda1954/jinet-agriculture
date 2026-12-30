@@ -53,7 +53,7 @@ it('shows uploaded photos, and nothing else in their place', async () => {
 })
 
 it('does not forward an unexpected method', async () => {
-  expect((await send('/admin/careers/c1', { method: 'DELETE', headers: trusted })).status).toBe(404)
+  expect((await send('/admin/careers', { method: 'DELETE', headers: trusted })).status).toBe(404)
   expect(backend).not.toHaveBeenCalled()
 })
 
@@ -125,4 +125,10 @@ it('gives up on a silent backend after 30 seconds, but lets a slow CV finish', a
   } finally {
     vi.useRealTimers()
   }
+})
+
+it.each(['careers', 'applications', 'sections', 'locations'])('lets staff of this site delete from %s, and nobody else', async (list) => {
+  expect((await send(`/admin/${list}/1`, { method: 'DELETE', headers: trusted })).status).toBe(200)
+  expect((await send(`/admin/${list}/1`, { method: 'DELETE' })).status).toBe(403)
+  expect((await send(`/${list}/1`, { method: 'DELETE', headers: trusted })).status).toBe(404)
 })

@@ -8,10 +8,12 @@ import { Pagination } from '@/components/ui/Pagination'
 import { getApi, type ApiError, type Career } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import { useErrorText } from '@/lib/useErrorText'
+import { textButton } from './content/parts'
 import { careerTypes, toInput } from './careerValues'
 import { SearchBox, useListQuery } from './listQuery'
 import { PageHead } from './PageHead'
 import { useAdminData, useAdminError } from './useAdminData'
+import { useDelete } from './useDelete'
 
 export function CareerTable() {
   const errorText = useErrorText()
@@ -22,8 +24,15 @@ export function CareerTable() {
   const [busy, setBusy] = useState('')
   const [failure, setFailure] = useState<ApiError | null>(null)
 
+  const rows = data?.items ?? []
+  const deletion = useDelete<Career>({
+    name: (row) => row.titleEn, warning: 'People who applied stay under Candidates. To take it off the website but keep it, close it instead.',
+    remove: (id) => { setFailure(null); return getApi().admin.careers.remove(id) }, rows, page, setPage, reload,
+  })
+
   async function toggle({ id }: Career) {
     setBusy(id)
+    deletion.clear()
     setFailure(null)
     try {
       const { careers } = getApi().admin
@@ -41,10 +50,11 @@ export function CareerTable() {
   return (
     <>
       <PageHead title="Careers"><Link href="/admin/careers/new" className={buttonClass('green')}>Add career</Link></PageHead>
-      {get('saved') && <Notice look="success" className="mb-6">The career is saved.</Notice>}
+      {get('saved') && !deletion.done && <Notice look="success" className="mb-6">The career is saved.</Notice>}
       {failure && <Notice look="error" className="mb-6">{errorText.api(failure)}</Notice>}
+      {deletion.notices}
       <div className="mb-6 max-w-lg"><SearchBox label="Search titles" value={search} onSearch={(words) => filter({ search: words })} /></div>
-      <DataTable
+      {deletion.box(<DataTable
         caption="Careers"
         columns={[
           { key: 'title', header: 'Title', cell: (row) => (
@@ -60,14 +70,19 @@ export function CareerTable() {
           { key: 'created', header: 'Created', cell: (row) => <span className="whitespace-nowrap">{formatDate(row.createdAt, 'en')}</span> },
           { key: 'change', header: 'Change', cell: (row) => {
             const action = row.status === 'open' ? 'Close' : 'Reopen'
-            return <button type="button" disabled={busy === row.id} aria-label={`${action} ${row.titleEn}`} onClick={() => toggle(row)} className="-my-2 min-h-11 font-semibold underline underline-offset-4 disabled:opacity-60">{action}</button>
+            return (
+              <span className="flex gap-4">
+                <button type="button" disabled={busy === row.id} aria-label={`${action} ${row.titleEn}`} onClick={() => toggle(row)} className={`-my-2 ${textButton}`}>{action}</button>
+                {deletion.button(row)}
+              </span>
+            )
           } },
         ]}
-        rows={data?.items ?? []}
+        rows={rows}
         state={state}
         onRetry={reload}
         emptyText="No careers found."
-      />
+      />)}
       {data && <Pagination page={page} pageSize={data.pageSize} total={data.total} onChange={setPage} />}
     </>
   )

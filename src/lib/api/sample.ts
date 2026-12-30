@@ -80,6 +80,7 @@ export function createSampleApi(getStorage: () => Storage = () => window.localSt
     if (!item) throw new ApiError('not_found')
     return item
   }
+  const drop = <T extends { id: string }>(list: T[], id: string) => { list.splice(list.indexOf(find(list, id)), 1) }
   const withNames = (store: Store, career: Store['careers'][number]): Career => ({
     ...career, section: find(store.sections, career.sectionId), location: find(store.locations, career.locationId),
   })
@@ -105,6 +106,13 @@ export function createSampleApi(getStorage: () => Storage = () => window.localSt
       const item = Object.assign(find(store[key], id), input)
       save(store)
       return item
+    },
+    async remove(id) {
+      requireLogin()
+      const store = load()
+      if (store.careers.some((career) => career[key === 'sections' ? 'sectionId' : 'locationId'] === id)) throw new ApiError('in_use')
+      drop(store[key], id)
+      save(store)
     },
   })
 
@@ -167,6 +175,12 @@ export function createSampleApi(getStorage: () => Storage = () => window.localSt
           save(store)
           return withNames(store, career)
         },
+        async remove(id) {
+          requireLogin()
+          const store = load()
+          drop(store.careers, id)
+          save(store)
+        },
       },
       applications: {
         async list({ page, search, careerId }) {
@@ -186,6 +200,12 @@ export function createSampleApi(getStorage: () => Storage = () => window.localSt
           const response = await fetch('/sample/cv.pdf')
           if (!response.ok) throw new ApiError('server')
           return response.blob()
+        },
+        async remove(id) {
+          requireLogin()
+          const store = load()
+          drop(store.applications, id)
+          save(store)
         },
       },
       sections: names('sections'),

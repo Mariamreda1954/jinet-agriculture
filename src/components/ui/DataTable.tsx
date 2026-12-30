@@ -13,9 +13,11 @@ type Props<T> = {
   state: 'loading' | 'error' | 'ready'
   onRetry: () => void
   emptyText: string
+  /** For a table with few columns, which fits a phone without scrolling. */
+  narrow?: boolean
 }
 
-export function DataTable<T extends { id: string }>({ caption, columns, rows, state, onRetry, emptyText }: Props<T>) {
+export function DataTable<T extends { id: string }>({ caption, columns, rows, state, onRetry, emptyText, narrow = false }: Props<T>) {
   const t = useTranslations('ui')
   if (state === 'loading') return <p role="status" className="py-10 text-brown">{t('loading')}</p>
   if (state === 'error') {
@@ -30,7 +32,7 @@ export function DataTable<T extends { id: string }>({ caption, columns, rows, st
   return (
     // Focusable so that keyboard users can scroll a wide table on a narrow screen.
     <div className="overflow-x-auto" role="region" aria-label={caption} tabIndex={0}>
-      <table className="w-full min-w-3xl border-collapse text-start">
+      <table className={`w-full border-collapse text-start ${narrow ? '' : 'min-w-3xl'}`}>
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b-2 border-green text-green">

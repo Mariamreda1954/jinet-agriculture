@@ -41,6 +41,7 @@ describe('admin', () => {
       () => api.auth.me(), () => api.admin.careers.list({ page: 1 }), () => api.admin.careers.get('senior-agronomist'),
       () => api.admin.applications.list({ page: 1 }), () => api.admin.applications.downloadCv('a1'),
       () => api.admin.sections.create({ nameEn: 'a', nameAr: 'ب' }), () => api.admin.locations.list({ page: 1 }),
+      () => api.admin.careers.remove('senior-agronomist'), () => api.admin.applications.remove('sample-1'), () => api.admin.sections.remove('agronomy'),
     ]
     for (const call of calls) await expect(call()).rejects.toMatchObject({ code: 'unauthorized' })
   })
@@ -82,6 +83,34 @@ describe('admin', () => {
     await signIn()
     await api.admin.sections.update('agronomy', { nameEn: 'Crops', nameAr: 'المحاصيل' })
     expect((await api.careers.get('senior-agronomist')).section.nameEn).toBe('Crops')
+  })
+  it('deletes a career but keeps the people who applied', async () => {
+    await signIn()
+    const applied = () => api.admin.applications.list({ page: 1, careerId: 'senior-agronomist' })
+    const before = await applied()
+    expect(before.total).toBeGreaterThan(0)
+    await api.admin.careers.remove('senior-agronomist')
+    await expect(api.careers.get('senior-agronomist')).rejects.toMatchObject({ code: 'not_found' })
+    expect(await applied()).toEqual(before)
+    expect(before.items[0]!.careerTitle).toBe('Senior Agronomist')
+  })
+  it('deletes one candidate', async () => {
+    await signIn()
+    await api.admin.applications.remove('sample-1')
+    await expect(api.admin.applications.get('sample-1')).rejects.toMatchObject({ code: 'not_found' })
+    expect((await api.admin.applications.list({ page: 1 })).total).toBe(44)
+  })
+  it.each(['sections', 'locations'] as const)('deletes from the %s only what no career uses', async (kind) => {
+    await signIn()
+    const used = (await api.admin.careers.get('senior-agronomist'))[kind === 'sections' ? 'sectionId' : 'locationId']
+    // A closed career counts too: it still shows the name.
+    await close('senior-agronomist')
+    await expect(api.admin[kind].remove(used)).rejects.toMatchObject({ code: 'in_use' })
+    const { id } = await api.admin[kind].create({ nameEn: 'Unused', nameAr: 'غير مستخدم' })
+    await api.admin[kind].remove(id)
+    const left = (await api.admin[kind].list({ page: 1 })).items.map((item) => item.id)
+    expect(left).toContain(used)
+    expect(left).not.toContain(id)
   })
   it('keeps changes for the next visit', async () => {
     await signIn()

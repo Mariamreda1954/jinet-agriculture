@@ -7,9 +7,10 @@ const routes: [string, RegExp][] = [
   ['GET', new RegExp(`^/careers(/${id})?$`)],
   ['POST', /^\/(applications|enquiries|newsletter)$/],
   ['GET POST', /^\/admin\/(careers|sections|locations)$/],
-  ['GET PUT', new RegExp(`^/admin/careers/${id}$`)],
-  ['PUT', new RegExp(`^/admin/(sections|locations)/${id}$`)],
-  ['GET', new RegExp(`^/admin/applications(/${id}(/cv)?)?$`)],
+  ['GET PUT DELETE', new RegExp(`^/admin/careers/${id}$`)],
+  ['PUT DELETE', new RegExp(`^/admin/(sections|locations)/${id}$`)],
+  ['GET', new RegExp(`^/admin/applications(/${id}/cv)?$`)],
+  ['GET DELETE', new RegExp(`^/admin/applications/${id}$`)],
   ['GET', new RegExp(`^/${content}(/${id})?$`)],
   ['GET POST', new RegExp(`^/admin/${content}$`)],
   // Also covers PUT /admin/products/order.

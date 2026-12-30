@@ -67,7 +67,23 @@ test('a career can be closed and reopened', async ({ page }) => {
   await page.reload()
   await page.getByRole('button', { name: 'Reopen Irrigation Engineer' }).click()
   await expect(row(page, 'Irrigation Engineer')).toContainText('Open')
-  await expect(page.getByRole('button', { name: /delete|remove/i })).toHaveCount(0)
+})
+
+test('a deleted career leaves the website, and its candidates stay', async ({ page }) => {
+  await signIn(page)
+  await page.getByRole('button', { name: 'Delete Senior Agronomist' }).click()
+  const ask = page.getByRole('dialog', { name: 'Delete “Senior Agronomist”?' })
+  await expect(ask).toContainText('close it instead')
+  await ask.getByRole('button', { name: 'Keep it' }).click()
+  await expect(row(page, 'Senior Agronomist')).toBeVisible()
+  await page.getByRole('button', { name: 'Delete Senior Agronomist' }).click()
+  await ask.getByRole('button', { name: 'Delete' }).click()
+  await expect(page.getByText('“Senior Agronomist” is deleted.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Senior Agronomist' })).toHaveCount(0)
+  await page.goto('/admin/candidates')
+  await expect(row(page, 'Amira Sample').first()).toContainText('Senior Agronomist')
+  await page.goto('/en/careers')
+  await expect(page.locator('[data-jobs] > li')).toHaveCount(3)
 })
 
 test('search finds English and Arabic titles', async ({ page }) => {

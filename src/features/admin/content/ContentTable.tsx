@@ -84,7 +84,11 @@ export function ContentTable<K extends Kind>({ kind }: { kind: K }) {
   function remove({ id, title: name }: Items[K]) {
     const index = rows.findIndex((item) => item.id === id)
     const next = rows[index + 1] ?? rows[index - 1]
-    return run(() => content.remove(id), `“${name.en}” is deleted.`, [`delete ${id}`, ...(next ? [`delete ${next.id}`] : [])])
+    return run(async () => {
+      await content.remove(id)
+      // The page went with its last article.
+      if (!byHand && rows.length === 1 && page > 1) setPage(page - 1)
+    }, `“${name.en}” is deleted.`, [`delete ${id}`, ...(next ? [`delete ${next.id}`] : [])])
   }
   function move(index: number, way: 'up' | 'down') {
     const ids = rows.map(({ id }) => id)

@@ -57,6 +57,28 @@ test('a candidate shows every detail and the CV keeps its name', async ({ page }
   expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe('%PDF-')
 })
 
+test('a candidate can be deleted, also the last one of a page', async ({ page }) => {
+  await signIn(page, '/admin/candidates')
+  await page.getByRole('button', { name: 'Delete Amira Sample' }).first().click()
+  const ask = page.getByRole('dialog', { name: 'Delete “Amira Sample”?' })
+  await expect(ask).toContainText('CV')
+  await ask.getByRole('button', { name: 'Delete' }).click()
+  await expect(page.getByText('“Amira Sample” is deleted.')).toBeVisible()
+  await page.goto('/admin/candidates/sample-1')
+  await expect(page.getByText('This could not be found.')).toBeVisible()
+
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('jinet-sample')!)
+    localStorage.setItem('jinet-sample', JSON.stringify({ ...store, applications: store.applications.slice(0, 21) }))
+  })
+  await page.goto('/admin/candidates?page=2')
+  await expect(rows(page)).toHaveCount(2)
+  await page.getByRole('button', { name: /^Delete / }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
+  await expect(rows(page)).toHaveCount(21)
+  await expect(page.getByText(/is deleted\.$/)).toBeVisible()
+})
+
 test('an ended session during a download leads to login and back', async ({ page }) => {
   await signIn(page, '/admin/candidates/sample-1')
   await expect(page.getByRole('button', { name: 'Download CV' })).toBeVisible()

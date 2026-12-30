@@ -62,7 +62,7 @@ To change fonts, replace the files in `src/brand/fonts` and update `src/brand/fo
 1. Build the backend to `openapi/jinet.yaml`. It must repeat all validation, protect every admin request and never return a disk path.
 2. Build the site with `NEXT_PUBLIC_DATA_MODE=live` and `BACKEND_URL` set, keeping `SITE_ENV=preview`. Set `SITE_URL` to exactly the address you open in the browser, or every form and the login are refused.
 3. Fill the backend with `openapi/start-data.json`, today's projects, services, products and news. After changing the starting content, run `npm test -- -u` to write that file again.
-4. Test the login, a career, an application with a CV, each form and the newsletter against it. Then add, publish, move, hide and delete an item of each kind, with an uploaded photo.
+4. Test the login, a career, an application with a CV, each form and the newsletter against it. Then add, publish, move, hide and delete an item of each kind, with an uploaded photo. Delete a career, a candidate, a section and a location too: a section or location that a career uses must be refused, and the candidates of a deleted career must stay.
 
 Drafts and unconfirmed facts must be left out of every public answer by the backend. The site does not receive them, so it cannot hide them.
 

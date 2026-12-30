@@ -11,19 +11,27 @@ import { Pagination } from '@/components/ui/Pagination'
 import type { ApiError, NameInput, NamesApi, Section } from '@/lib/api'
 import { nameSchema } from '@/lib/api/schemas'
 import { useErrorText } from '@/lib/useErrorText'
+import { textButton } from './content/parts'
 import { PageHead } from './PageHead'
 import { useAdminData, useAdminError } from './useAdminData'
+import { useDelete } from './useDelete'
 
 type Props = { title: string; singular: string; resource: NamesApi }
 
-/** Lists, adds and renames sections or locations. There is no delete: careers may still use the name. */
+/** Lists, adds, renames and deletes sections or locations. */
 export function NamesManager({ title, singular, resource }: Props) {
   const [page, setPage] = useState(1)
   const [editing, setEditing] = useState<Section | 'new'>()
   const [saved, setSaved] = useState('')
   const { state, data, reload } = useAdminData(`${singular}:${page}`, () => resource.list({ page }))
 
-  const open = (item: Section | 'new') => { setSaved(''); setEditing(item) }
+  const rows = data?.items ?? []
+  const deletion = useDelete<Section>({
+    name: (row) => row.nameEn, warning: `A ${singular} that a career still uses is not deleted.`,
+    remove: (id) => { setSaved(''); return resource.remove(id) }, rows, page, setPage, reload,
+  })
+
+  const open = (item: Section | 'new') => { setSaved(''); deletion.clear(); setEditing(item) }
   async function save(input: NameInput) {
     if (editing === 'new') await resource.create(input)
     else if (editing) await resource.update(editing.id, input)
@@ -36,18 +44,25 @@ export function NamesManager({ title, singular, resource }: Props) {
     <>
       <PageHead title={title}><Button onClick={() => open('new')}>Add {singular}</Button></PageHead>
       {saved && <Notice look="success" className="mb-6">{saved}</Notice>}
-      <DataTable
+      {deletion.notices}
+      {deletion.box(<DataTable
+        narrow
         caption={title}
         columns={[
           { key: 'en', header: 'English name', cell: (row) => row.nameEn },
           { key: 'ar', header: 'Arabic name', cell: (row) => <span lang="ar" dir="rtl">{row.nameAr}</span> },
-          { key: 'edit', header: 'Change', cell: (row) => <button type="button" aria-label={`Edit ${row.nameEn}`} onClick={() => open(row)} className="-my-2 min-h-11 font-semibold underline underline-offset-4">Edit</button> },
+          { key: 'edit', header: 'Change', cell: (row) => (
+            <span className="flex flex-wrap gap-x-4">
+              <button type="button" aria-label={`Edit ${row.nameEn}`} onClick={() => open(row)} className={`-my-2 ${textButton}`}>Edit</button>
+              {deletion.button(row)}
+            </span>
+          ) },
         ]}
-        rows={data?.items ?? []}
+        rows={rows}
         state={state}
         onRetry={reload}
         emptyText={`There are no ${title.toLowerCase()} yet.`}
-      />
+      />)}
       {data && <Pagination page={page} pageSize={data.pageSize} total={data.total} onChange={setPage} />}
       {editing && (
         <Dialog title={editing === 'new' ? `Add ${singular}` : `Edit ${singular}`} onClose={() => setEditing(undefined)}>

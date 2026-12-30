@@ -27,7 +27,8 @@ type Call = { method?: 'GET' | 'POST' | 'PUT' | 'DELETE'; /** Takes the place of
 const codes: Record<number, ApiErrorCode> = { 401: 'unauthorized', 404: 'not_found', 409: 'career_closed', 413: 'validation', 422: 'validation' }
 
 async function toError(response: Response) {
-  const body = (await response.json().catch(() => null)) as { fields?: Record<string, string> } | null
+  const body = (await response.json().catch(() => null)) as { code?: string; fields?: Record<string, string> } | null
+  if (response.status === 409 && body?.code === 'in_use') return new ApiError('in_use')
   return new ApiError(codes[response.status] ?? 'server', body?.fields ?? {})
 }
 
@@ -60,6 +61,7 @@ export function createLiveApi(baseUrl = '/api'): Api {
     list: ({ page }) => read(list, { query: { page } }),
     create: (body) => read(list, { method: 'POST', body }),
     update: (id, body) => read(`${list}/{id}`, { method: 'PUT', id, body }),
+    remove: async (id) => { await send(`${list}/{id}`, { method: 'DELETE', id }) },
   })
 
   const visitors = <K extends Kind>(kind: K): PublicContent<K> => ({
@@ -101,11 +103,13 @@ export function createLiveApi(baseUrl = '/api'): Api {
         get: (id) => read('/admin/careers/{id}', { id }),
         create: (body) => read('/admin/careers', { method: 'POST', body }),
         update: (id, body) => read('/admin/careers/{id}', { method: 'PUT', id, body }),
+        remove: async (id) => { await send('/admin/careers/{id}', { method: 'DELETE', id }) },
       },
       applications: {
         list: ({ page, search, careerId }) => read('/admin/applications', { query: { page, search, careerId } }),
         get: (id) => read('/admin/applications/{id}', { id }),
         downloadCv: async (id) => (await send('/admin/applications/{id}/cv', { id })).blob(),
+        remove: async (id) => { await send('/admin/applications/{id}', { method: 'DELETE', id }) },
       },
       sections: names('/admin/sections'),
       locations: names('/admin/locations'),

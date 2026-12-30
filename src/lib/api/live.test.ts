@@ -41,6 +41,10 @@ it.each<[string, () => Promise<unknown>]>([
   ['GET /admin/careers/c1', () => api.admin.careers.get('c1')],
   ['POST /admin/careers', () => api.admin.careers.create(career)],
   ['PUT /admin/careers/c1', () => api.admin.careers.update('c1', career)],
+  ['DELETE /admin/careers/c1', () => api.admin.careers.remove('c1')],
+  ['DELETE /admin/applications/a1', () => api.admin.applications.remove('a1')],
+  ['DELETE /admin/sections/s1', () => api.admin.sections.remove('s1')],
+  ['DELETE /admin/locations/l1', () => api.admin.locations.remove('l1')],
   ['GET /admin/applications?page=1&careerId=general', () => api.admin.applications.list({ page: 1, careerId: 'general' })],
   ['GET /admin/applications/a1', () => api.admin.applications.get('a1')],
   ['GET /admin/applications/a1/cv', () => api.admin.applications.downloadCv('a1')],
@@ -86,7 +90,7 @@ it('sends an application as form data, with the file and without empty fields', 
 
 const answer = (status: number, body?: object) => server.use(http.all(`${BASE}/*`, () => HttpResponse.json(body ?? {}, { status })))
 it.each([
-  [401, {}, 'unauthorized'], [404, {}, 'not_found'], [409, { code: 'career_closed' }, 'career_closed'],
+  [401, {}, 'unauthorized'], [404, {}, 'not_found'], [409, { code: 'career_closed' }, 'career_closed'], [409, { code: 'in_use' }, 'in_use'],
   [422, {}, 'validation'], [413, {}, 'validation'], [500, {}, 'server'], [403, {}, 'server'], [502, undefined, 'server'],
 ])('turns status %i into a known error', async (status, body, code) => {
   answer(status, body)

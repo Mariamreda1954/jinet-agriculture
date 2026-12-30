@@ -266,6 +266,16 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteCareer
+      summary: Delete a career
+      description: Its applications stay, with the same careerId and careerTitle.
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /admin/applications:
     get:
       tags: [Admin]
@@ -288,6 +298,16 @@ paths:
       security: [{ session: [] }]
       responses:
         '200': { description: 'The application', content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Admin]
+      operationId: deleteApplication
+      summary: Delete an application
+      description: Delete the CV file too.
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
   /admin/applications/{id}/cv:
@@ -335,6 +355,17 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteSection
+      summary: Delete a section
+      description: Refuse while any career, open or closed, uses it.
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: 'A career still uses it. `code` is `in_use`.', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /admin/locations:
     get:
       tags: [Admin]
@@ -368,6 +399,17 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Invalid' }
+    delete:
+      tags: [Admin]
+      operationId: deleteLocation
+      summary: Delete a location
+      description: Refuse while any career, open or closed, uses it.
+      security: [{ session: [] }]
+      responses:
+        '204': { description: 'Deleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: 'A career still uses it. `code` is `in_use`.', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /admin/news:
     get:
       tags: [Admin]
@@ -660,7 +702,7 @@ components:
       type: object
       required: [code, message, fields]
       properties:
-        code: { type: string, enum: [validation, unauthorized, not_found, career_closed, server] }
+        code: { type: string, enum: [validation, unauthorized, not_found, career_closed, in_use, server] }
         message: { type: string, description: 'For developers. Visitors see the website''s own text.' }
         fields: { type: object, additionalProperties: { type: string } }
     User: { type: object, required: [email], properties: { email: { type: string, format: email } } }

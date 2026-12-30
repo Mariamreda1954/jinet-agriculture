@@ -18,6 +18,7 @@ function setup(fail?: ApiError) {
     list: async ({ page }) => ({ items: [...rows], total: rows.length, page, pageSize: 20 }),
     create: async (input) => { if (fail) throw fail; const row = { ...input, id: 'b' }; rows.push(row); return row },
     update: async (_, input) => { if (fail) throw fail; return Object.assign(rows[0]!, input) },
+    remove: async () => { if (fail) throw fail; rows.pop() },
   }
   renderWithIntl(<NamesManager title="Sections" singular="section" resource={resource} />, 'en')
   return userEvent.setup()
@@ -55,4 +56,25 @@ test('an ended session leads to login', async () => {
   const user = setup(new ApiError('unauthorized'))
   await fill(user)
   await waitFor(() => expect(replace).toHaveBeenCalledWith(expect.stringMatching(/^\/admin\/login\?next=/)))
+})
+
+test('deleting asks first, then the name is gone and the list keeps the focus', async () => {
+  const user = setup()
+  await user.click(await screen.findByRole('button', { name: 'Delete Agronomy' }))
+  await user.click(within(screen.getByRole('dialog', { name: 'Delete “Agronomy”?' })).getByRole('button', { name: 'Keep it' }))
+  expect(screen.getByRole('cell', { name: 'Agronomy' })).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Delete Agronomy' }))
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }))
+  expect(await screen.findByText('“Agronomy” is deleted.')).toBeInTheDocument()
+  await waitFor(() => expect(screen.queryByRole('cell', { name: 'Agronomy' })).toBeNull())
+  expect(document.body).not.toHaveFocus()
+})
+
+test('a name that is in use stays, and the page says why', async () => {
+  const user = setup(new ApiError('in_use'))
+  await user.click(await screen.findByRole('button', { name: 'Delete Agronomy' }))
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('A career still uses this, so it was not deleted.')
+  expect(await screen.findByRole('cell', { name: 'Agronomy' })).toBeInTheDocument()
 })

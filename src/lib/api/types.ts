@@ -35,7 +35,7 @@ export type EnquiryInput = Person & (
 
 export type Page<T> = { items: T[]; total: number; page: number; pageSize: number }
 
-export const apiErrorCodes = ['validation', 'unauthorized', 'not_found', 'career_closed', 'network', 'server', 'storage'] as const
+export const apiErrorCodes = ['validation', 'unauthorized', 'not_found', 'career_closed', 'in_use', 'network', 'server', 'storage'] as const
 export type ApiErrorCode = (typeof apiErrorCodes)[number]
 export class ApiError extends Error {
   constructor(public code: ApiErrorCode, public fields: Record<string, string> = {}) {
@@ -51,6 +51,8 @@ export type NamesApi = {
   list(q: { page: number }): Promise<Page<Section>>
   create(input: NameInput): Promise<Section>
   update(id: string, input: NameInput): Promise<Section>
+  /** Refused with in_use while a career, open or closed, has it. */
+  remove(id: string): Promise<void>
 }
 
 export interface Api {
@@ -70,11 +72,15 @@ export interface Api {
       get(id: string): Promise<Career>
       create(input: CareerInput): Promise<Career>
       update(id: string, input: CareerInput): Promise<Career>
+      /** Its applications stay, with the title of the career. */
+      remove(id: string): Promise<void>
     }
     applications: {
       list(q: { page: number; search?: string; careerId?: string }): Promise<Page<Application>>
       get(id: string): Promise<Application>
       downloadCv(id: string): Promise<Blob>
+      /** Also deletes the CV. */
+      remove(id: string): Promise<void>
     }
     sections: NamesApi
     locations: NamesApi
